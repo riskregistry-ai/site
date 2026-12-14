@@ -30,11 +30,15 @@
   <section><h2>{{ text('faq.changes_question') }}</h2><p>{{ inline('faq.changes', spec=prefix ~ '/spec') }}</p></section>
   <section><h2>{{ text('faq.correction_question') }}</h2><p>{{ inline('faq.correction', contribute=prefix ~ '/use/licensing#contribute') }}</p></section>
 {% else %}
+  {% if permissions %}
+    {% include "licensing.html" %}
+  {% else %}
   <section><h2>{{ text('licensing.release_title') }}</h2>
     <p>{{ inline('licensing.release') }}</p>
     {% if rr.editions %}<p>{{ inline('licensing.frameworks', frameworks=prefix ~ '/frameworks/') }}</p>{% endif %}
   </section>
-  <section><h2>{{ text('licensing.responsibility_title') }}</h2>
+  {% endif %}
+  <section id="responsibility"><h2>{{ text('licensing.responsibility_title') }}</h2>
     <p>{{ inline('licensing.responsibility') }}</p>
     <p>{{ inline('licensing.host') }}</p>
   </section>
@@ -47,6 +51,22 @@
 </article>
 <aside class="panel">
   <h2 class="eyebrow">{{ text('use.reference') }}</h2>
+  {% if path=='/use/licensing' and permissions %}
+  <section><h3>{{ text('common.contents') }}</h3>
+    <ul class="stack">
+      {% for anchor, label in [('uses','uses_link'),('license','license_title'),('additional-permissions','permissions'),('attribution','credit_title'),('third-party','third_party_title'),('commercial','commercial_title'),('responsibility','responsibility_title')] %}
+      <li><a href="#{{ anchor }}">{{ text('licensing.' ~ label) }}</a></li>
+      {% endfor %}
+      <li><a href="#contribute">{{ text('common.correction') }}</a></li>
+    </ul>
+  </section>
+  <section><h3>{{ text('common.downloads') }}</h3>
+    <ul class="stack">
+      <li><a download href="{{ data }}/ADDITIONAL-PERMISSIONS.md">{{ text('licensing.permissions_download') }}</a></li>
+      <li><a download href="{{ data }}/LICENSE.txt">{{ text('licensing.license_download') }}</a></li>
+    </ul>
+  </section>
+  {% else %}
   <section><h3>{{ text('use.example') }}</h3>
     <a href="{{ prefix }}{{ rpath(sample.id) }}" class="mono">{{ sample.id }}</a>
     <p>{{ sample.name }}</p>
@@ -58,6 +78,7 @@
       <li><a href="{{ prefix }}/use/licensing#contribute">{{ text('common.correction') }}</a></li>
     </ul>
   </section>
+  {% endif %}
 </aside>
 </div>
 {% endblock %}

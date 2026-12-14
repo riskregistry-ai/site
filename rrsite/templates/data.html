@@ -10,6 +10,7 @@
     <div class="actions"><a class="button primary" download href="{{ data }}/registry.zip">{{ text('data.download') }}</a>
       <a class="button" download href="{{ data }}/registry.pdf">{{ text('data.print') }}</a>
       <a class="button" download href="{{ data }}/registry.md">{{ text('data.markdown') }}</a>
+      {% if permissions %}<a href="{{ prefix }}/use/licensing">{{ text('nav.licensing') }}</a>{% endif %}
     </div>
     <p>{{ inline('data.files', core=data ~ '/core.json', frameworks=prefix ~ '/frameworks/') }}</p>
     <p>{{ inline('data.verify', manifest=data ~ '/manifest.json') }}</p>

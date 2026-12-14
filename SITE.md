@@ -12,6 +12,14 @@ Use plain text for headings, labels and browser messages. Body paragraphs suppor
 
 The Releases page and its JSON counterpart show the first official release as pending until that version is built. `release.first` sets the first official version. Keep this value fixed for later releases so previews stay out of the history. Preview data, citations and the query service retain the version of the distribution they actually serve.
 
+## Licensing page
+
+Edit the guidance and commercial contact in [content.md](content.md). The terms displayed under
+“Additional permissions” come directly from the release's verified `ADDITIONAL-PERMISSIONS.md`.
+The data distribution and ZIP include this document and the complete `LICENSE.txt`.
+Edit the legal terms in the authoring repository and select the new distribution when rebuilding.
+Older releases keep their original terms.
+
 ## Build a preview
 
 Use the repository's locked Python environment. WeasyPrint needs Pango and its native dependencies. On Apple Silicon with Homebrew, set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` if the dynamic loader cannot find them.

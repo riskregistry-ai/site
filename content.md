@@ -861,6 +861,114 @@ Identify the record, cite the release and give a concrete case. Review the [cont
 
 # Licensing and contributions
 
+## licensing.intro
+
+The AI Risk Registry is free to use in almost all circumstances, including within commercial organizations.
+
+## licensing.scope
+
+A separate commercial license is required only when you incorporate the registry into a commercial risk evaluation product or service offered to others.
+
+## licensing.uses_link
+
+When you need a license
+
+## licensing.uses_title
+
+Do I need a commercial license?
+
+## licensing.uses
+
+| What you want to do | Commercial license required |
+| --- | --- |
+| Assess or govern your organization's own AI systems | No |
+| Embed the registry in internal applications, policies or risk registers | No |
+| Teach a course, conduct training or publish educational materials, including for a fee | No |
+| Conduct research or publish articles, books or other commentary | No |
+| Provide individualized legal, consulting or audit services to clients | No |
+| Include registry content in client opinions, assessments and reports | No |
+| Develop or distribute an open-source project incorporating the registry | No |
+| Use an open-source project incorporating the registry internally | No |
+| Cite risk identifiers and names in a commercial product | No |
+| Incorporate the registry into a commercial risk evaluation product offered to customers | **Yes** |
+| Operate a commercial risk evaluation service using software that incorporates the registry, including open-source software | **Yes** |
+
+## licensing.attribution_note
+
+Attribution requirements apply when sharing registry content.
+
+## licensing.license_title
+
+The license
+
+## licensing.license
+
+The AI Risk Registry is published under the [Creative Commons Attribution-NonCommercial 4.0 International License]({{ cc }}) (CC BY-NC 4.0), together with the additional permissions below.
+
+## licensing.extension
+
+These permissions extend the uses allowed under the Creative Commons license, including many commercial uses.
+
+## licensing.cc_text
+
+Creative Commons license text
+
+## licensing.permissions
+
+Additional permissions
+
+## licensing.permissions_download
+
+Additional permissions (.md)
+
+## licensing.license_download
+
+CC BY-NC 4.0 (.txt)
+
+## licensing.credit_title
+
+How to give credit
+
+## licensing.credit
+
+When reproducing or distributing registry content, identify the registry, the release used and the applicable license. Indicate any modifications.
+
+## licensing.attribution
+
+AI Risk Registry, release {{ version }}. [riskregistry.ai]({{ registry }}). Licensed under [CC BY-NC 4.0]({{ cc }}) with [additional permissions]({{ permissions }}).
+
+## licensing.citation
+
+When referring to an individual risk, include its identifier.
+
+## licensing.example
+
+AI Risk Registry, release {{ version }}, {{ identifier }}.
+
+## licensing.third_party_title
+
+Third-party materials
+
+## licensing.third_party
+
+The registry includes references and mappings to standards, legislation, risk taxonomies and other external publications.
+
+The registry's license covers its original classifications, definitions, explanations, relationships and mapping analysis. Rights in third-party materials remain with their respective owners.
+
+## licensing.commercial_title
+
+Commercial licensing
+
+## licensing.commercial
+
+If you are developing a commercial risk evaluation product or service that incorporates the registry, contact us to obtain a commercial license.
+
+Commercial licensing terms apply equally to all vendors, including organizations that support or contribute to the registry.
+
+## licensing.contact
+
+[Commercial licensing contact]
+
 ## licensing.release_title
 
 Using a release
@@ -871,7 +979,7 @@ This distribution is available for local evaluation. Publication and redistribut
 
 ## licensing.frameworks
 
-Each [framework edition]({{ frameworks }}) identifies its source and records the terms for its crosswalk.
+Each [crosswalk]({{ frameworks }}) identifies its source and applicable terms.
 
 ## licensing.responsibility_title
 
@@ -983,7 +1091,7 @@ Classification
 
 ## nav.licensing
 
-Licensing and contributions
+Licensing
 
 ## nav.faq
 
@@ -1043,7 +1151,7 @@ Release
 
 ## nav.terms
 
-Terms and corrections
+Licensing and contributions
 
 # Shared labels
 

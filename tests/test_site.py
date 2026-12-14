@@ -20,7 +20,13 @@ def digest(path):
 
 
 def make_release(
-    root, version="202612.0", *, include_edition=True, deprecated=False, secondary=False
+    root,
+    version="202612.0",
+    *,
+    include_edition=True,
+    deprecated=False,
+    secondary=False,
+    permissions=None,
 ):
     """A small, independently authored example of the wire format."""
     root.mkdir()
@@ -206,6 +212,9 @@ def make_release(
         directory = root / "crosswalks" / key
         directory.mkdir(parents=True)
         (directory / "edition.json").write_text(json.dumps(edition))
+    if permissions is not None:
+        (root / "LICENSE.txt").write_text("Example licensing terms.")
+        (root / "ADDITIONAL-PERMISSIONS.md").write_text(permissions)
     with zipfile.ZipFile(root / "registry.zip", "w") as bundle:
         bundle.write(root / "core.json", "core.json")
     manifest = {
@@ -430,6 +439,50 @@ class TestSite(unittest.TestCase):
                         fragments[(page, unquote(url.fragment))] = name
         for (page, anchor), source in fragments.items():
             self.assertIn(anchor, anchors.get(page, set()), (source, page, anchor))
+
+    def test_licensing_uses_the_selected_distribution(self):
+        grant = "# Additional permissions\n\n## 1. Terms\n\nUnique **test clause**.\n\n<script>bad()</script>"
+        self.build(make_release(self.release, permissions=grant))
+        download = "/data/202612.0/ADDITIONAL-PERMISSIONS.md"
+        self.assertEqual((self.site / download.lstrip("/")).read_text(), grant)
+        for prefix in ("", "/releases/202612.0"):
+            page = self.page(prefix + "/use/licensing")
+            self.assertIn("<h1>Licensing</h1>", page)
+            self.assertIn('id="additional-permissions"', page)
+            self.assertIn('id="contribute"', page)
+            self.assertIn("Unique <strong>test clause</strong>.", page)
+            self.assertNotIn("<script>bad()", page)
+            self.assertIn('href="' + download + '"', page)
+            self.assertIn('href="/data/202612.0/LICENSE.txt"', page)
+            self.assertNotIn("Publication and redistribution terms are pending", page)
+            self.assertIn("What you want to do", page)
+            self.assertEqual(page.count("<td>No</td>"), 9)
+            self.assertEqual(page.count("<td><strong>Yes</strong></td>"), 2)
+            self.assertIn(
+                'href="' + prefix + '/use/licensing"', self.page(prefix + "/data")
+            )
+            twin = read_json(self.site / (prefix + "/use/licensing.json").lstrip("/"))
+            self.assertEqual(twin["additional_permissions"], download)
+        self.check_documents(self.site)
+
+    def test_partial_license_does_not_render(self):
+        make_release(self.release, permissions="# Additional permissions")
+        manifest = self.release / "manifest.json"
+        content = read_json(manifest)
+        del content["files"]["LICENSE.txt"]
+        manifest.write_text(json.dumps(content))
+        self.assertIn(
+            "Incomplete licensing files", self.build(digest(manifest), ok=False).stderr
+        )
+
+    def test_older_release_does_not_acquire_new_terms(self):
+        pin = make_release(self.release)
+        (self.release / "ADDITIONAL-PERMISSIONS.md").write_text("Unpublished words.")
+        self.build(pin)
+        page = self.page("/use/licensing")
+        self.assertIn("Publication and redistribution terms are pending", page)
+        self.assertNotIn("Unpublished words.", page)
+        self.assertNotIn("ADDITIONAL-PERMISSIONS.md", page)
 
     def test_deprecated_successor_is_one_id(self):
         self.build(make_release(self.release, deprecated=True))

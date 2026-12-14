@@ -370,18 +370,18 @@ class Renderer:
             ("/use/faq", self.text("faq.title")),
             ("/use/licensing", self.text("nav.licensing")),
         ):
-            self.page(
-                path,
-                title,
-                "use",
-                "use",
-                {
-                    "release": rr.version,
-                    "title": title,
-                    "citation": f"riskregistry:{self.env.globals['sample']['id']}@{rr.version}",
-                },
-                directory=path == "/use",
-            )
+            payload = {
+                "release": rr.version,
+                "title": title,
+                "citation": f"riskregistry:{self.env.globals['sample']['id']}@{rr.version}",
+            }
+            if path == "/use/licensing" and self.env.globals["permissions"]:
+                data = self.env.globals["data"]
+                payload.update(
+                    license=f"{data}/LICENSE.txt",
+                    additional_permissions=f"{data}/ADDITIONAL-PERMISSIONS.md",
+                )
+            self.page(path, title, "use", "use", payload, directory=path == "/use")
         self.page(
             "/data",
             self.text("nav.data"),
@@ -410,6 +410,14 @@ def build(args):
         copy = SiteCopy((PACKAGE.parent / "content.md").read_text(encoding="utf-8"))
         text = copy.text
         env = environment(catalog, args, history_items(args.history, version), copy)
+        # Earlier distributions predate the grant. Read only the verified, staged files.
+        licensing = {"LICENSE.txt", "ADDITIONAL-PERMISSIONS.md"}
+        env.globals["permissions"] = None
+        if licensing.intersection(manifest["files"]):
+            if not licensing.issubset(manifest["files"]):
+                raise ValueError("Incomplete licensing files in the distribution")
+            source = (release / "ADDITIONAL-PERMISSIONS.md").read_text(encoding="utf-8")
+            env.globals["permissions"] = render_guide(source, baselevel=2)[0]
         archive = site / "releases" / version
         shutil.copytree(PACKAGE / "assets", archive / "assets")
         script = archive / "assets/registry.js"

@@ -751,6 +751,13 @@ footer nav {
 .table table {
   min-width: 480px;
 }
+.licensing-uses table {
+  min-width: 0;
+}
+.licensing-uses :is(th, td):last-child {
+  width: 26%;
+  text-align: center;
+}
 table {
   border-collapse: collapse;
   font-size: 14px;

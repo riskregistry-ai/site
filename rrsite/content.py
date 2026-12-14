@@ -39,8 +39,11 @@ class SafeLinkTree(markdown.treeprocessors.Treeprocessor):
                 element.tag = "h2"
 
 
-def render_guide(text, *, site=False):
-    parser = markdown.Markdown(extensions=["tables", "toc", "sane_lists"])
+def render_guide(text, *, site=False, baselevel=1):
+    parser = markdown.Markdown(
+        extensions=["tables", "toc", "sane_lists"],
+        extension_configs={"toc": {"baselevel": baselevel}},
+    )
     parser.preprocessors.deregister("html_block")
     parser.inlinePatterns.deregister("html")
     links = SafeLinkTree(parser)

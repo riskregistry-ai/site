@@ -1,0 +1,35 @@
+{% set cc='https://creativecommons.org/licenses/by-nc/4.0/' %}
+<p class="lead">{{ inline('licensing.intro') }}</p>
+<p>{{ inline('licensing.scope') }}</p>
+<section id="uses">
+  <h2>{{ text('licensing.uses_title') }}</h2>
+  <div class="table licensing-uses">{{ block('licensing.uses') }}</div>
+  <p class="fine">{{ inline('licensing.attribution_note') }}</p>
+</section>
+<section id="license">
+  <h2>{{ text('licensing.license_title') }}</h2>
+  <p>{{ inline('licensing.license', cc=cc) }}</p>
+  <p>{{ inline('licensing.extension') }}</p>
+  <div class="actions">
+    <a href="{{ cc }}legalcode.en">{{ text('licensing.cc_text') }}</a>
+    <a href="#additional-permissions">{{ text('licensing.permissions') }}</a>
+  </div>
+</section>
+<section class="guide">{{ permissions }}</section>
+<section id="attribution">
+  <h2>{{ text('licensing.credit_title') }}</h2>
+  <p>{{ inline('licensing.credit') }}</p>
+  <blockquote>{{ inline('licensing.attribution', version=version, registry='https://riskregistry.ai/', cc=cc, permissions='#additional-permissions') }}</blockquote>
+  <p>{{ inline('licensing.citation') }}</p>
+  <blockquote>{{ text('licensing.example', version=version, identifier=sample.id) }}</blockquote>
+</section>
+<section id="third-party">
+  <h2>{{ text('licensing.third_party_title') }}</h2>
+  {{ block('licensing.third_party') }}
+  {% if rr.editions %}<p>{{ inline('licensing.frameworks', frameworks=prefix ~ '/frameworks/') }}</p>{% endif %}
+</section>
+<section id="commercial">
+  <h2>{{ text('licensing.commercial_title') }}</h2>
+  {{ block('licensing.commercial') }}
+  <p><strong>{{ text('licensing.contact') }}</strong></p>
+</section>
