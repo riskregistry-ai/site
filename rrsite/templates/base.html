@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>{{ title }}{% if path != '/' or prefix %} · AI Risk Registry{% endif %}{% if prefix %} · {{ version }}{% endif %}</title>
+<title>{{ title }}{% if path != '/' or prefix %} · {{ text('site.title') }}{% endif %}{% if prefix %} · {{ version }}{% endif %}</title>
 <link rel="canonical" href="{{ origin }}{{ route }}">
 <link rel="alternate" type="application/json" href="{{ twin }}">
 <link rel="icon" href="{{ archive }}/assets/mark.svg">
@@ -12,22 +12,22 @@
 <script src="{{ archive }}/assets/registry.js" defer></script>
 </head>
 <body data-base="{{ prefix }}" data-version="{{ version }}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ text('nav.skip') }}</a>
 <header class="mast">
   <div class="wrap top">
-    <a href="{{ prefix }}/" class="wordmark" aria-label="AI Risk Registry home"><span class="brand">R-</span>riskregistry</a>
-    <nav aria-label="Main" class="main-nav">
-    {% for label,url in [('Browse','/browse'),('Frameworks','/frameworks/'),('Methodology','/methodology'),('Releases','/releases/'),('Data & API','/data/'),('Using the risks','/use/')] %}
-      <a {% if label == section %}aria-current="page"{% endif %} href="{{ ('' if label == 'Releases' else prefix) ~ url }}">{{ label }}</a>
+    <a href="{{ prefix }}/" class="wordmark" aria-label="{{ text('nav.home') }}"><span class="brand">{{ text('site.mark') }}</span>{{ text('site.wordmark') }}</a>
+    <nav aria-label="{{ text('nav.main') }}" class="main-nav">
+    {% for key,url in [('browse','/browse'),('frameworks','/frameworks/'),('methodology','/methodology'),('releases','/releases/'),('data','/data/'),('use','/use/')] %}
+      <a {% if key == section %}aria-current="page"{% endif %} href="{{ ('' if key == 'releases' else prefix) ~ url }}">{{ text('nav.' ~ key) }}</a>
     {% endfor %}
     </nav>
     <div class="tools">
       {% if path not in ('/','/browse') or prefix %}
-      <a class="icon" aria-label="Search the registry" title="Search the registry" href="{{ prefix }}/browse#q">
+      <a class="icon" aria-label="{{ text('nav.search') }}" title="{{ text('nav.search') }}" href="{{ prefix }}/browse#q">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
       </a>
       {% endif %}
-      <button hidden class="icon" type="button" id="theme" aria-label="Change theme" title="Change theme">
+      <button hidden class="icon" type="button" id="theme" aria-label="{{ text('nav.theme') }}" title="{{ text('nav.theme') }}">
         <svg data-icon="system" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
         <svg data-icon="light" hidden viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
         <svg data-icon="dark" hidden viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>
@@ -35,30 +35,32 @@
     </div>
   </div>
 </header>
-{% if section in ['Methodology','Using the risks'] %}
-{% set tabs=[('Classification','/methodology'),('Boundaries','/boundaries'),('Decisions','/decisions'),('Identifier scheme','/spec')] if section=='Methodology' else [('Using the risks','/use'),('FAQ','/use/faq'),('Licensing and contributions','/use/licensing')] %}
-<nav aria-label="{{ section }}" class="subnav"><div class="wrap">
-  {% for tab,loc in tabs %}<a href="{{ prefix }}{{ loc }}" {% if path==loc %}aria-current="page"{% endif %}>{{ tab }}</a>{% endfor %}
+{% if section in ['methodology','use'] %}
+{% set tabs=[('classification','/methodology'),('boundaries','/boundaries'),('decisions','/decisions'),('spec','/spec')] if section=='methodology' else [('use','/use'),('faq','/use/faq'),('licensing','/use/licensing')] %}
+<nav aria-label="{{ text('nav.' ~ section) }}" class="subnav"><div class="wrap">
+  {% for key,loc in tabs %}<a href="{{ prefix }}{{ loc }}" {% if path==loc %}aria-current="page"{% endif %}>{{ text('nav.' ~ key) }}</a>{% endfor %}
 </div></nav>
 {% endif %}
 {% if prefix %}
 <div class="pinned"><div class="wrap row">
-  <span>Viewing release <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</span>
-  <a href="/">Open current registry <span aria-hidden="true">→</span></a>
+  <span>{{ text('preview.viewing' if preview else 'nav.viewing') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</span>
+  <a href="/">{{ text('nav.current') }} <span aria-hidden="true">→</span></a>
 </div></div>
 {% endif %}
 <main class="wrap page" id="main">
 {% block content %}{% endblock %}
 </main>
 <footer><div class="wrap row">
-  <div><a class="wordmark" href="{{ prefix }}/"><span class="brand">R-</span>AI Risk Registry</a>
-    <div class="fine">Release <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</div>
+  <div><a class="wordmark" href="{{ prefix }}/"><span class="brand">{{ text('site.mark') }}</span>{{ text('site.title') }}</a>
+    {% if path != '/releases' or not preview %}
+    <div class="fine">{{ text('preview.label' if preview else 'nav.release') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</div>
+    {% endif %}
   </div>
-  <nav aria-label="Footer">
-    <a href="{{ prefix }}/use/faq">FAQ</a>
-    <a href="{{ prefix }}/use/licensing">Terms and corrections</a>
-    <a href="{{ prefix }}/data/">Downloads</a>
-    <a href="{{ twin }}">JSON</a>
+  <nav aria-label="{{ text('nav.footer') }}">
+    <a href="{{ prefix }}/use/faq">{{ text('nav.faq') }}</a>
+    <a href="{{ prefix }}/use/licensing">{{ text('nav.terms') }}</a>
+    <a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a>
+    <a href="{{ twin }}">{{ text('common.json') }}</a>
   </nav>
 </div></footer>
 </body>

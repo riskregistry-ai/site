@@ -4,44 +4,44 @@
 {{ crumbs(edition,node) }}
 <div class="split">
 <article>
-  <div class="actions"><span class="eyebrow">Link record</span>{{ tag(link.basis) }}{% if link.secondary %}{{ tag('secondary') }}{% endif %}{% if link.named_example %}{{ tag('named_example') }}{% endif %}</div>
-  <h1>{{ item.id }} and {{ node.id }}</h1>
+  <div class="actions"><span class="eyebrow">{{ text('link.record') }}</span>{{ tag(link.basis) }}{% if link.secondary %}{{ tag('secondary') }}{% endif %}{% if link.named_example %}{{ tag('named_example') }}{% endif %}</div>
+  <h1>{{ title }}</h1>
   <div class="comparison">
-    <div><span class="eyebrow">Registry risk</span>{{ ref(item) }}</div>
+    <div><span class="eyebrow">{{ text('link.risk') }}</span>{{ ref(item) }}</div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div><span class="eyebrow">Framework node</span><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node.name }}</a></div>
+    <div><span class="eyebrow">{{ text('common.framework_node') }}</span><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node.name }}</a></div>
   </div>
   {% if link.basis=="direct" %}
-    <p class="lead">The risk {{ relations[link.relation] }} the situations {% if node.axis=="control" %}the control seeks to prevent{% else %}described by this node{% endif %}.</p>
+    <p class="lead">{{ inline('link.control' if node.axis=='control' else 'link.direct', relation=text('relation.' ~ link.relation)) }}</p>
   {% else %}
-    <p class="lead">This {{ link.basis|pretty }} link supplies context. It contributes no direct coverage.</p>
+    <p class="lead">{{ inline('link.context', basis=link.basis|pretty) }}</p>
   {% endif %}
-  {% if link.secondary %}<p class="small muted">This secondary link identifies an attack the control helps prevent. The primary links describe failures in the control itself.</p>{% endif %}
-  <section><h2>Reasoning</h2>
+  {% if link.secondary %}<p class="small muted">{{ inline('link.secondary') }}</p>{% endif %}
+  <section><h2>{{ text('link.reasoning') }}</h2>
     <p>{{ prose(link.rationale) }}</p>
     {% if link.get("argument") is string and link.argument and link.argument != link.rationale %}<p>{{ prose(link.argument) }}</p>{% endif %}
     {% if link.get("argument") is mapping %}
       {% for field,value in link.argument.items() if value and value != link.rationale %}<p><strong>{{ field|pretty|capitalize }}</strong> · {{ prose(value) }}</p>{% endfor %}
     {% endif %}
     {% if link.get("companion") %}<p>{{ prose(link.companion.mechanism) }}</p>{% if link.companion.get("additional_condition") %}<p>{{ prose(link.companion.additional_condition) }}</p>{% endif %}{% endif %}
-    {% if link.get("evidences") %}<p>Evidence for {% if (edition.id,link.evidences.parent) in rr.nodes %}<a class="mono" href="{{ prefix }}{{ npath(edition.id,link.evidences.parent) }}/">{{ link.evidences.parent }}</a>{% else %}{{ link.evidences.parent }}{% endif %}.</p>{% endif %}
-    {% if link.claims %}<p class="fine">Parts of {{ node.id }} · {% for claim in link.claims %}<span class="mono">{{ claim }}</span>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    {% if link.get("evidences") %}<p>{{ text('link.evidence') }} {% if (edition.id,link.evidences.parent) in rr.nodes %}<a class="mono" href="{{ prefix }}{{ npath(edition.id,link.evidences.parent) }}/">{{ link.evidences.parent }}</a>{% else %}{{ link.evidences.parent }}{% endif %}.</p>{% endif %}
+    {% if link.claims %}<p class="fine">{{ text('link.parts', node=node.id) }} · {% for claim in link.claims %}<span class="mono">{{ claim }}</span>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
   </section>
   {% if link.basis=="direct" %}
   <section>
-    <h2>Where the scopes overlap</h2>
+    <h2>{{ text('link.overlap') }}</h2>
     <div class="regions">
-      {% for key,label in [('shared','Shared'),('registry_only','Registry only'),('upstream_only','Source only')] %}
-      <section class="region {{ key }}"><h3>{{ label }}</h3>
+      {% for key in ['shared','registry_only','upstream_only'] %}
+      <section class="region {{ key }}"><h3>{{ text('link.' ~ key) }}</h3>
         {% for case in link.regions[key] %}
         <div>
           {% if case.get('situation') %}<div class="fine mono">{{ case.situation }}</div>{% endif %}
           <p>{{ prose(case.text) }}</p>
-          {% if case.get("covered_by") %}<div class="fine">Covered by
+          {% if case.get("covered_by") %}<div class="fine">{{ text('link.covered_by') }}
             {% for uid in case.covered_by %}{% if uid in rr.records %}<a class="mono" href="{{ prefix }}{{ rpath(uid) }}">{{ uid }}</a>{% else %}{{ uid }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}
           </div>{% endif %}
         </div>
-        {% else %}<p class="muted">No separate cases.</p>{% endfor %}
+        {% else %}<p class="muted">{{ inline('link.no_cases') }}</p>{% endfor %}
       </section>
       {% endfor %}
     </div>
@@ -49,7 +49,7 @@
   {% endif %}
 </article>
 {% call sidebar(origin ~ archive ~ path) %}
-  <section><h3>Reading this link</h3><a href="{{ prefix }}/methodology#links">Relation definitions</a><br><a href="{{ prefix }}{{ epath(edition.id) }}/#method">Mapping method</a></section>
+  <section><h3>{{ text('link.guide') }}</h3><a href="{{ prefix }}/methodology#links">{{ text('link.definitions') }}</a><br><a href="{{ prefix }}{{ epath(edition.id) }}/#method">{{ text('common.mapping_method') }}</a></section>
 {% endcall %}
 </div>
 {% endblock %}

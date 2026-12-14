@@ -3,9 +3,9 @@
 {% block content %}
 <div class="reading">
   <p class="mono fine">404</p>
-  <h1>Record unavailable</h1>
-  <p>The requested page or release could not be found. Check the identifier, or open the <a href="/releases/">release history</a> to locate an earlier definition.</p>
+  <h1>{{ title }}</h1>
+  <p>{{ inline('missing.explanation', history='/releases/') }}</p>
   {{ search() }}
-  <p><a href="/browse">Browse the registry</a></p>
+  <p><a href="/browse">{{ text('browse.title') }}</a></p>
 </div>
 {% endblock %}

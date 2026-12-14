@@ -4,6 +4,11 @@
   const get = (selector) => document.querySelector(selector);
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const { base, version } = document.body.dataset;
+  const messages = /* site messages */ {};
+  function message(key, values) {
+    return messages[key].replace(/{{\s*(\w+)\s*}}/g, (_, name) => values[name]);
+  }
+
   const modes = ["system", "light", "dark"];
   const toggle = get("#theme");
   const scheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -18,12 +23,11 @@
     const active =
       mode === "system" ? (scheme.matches ? "dark" : "light") : mode;
     document.documentElement.dataset.theme = active;
-    const title =
-      "Theme: " +
-      mode +
-      ". Switch to " +
-      modes[(modes.indexOf(mode) + 1) % modes.length] +
-      ".";
+    const next = modes[(modes.indexOf(mode) + 1) % modes.length];
+    const title = message("theme", {
+      mode: messages["theme." + mode],
+      next: messages["theme." + next],
+    });
     toggle.title = title;
     toggle.setAttribute("aria-label", title);
     for (const icon of toggle.querySelectorAll("svg"))
@@ -48,9 +52,9 @@
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
-        button.textContent = "Copied";
+        button.textContent = messages.copied;
       } catch {
-        button.textContent = "Select citation to copy";
+        button.textContent = messages.copy_failed;
       }
     });
   }
@@ -88,7 +92,10 @@
         );
         if (!row.hidden) count++;
       }
-      get("#node-count").textContent = count + " of " + rows.length + " nodes";
+      get("#node-count").textContent = message("nodes", {
+        count,
+        total: rows.length,
+      });
     }
     findNode.addEventListener("input", filterNodes);
     coverage.addEventListener("change", filterNodes);
@@ -135,7 +142,7 @@
   let index;
   let revision = 0;
   async function search(text, allowed, request) {
-    count.textContent = "Searching…";
+    count.textContent = messages.searching;
     results.replaceChildren();
     try {
       index ||= fetch(base + "/search-index.json").then(async (response) => {
@@ -164,20 +171,15 @@
         hits.push({ item, score });
       }
       hits.sort((a, b) => b.score - a.score);
-      count.textContent =
-        hits.length + (hits.length === 1 ? " result" : " results");
+      count.textContent = message(hits.length === 1 ? "result" : "results", {
+        count: hits.length,
+      });
       if (!hits.length) {
-        results.append(
-          node(
-            "p",
-            "No matching records. Try another phrase or clear the filters.",
-            "notice",
-          ),
-        );
+        results.append(node("p", messages.no_results, "notice"));
         return;
       }
       const list = node("ol", null, "contents");
-      const more = node("button", "Show more results", "button");
+      const more = node("button", messages.show_more, "button");
       more.type = "button";
       results.append(list, more);
       let cursor = 0;
@@ -201,14 +203,8 @@
     } catch {
       index = null;
       if (request !== revision) return;
-      results.append(
-        node(
-          "p",
-          "The search index is unavailable. Browse the hierarchy below.",
-          "notice",
-        ),
-      );
-      count.textContent = "Search unavailable";
+      results.append(node("p", messages.search_error, "notice"));
+      count.textContent = messages.unavailable;
       tree.hidden = false;
       controls.hidden = false;
     }
@@ -252,8 +248,9 @@
     if (text) {
       search(text.toLowerCase(), active ? allowed : null, revision);
     } else {
-      count.textContent =
-        allowed.size + (allowed.size === 1 ? " risk" : " risks");
+      count.textContent = message(allowed.size === 1 ? "risk" : "risks", {
+        count: allowed.size,
+      });
     }
   }
   let debounce;

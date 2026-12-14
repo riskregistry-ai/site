@@ -1,25 +1,25 @@
 {% extends "base.html" %}
 {% from "macros.html" import tag with context %}
 {% block content %}
-<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ prefix }}/frameworks/">Frameworks</a></nav>
+<nav class="crumbs" aria-label="{{ text('common.breadcrumb') }}"><a href="{{ prefix }}/frameworks/">{{ text('nav.frameworks') }}</a></nav>
 <div class="split">
 <article>
   <h1>{{ edition.name }}</h1>
-  <p class="fine">{{ edition.nodes|length }} nodes · {{ edition.risk_count }} linked risks</p>
+  <p class="fine">{{ text('edition.summary', nodes=edition.nodes|length, risks=edition.risk_count) }}</p>
   <div class="coverage">
     {% for fit in fit_types %}<div><span class="eyebrow">{{ fit|pretty }}</span><strong>{{ edition.counts[fit] }}</strong></div>{% endfor %}
   </div>
   <section>
-    <h2>Framework nodes</h2>
+    <h2>{{ text('edition.nodes') }}</h2>
     <div class="filters" data-node-filter hidden>
-      <label>Find a node<input type="search" id="find-node" placeholder="Search by name or ID"></label>
-      <label>Coverage<select id="coverage"><option value="">Any coverage</option>
+      <label>{{ text('edition.find') }}<input type="search" id="find-node" placeholder="{{ text('edition.placeholder') }}"></label>
+      <label>{{ text('common.coverage') }}<select id="coverage"><option value="">{{ text('edition.any_coverage') }}</option>
       {% for fit in fit_types %}<option value="{{ fit }}">{{ fit|pretty|capitalize }}</option>{% endfor %}
       </select></label>
       <span role="status" class="fine" id="node-count"></span>
     </div>
-    <div class="table" role="region" aria-label="Nodes and coverage" tabindex="0">
-      <table><thead><tr><th>Node</th><th>Coverage</th><th>Links</th></tr></thead><tbody>
+    <div class="table" role="region" aria-label="{{ text('edition.table') }}" tabindex="0">
+      <table><thead><tr><th>{{ text('common.node') }}</th><th>{{ text('common.coverage') }}</th><th>{{ text('common.links') }}</th></tr></thead><tbody>
         {% for node in edition.nodes %}
         <tr data-fit="{{ node.fit }}">
           <td><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node.name }}</a></td>
@@ -31,24 +31,24 @@
     </div>
   </section>
   <section id="method" class="reading">
-    <h2>Mapping method</h2>
+    <h2>{{ text('common.mapping_method') }}</h2>
     {{ edition.methodology|md }}
   </section>
 </article>
 <aside class="panel">
-  <h2 class="eyebrow">Edition</h2>
+  <h2 class="eyebrow">{{ text('edition.title') }}</h2>
   <section>
-    <h3>Crosswalk</h3>
+    <h3>{{ text('edition.crosswalk') }}</h3>
     <dl class="meta">
-      <dt>ID</dt><dd class="mono">{{ edition.id }}</dd>
-      <dt>Revision</dt><dd class="mono">{{ edition.revision }}</dd>
-      <dt>Core</dt><dd class="mono">{{ edition.core }}</dd>
-      <dt>Source type</dt><dd>{{ edition.axis|pretty|capitalize }}</dd>
+      <dt>{{ text('common.id') }}</dt><dd class="mono">{{ edition.id }}</dd>
+      <dt>{{ text('edition.revision') }}</dt><dd class="mono">{{ edition.revision }}</dd>
+      <dt>{{ text('common.core') }}</dt><dd class="mono">{{ edition.core }}</dd>
+      <dt>{{ text('edition.source_type') }}</dt><dd>{{ edition.axis|pretty|capitalize }}</dd>
     </dl>
-    <div class="actions"><a href="#method">Mapping method</a><a href="{{ archive }}{{ path }}/">Pinned edition</a></div>
-    <div class="actions"><a href="{{ data }}/crosswalks/{{ edition.id }}/edition.json">Full JSON</a></div>
+    <div class="actions"><a href="#method">{{ text('common.mapping_method') }}</a><a href="{{ archive }}{{ path }}/">{{ text('edition.pinned') }}</a></div>
+    <div class="actions"><a href="{{ data }}/crosswalks/{{ edition.id }}/edition.json">{{ text('edition.json') }}</a></div>
   </section>
-  <section><h3>Source</h3>
+  <section><h3>{{ text('common.source') }}</h3>
     {% if external(edition.url) %}<a href="{{ edition.url }}" rel="external noreferrer">{{ edition.name }} ↗</a>{% endif %}
     <p>{{ edition.terms }}</p>
   </section>

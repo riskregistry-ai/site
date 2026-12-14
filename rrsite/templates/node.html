@@ -4,35 +4,35 @@
 {{ crumbs(edition) }}
 <div class="split">
 <article>
-  <div class="actions"><span class="mono record-id">{{ node.id }}</span>{{ tag(node.fit) }}<span class="eyebrow">Coverage</span></div>
+  <div class="actions"><span class="mono record-id">{{ node.id }}</span>{{ tag(node.fit) }}<span class="eyebrow">{{ text('common.coverage') }}</span></div>
   <h1>{{ node.name }}</h1>
-  <p class="fine">{{ node.axis|pretty|capitalize }} · {{ node.shape|pretty|capitalize }} · {{ node.mappings|length }} links</p>
+  <p class="fine">{{ node.axis|pretty|capitalize }} · {{ node.shape|pretty|capitalize }} · {{ text('node.link_count', count=node.mappings|length) }}</p>
   <section>
-    <h2>What the node contains</h2>
+    <h2>{{ text('node.contents') }}</h2>
     {% if node.claims %}
-    <p class="muted small">Each part has its own coverage decision. A covered part can still have limits. Read the explanation alongside the links below.</p>
+    <p class="muted small">{{ inline('node.parts') }}</p>
     <ul class="contents parts">
       {% for claim in node.claims %}
       <li id="claim-{{ loop.index }}">
         <div class="actions"><span class="mono">{{ claim.id }}</span>{{ tag(claim.kind) }}</div>
         {% if claim.get("control") %}<p><strong>{{ claim.control }}</strong></p>{% endif %}
-        {% if claim.get("object") %}<p class="small"><strong>Object</strong> · {{ claim.object }}</p>{% endif %}
+        {% if claim.get("object") %}<p class="small"><strong>{{ text('node.object') }}</strong> · {{ claim.object }}</p>{% endif %}
         {% if claim.get("role") or claim.get("obligation") %}<p class="fine">{{ claim.get("role","")|pretty|capitalize }}{% if claim.get("obligation") %} · {{ claim.obligation|pretty }}{% endif %}</p>{% endif %}
-        {% if claim.get("condition") %}<p><strong>Condition</strong> · {{ claim.condition }}</p>{% endif %}
-        {% if claim.get("inverted") %}<p><strong>Failure</strong> · {{ claim.inverted }}</p>{% endif %}
+        {% if claim.get("condition") %}<p><strong>{{ text('node.condition') }}</strong> · {{ claim.condition }}</p>{% endif %}
+        {% if claim.get("inverted") %}<p><strong>{{ text('node.failure') }}</strong> · {{ claim.inverted }}</p>{% endif %}
         {% if claim.reason %}<p>{{ prose(claim.reason) }}</p>{% endif %}
         {% if claim.get("rule") %}<p class="fine">{{ claim.rule }}</p>{% endif %}
       </li>
       {% endfor %}
     </ul>
-    {% else %}<p>This edition does not break the node into parts.</p>{% endif %}
+    {% else %}<p>{{ inline('node.no_parts') }}</p>{% endif %}
   </section>
   <section id="links">
-    <h2>Links to registry risks</h2>
+    <h2>{{ text('node.links') }}</h2>
     {% if node.mappings %}
-      <p class="muted small">Follow a link to see its reasoning. The relation runs from each risk to this node.</p>
-      <div class="table" role="region" aria-label="Links to risks" tabindex="0">
-        <table><thead><tr><th>Risk</th><th>Relation to node</th></tr></thead><tbody>
+      <p class="muted small">{{ inline('node.direction') }}</p>
+      <div class="table" role="region" aria-label="{{ text('node.links_table') }}" tabindex="0">
+        <table><thead><tr><th>{{ text('common.risk') }}</th><th>{{ text('node.relation') }}</th></tr></thead><tbody>
         {% for link in node.mappings %}
         <tr><td>{{ ref(rr.records[link.risk_id]) }}</td>
           <td>{{ relation(edition.id,node.id,link) }}</td>
@@ -40,10 +40,10 @@
         {% endfor %}
         </tbody></table>
       </div>
-    {% else %}<p>No links in this edition.</p>{% endif %}
+    {% else %}<p>{{ inline('node.no_links') }}</p>{% endif %}
   </section>
   {% if node.dropped %}
-  <section><details class="disclosure"><summary>Alternatives considered ({{ node.dropped|length }})</summary>
+  <section><details class="disclosure"><summary>{{ text('node.alternatives', count=node.dropped|length) }}</summary>
     <ul class="contents">
     {% for dropped in node.dropped %}
       <li>{% if dropped.risk_id in rr.records %}{{ ref(rr.records[dropped.risk_id]) }}{% else %}<span class="mono">{{ dropped.risk_id }}</span>{% endif %}
@@ -54,12 +54,12 @@
   {% endif %}
 </article>
 {% call sidebar(origin ~ archive ~ path ~ '/') %}
-  <section><h3>Source</h3>
-    {% if external(node.url) %}<a href="{{ node.url }}" rel="external noreferrer">Publisher’s record ↗</a><br>{% endif %}
-    <a href="{{ prefix }}{{ epath(edition.id) }}/#method">How we mapped this edition</a>
+  <section><h3>{{ text('common.source') }}</h3>
+    {% if external(node.url) %}<a href="{{ node.url }}" rel="external noreferrer">{{ text('node.publisher') }}</a><br>{% endif %}
+    <a href="{{ prefix }}{{ epath(edition.id) }}/#method">{{ text('node.method') }}</a>
   </section>
-  <section><h3>On this page</h3>
-    <a href="#links">Links to risks</a>
+  <section><h3>{{ text('common.contents') }}</h3>
+    <a href="#links">{{ text('node.links_table') }}</a>
   </section>
 {% endcall %}
 </div>

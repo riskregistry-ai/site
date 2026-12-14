@@ -2,6 +2,16 @@
 
 Use [the bundle workflow](README.md) for a deployable release with its query service, MCP service, retained releases and file inventory. For template development, the following command builds a static document root on its own.
 
+## Edit website wording
+
+Edit [content.md](content.md) and rebuild. Each `#` heading groups entries for the editor. A `##` heading is the stable identifier that a template requests. Change the text beneath it. For example, edit `home.frameworks.link` to change the home page link, or `frameworks.introduction` to change the sentence that includes `{{ edition_count }}`.
+
+Keep placeholder names unchanged. The build supplies their values for the page being rendered. For a link like `[Browse the hierarchy]({{ browse }})`, edit the words in brackets. The template sets the destination for the current or pinned view. The file accepts named placeholders only.
+
+Use plain text for headings, labels and browser messages. Body paragraphs support Markdown emphasis, inline code and links. The contribution steps are a Markdown list. Templates use `text` for plain text, `inline` for a single Markdown paragraph and `block` for a Markdown block. The build inserts browser messages into the static script. No browser or query service needs the source file.
+
+The Releases page and its JSON counterpart show the first official release as pending until that version is built. `release.first` sets the first official version. Keep this value fixed for later releases so previews stay out of the history. Preview data, citations and the query service retain the version of the distribution they actually serve.
+
 ## Build a preview
 
 Use the repository's locked Python environment. WeasyPrint needs Pango and its native dependencies. On Apple Silicon with Homebrew, set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` if the dynamic loader cannot find them.
@@ -35,7 +45,7 @@ The hierarchy, references, downloads and editorial pages remain readable without
 
 ## Verify the generated site
 
-Run the small public sample through the actual generator and inspect its output. The suite covers both forms of risk identity, links in both directions, source overlap and exclusions, a core-only release, a retained-release listing, malformed input and invalid digests.
+Run the small public sample through the actual generator and inspect its output. The suite checks a one-file copy edit in both views and covers both forms of risk identity, links in both directions, source overlap and exclusions, a core-only release, preview and official release listings, malformed input and invalid digests.
 
 ```sh
 python -m unittest discover -s tests -p 'test_site*.py' -v

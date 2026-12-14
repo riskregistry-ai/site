@@ -1,10 +1,10 @@
 {% macro search() %}
 <form role="search" class="search" action="{{ prefix }}/browse" method="get" data-search hidden>
-  <label for="q" class="sr-only">Search the registry or enter an identifier</label>
-  <input id="q" type="search" name="q" autocomplete="off" placeholder="Search, or enter an ID such as {{ sample.id }}">
-  <button type="submit" class="button">Search</button>
+  <label for="q" class="sr-only">{{ text('search.label') }}</label>
+  <input id="q" type="search" name="q" autocomplete="off" placeholder="{{ text('search.placeholder', example=sample.id) }}">
+  <button type="submit" class="button">{{ text('common.search') }}</button>
 </form>
-<noscript><p>Follow the <a href="{{ prefix }}/browse">classification tree</a> or <a href="{{ prefix }}/frameworks/">framework index</a> to find a record.</p></noscript>
+<noscript><p>{{ inline('search.fallback', browse=prefix ~ '/browse', frameworks=prefix ~ '/frameworks/') }}</p></noscript>
 {% endmacro %}
 
 {% macro ref(item) %}
@@ -16,23 +16,23 @@
 {% endmacro %}
 
 {% macro sidebar(citation,extra="") %}
-<aside class="panel" aria-label="Reference">
-  <h2 class="eyebrow">Reference</h2>
+<aside class="panel" aria-label="{{ text('common.reference') }}">
+  <h2 class="eyebrow">{{ text('common.reference') }}</h2>
   <section>
-    <h3>Citation</h3>
+    <h3>{{ text('reference.citation') }}</h3>
     <div class="mono cite">{{ citation }}</div>
     <div class="actions">
-      <button type="button" class="plain" data-copy="{{ citation }}" hidden>Copy citation</button>
-      <a href="{{ origin }}{{ archive }}{{ path }}">Pinned page</a>
+      <button type="button" class="plain" data-copy="{{ citation }}" hidden>{{ text('reference.copy') }}</button>
+      <a href="{{ origin }}{{ archive }}{{ path }}">{{ text('reference.pinned') }}</a>
     </div>
   </section>
   {% if extra %}{{ extra }}{% endif %}
-  <section><h3>Record</h3>
+  <section><h3>{{ text('common.record') }}</h3>
     <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
     <div class="actions">
-      <a href="{{ twin }}">JSON</a>
-      {% if path.startswith('/R-') %}<a href="{{ route }}.md">Markdown</a>{% endif %}
-      <a href="{{ prefix }}/use/licensing#contribute">Propose a correction</a>
+      <a href="{{ twin }}">{{ text('common.json') }}</a>
+      {% if path.startswith('/R-') %}<a href="{{ route }}.md">{{ text('common.markdown') }}</a>{% endif %}
+      <a href="{{ prefix }}/use/licensing#contribute">{{ text('common.correction') }}</a>
     </div>
   </section>
   {{ caller() if caller is defined else '' }}
@@ -40,21 +40,21 @@
 {% endmacro %}
 
 {% macro crumbs(edition,node=None) %}
-<nav aria-label="Breadcrumb" class="crumbs">
-  <a href="{{ prefix }}/frameworks/">Frameworks</a>
+<nav aria-label="{{ text('common.breadcrumb') }}" class="crumbs">
+  <a href="{{ prefix }}/frameworks/">{{ text('nav.frameworks') }}</a>
   <a href="{{ prefix }}{{ epath(edition.id) }}/">{{ edition.name }}</a>
   {% if node %}<a href="{{ prefix }}{{ npath(edition.id,node.id) }}/" class="mono">{{ node.id }}</a>{% endif %}
 </nav>
 {% endmacro %}
 
 {% macro relation(key,node,link) %}
-<a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}">{% if link.basis == 'companion' %}Companion link{% elif link.basis == 'evidence' %}Evidence link{% else %}{{ relations[link.relation]|capitalize }}{% endif %} <span aria-hidden="true">→</span></a>
+<a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}">{% if link.basis == 'companion' %}{{ text('relation.companion') }}{% elif link.basis == 'evidence' %}{{ text('relation.evidence') }}{% else %}{{ text('relation.' ~ link.relation)|capitalize }}{% endif %} <span aria-hidden="true">→</span></a>
 {% if link.secondary %}{{ tag('secondary') }}{% endif %}
 {% endmacro %}
 
 {% macro link_table(mappings) %}
-<div class="table" tabindex="0" role="region" aria-label="Framework links">
-<table><thead><tr><th scope="col">Framework</th><th scope="col">Node</th><th scope="col">Risk to node</th></tr></thead>
+<div class="table" tabindex="0" role="region" aria-label="{{ text('common.framework_links') }}">
+<table><thead><tr><th scope="col">{{ text('common.framework') }}</th><th scope="col">{{ text('common.node') }}</th><th scope="col">{{ text('relation.direction') }}</th></tr></thead>
 <tbody>
 {% for key,node,link in mappings %}
   <tr><td><a href="{{ prefix }}{{ epath(key) }}/">{{ rr.editions[key].name }}</a></td>

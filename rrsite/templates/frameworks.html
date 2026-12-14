@@ -1,11 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Frameworks</h1>
-<p class="lead">{% if rr.editions %}This release covers {{ rr.editions|length }} framework edition{{ 's' if rr.editions|length != 1 }}. {% endif %} Each crosswalk explains which situations its source describes, where they overlap registry risks and what remains uncovered.</p>
+<h1>{{ title }}</h1>
+{% set edition_count=rr.editions|length %}
+<p class="lead">{% if edition_count == 1 %}{{ inline('frameworks.one_edition', edition_count=edition_count) }}
+  {% elif edition_count %}{{ inline('frameworks.introduction', edition_count=edition_count) }}
+  {% endif %}
+  {{ inline('frameworks.crosswalks') }}</p>
 {% if rr.editions %}
-<div class="table" role="region" aria-label="Framework coverage" tabindex="0">
+<div class="table" role="region" aria-label="{{ text('common.framework_coverage') }}" tabindex="0">
 <table class="counts">
-  <thead><tr><th>Framework and edition</th><th>Nodes</th><th>Full</th><th>Partial</th><th>None</th><th>Out of scope</th><th>Risks linked</th></tr></thead>
+  <thead><tr>
+    <th>{{ text('frameworks.edition') }}</th>
+    <th>{{ text('frameworks.nodes') }}</th>
+    <th>{{ text('frameworks.full_title') }}</th>
+    <th>{{ text('frameworks.partial_title') }}</th>
+    <th>{{ text('frameworks.none_title') }}</th>
+    <th>{{ text('frameworks.out_of_scope_title') }}</th>
+    <th>{{ text('frameworks.risks') }}</th>
+  </tr></thead>
   <tbody>
     {% for key,edition in rr.editions.items() %}
     <tr><th scope="row"><a href="{{ prefix }}{{ epath(key) }}/">{{ edition.name }}</a></th>
@@ -18,16 +30,16 @@
 </table>
 </div>
 <section class="reading">
-  <h2>Reading the table</h2>
-  <p>A node is one item in a particular edition, such as a threat, requirement or outcome. Coverage describes the situations linked to risks across the entire node. Several risks together can provide full coverage.</p>
+  <h2>{{ text('frameworks.legend') }}</h2>
+  <p>{{ inline('frameworks.coverage') }}</p>
   <dl class="legend">
-    <dt>Full</dt><dd>Registry risks cover all in-scope situations.</dd>
-    <dt>Partial</dt><dd>At least one situation remains outside the linked risks.</dd>
-    <dt>None</dt><dd>The node is in scope, with no direct coverage.</dd>
-    <dt>Out of scope</dt><dd>The item falls outside the scope of risk mapping.</dd>
+    <dt>{{ text('frameworks.full_title') }}</dt><dd>{{ inline('frameworks.full') }}</dd>
+    <dt>{{ text('frameworks.partial_title') }}</dt><dd>{{ inline('frameworks.partial') }}</dd>
+    <dt>{{ text('frameworks.none_title') }}</dt><dd>{{ inline('frameworks.none') }}</dd>
+    <dt>{{ text('frameworks.out_of_scope_title') }}</dt><dd>{{ inline('frameworks.out_of_scope') }}</dd>
   </dl>
-  <p>Risk counts refer to distinct risks in an edition. The same risk can appear in several editions.</p>
-  <a href="{{ prefix }}/methodology#links">How to read a framework link</a>
+  <p>{{ inline('frameworks.counts') }}</p>
+  <a href="{{ prefix }}/methodology#links">{{ text('method.links_title') }}</a>
 </section>
-{% else %}<p class="notice">This release contains the registry core alone. <a href="{{ prefix }}/browse">Browse the hierarchy</a></p>{% endif %}
+{% else %}<p class="notice">{{ inline('frameworks.empty', browse=prefix ~ '/browse') }}</p>{% endif %}
 {% endblock %}

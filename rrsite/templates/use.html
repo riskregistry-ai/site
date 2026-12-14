@@ -4,62 +4,58 @@
 <article class="reading">
 <h1>{{ title }}</h1>
 {% if path=='/use' %}
-  <p class="lead">Use a registry identifier to give readers the same starting point across documents, reports and systems.</p>
-  <section><h2>Find a risk</h2>
-    <p><a href="{{ prefix }}/browse">Browse the hierarchy</a> or search for a phrase. Read the description and concern alongside the defining pair. For a harm, look for the protected subject. For other risks, look for the control and the object it acts on.</p>
+  <p class="lead">{{ inline('use.introduction') }}</p>
+  <section><h2>{{ text('use.find_title') }}</h2>
+    <p>{{ inline('use.find', browse=prefix ~ '/browse') }}</p>
   </section>
-  <section><h2>Classify a statement</h2>
-    <p>Identify what the statement is about. An adversary can exploit a technical condition, an organization can fail in a duty, and a person can suffer harm. One incident can involve all four.</p>
-    <p>Use the <a href="{{ prefix }}/spec">classification rules</a> to locate each part and the <a href="{{ prefix }}/boundaries">boundary guide</a> to distinguish nearby risks.</p>
+  <section><h2>{{ text('use.classify_title') }}</h2>
+    <p>{{ inline('use.classify') }}</p>
+    <p>{{ inline('use.compare', spec=prefix ~ '/spec', boundaries=prefix ~ '/boundaries') }}</p>
   </section>
-  <section><h2>Start from another framework</h2>
-    <p>Choose a <a href="{{ prefix }}/frameworks/">framework edition</a>. Open a node to see coverage across its parts. Follow a link to compare the situations both sources share and those unique to each.</p>
+  <section><h2>{{ text('use.framework_title') }}</h2>
+    <p>{{ inline('use.framework', frameworks=prefix ~ '/frameworks/') }}</p>
   </section>
-  <section><h2>Cite a risk</h2>
-    <p>For an exact reference, include the release. The pinned page preserves the definition and crosswalks you used.</p>
-    <blockquote>{{ sample.name }}. AI Risk Registry. <a class="mono" href="{{ archive }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ version }}</a></blockquote>
+  <section><h2>{{ text('common.cite') }}</h2>
+    <p>{{ inline('use.cite') }}</p>
+    <blockquote>{{ sample.name }}. {{ text('site.title') }}. <a class="mono" href="{{ archive }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ version }}</a></blockquote>
   </section>
-  <section><h2>Use the data in your own tools</h2>
-    <p><a href="{{ prefix }}/data/">Download a release</a> for local use. The API accepts queries for individual records and relationships. MCP provides a read-only interface to the same material.</p>
+  <section><h2>{{ text('use.tools_title') }}</h2>
+    <p>{{ inline('use.tools', data=prefix ~ '/data/') }}</p>
   </section>
 {% elif path=='/use/faq' %}
-  <section><h2>What does the registry cover?</h2><p>It describes risks that arise from AI systems. The hierarchy distinguishes adversarial conduct, technical conditions, organizational failures and harm. A record identifies the risk and explains why it matters.</p></section>
-  <section><h2>How does it relate to other frameworks?</h2><p>Each <a href="{{ prefix }}/frameworks/">crosswalk</a> describes a particular edition. Use the source link to check the publisher’s wording and the relation to understand the overlap.</p></section>
-  <section><h2>Does a mapping establish compliance?</h2><p>No. Coverage describes how closely two definitions correspond. Whether a particular duty applies or has been met depends on facts about the organization and its activities.</p></section>
-  <section><h2>Why might a node have partial coverage?</h2><p>A publisher may combine several situations in one node. An individual risk can capture one of them precisely while others extend beyond the registry. The node page records those limits.</p></section>
-  <section><h2>Can a risk change?</h2><p>Corrections receive a new release. Include a release in your citation when it matters which definition you read. The <a href="{{ prefix }}/spec">identifier scheme</a> explains the stability rules.</p></section>
-  <section><h2>How do I propose a correction?</h2><p>Identify the record, cite the release and give a concrete case. Review the <a href="{{ prefix }}/use/licensing#contribute">contribution guidance</a> for the evidence maintainers need.</p></section>
+  <section><h2>{{ text('faq.coverage_question') }}</h2><p>{{ inline('faq.coverage') }}</p></section>
+  <section><h2>{{ text('faq.frameworks_question') }}</h2><p>{{ inline('faq.frameworks', frameworks=prefix ~ '/frameworks/') }}</p></section>
+  <section><h2>{{ text('faq.compliance_question') }}</h2><p>{{ inline('faq.compliance') }}</p></section>
+  <section><h2>{{ text('faq.partial_question') }}</h2><p>{{ inline('faq.partial') }}</p></section>
+  <section><h2>{{ text('faq.changes_question') }}</h2><p>{{ inline('faq.changes', spec=prefix ~ '/spec') }}</p></section>
+  <section><h2>{{ text('faq.correction_question') }}</h2><p>{{ inline('faq.correction', contribute=prefix ~ '/use/licensing#contribute') }}</p></section>
 {% else %}
-  <section><h2>Using a release</h2>
-    <p>This distribution is available for local evaluation. Publication and redistribution terms are pending. Refer to the source terms for each framework before reusing publisher material.</p>
-    {% if rr.editions %}<p>Each <a href="{{ prefix }}/frameworks/">framework edition</a> identifies its source and records the terms for its crosswalk.</p>{% endif %}
+  <section><h2>{{ text('licensing.release_title') }}</h2>
+    <p>{{ inline('licensing.release') }}</p>
+    {% if rr.editions %}<p>{{ inline('licensing.frameworks', frameworks=prefix ~ '/frameworks/') }}</p>{% endif %}
   </section>
-  <section><h2>Editorial responsibility</h2>
-    <p>Risk Registry maintains the definitions and mappings. Reviewers reach independent judgments before reconciling them against the evidence. Maintainers publish approved changes in versioned releases.</p>
-    <p>Model Monster supports the registry by providing hosting.</p>
+  <section><h2>{{ text('licensing.responsibility_title') }}</h2>
+    <p>{{ inline('licensing.responsibility') }}</p>
+    <p>{{ inline('licensing.host') }}</p>
   </section>
-  <section id="contribute"><h2>Propose a correction</h2>
-    <p>Prepare a proposal for the maintainers through the public data repository. For this local preview, save the proposal with your review notes.</p>
-    <ol>
-      <li>Name the record and release. For a mapping, include the edition and source node.</li>
-      <li>Quote the statement in question and describe a concrete case it gets wrong.</li>
-      <li>Suggest wording and cite the source or nearby record that supports it.</li>
-    </ol>
-    <a class="button" href="{{ prefix }}/proposal.md" download>Download proposal template</a>
+  <section id="contribute"><h2>{{ text('common.correction') }}</h2>
+    <p>{{ inline('licensing.proposal') }}</p>
+    {{ block('licensing.steps') }}
+    <a class="button" href="{{ prefix }}/proposal.md" download>{{ text('licensing.download') }}</a>
   </section>
 {% endif %}
 </article>
 <aside class="panel">
-  <h2 class="eyebrow">Quick reference</h2>
-  <section><h3>Example record</h3>
+  <h2 class="eyebrow">{{ text('use.reference') }}</h2>
+  <section><h3>{{ text('use.example') }}</h3>
     <a href="{{ prefix }}{{ rpath(sample.id) }}" class="mono">{{ sample.id }}</a>
     <p>{{ sample.name }}</p>
   </section>
-  <section><h3>More information</h3>
+  <section><h3>{{ text('use.more') }}</h3>
     <ul class="stack">
-      <li><a href="{{ prefix }}/methodology">Classification</a></li>
-      <li><a href="{{ prefix }}/use/faq">Frequently asked questions</a></li>
-      <li><a href="{{ prefix }}/use/licensing#contribute">Propose a correction</a></li>
+      <li><a href="{{ prefix }}/methodology">{{ text('nav.classification') }}</a></li>
+      <li><a href="{{ prefix }}/use/faq">{{ text('faq.title') }}</a></li>
+      <li><a href="{{ prefix }}/use/licensing#contribute">{{ text('common.correction') }}</a></li>
     </ul>
   </section>
 </aside>

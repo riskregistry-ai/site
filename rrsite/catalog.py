@@ -15,16 +15,11 @@ TYPES = {
     "risks": "Risk",
 }
 PARENTS = {"domains": "class_id", "patterns": "domain_id", "risks": "pattern_id"}
-RELATIONS = {
-    "equivalent": "covers the same situations as",
-    "subset_of": "covers a subset of",
-    "superset_of": "covers a superset of",
-    "related": "overlaps with",
-}
+# Stable direction keys. The publisher supplies the reader-facing wording.
 EDGES = {
-    "causes": ("Can cause", "Can result from"),
-    "exploits": ("Exploits", "Can be exploited by"),
-    "enabled_by": ("Can be enabled by", "Can enable"),
+    "causes": ("causes", "caused_by"),
+    "exploits": ("exploits", "exploited_by"),
+    "enabled_by": ("enabled_by", "enables"),
 }
 FIT = ("full", "partial", "none", "out_of_scope")
 

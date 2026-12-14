@@ -345,6 +345,8 @@ class TestSite(unittest.TestCase):
         self.assertIn("https://api.example/openapi.json", self.page("/data"))
         self.assertIn("https://rr.example/mcp", self.page("/data"))
         rules = self.page("/spec")
+        self.assertIn("hexadecimal", rules)
+        self.assertNotIn("hexadecimal", self.page("/methodology"))
         self.assertIn('href="#rule-1"', rules)
         self.assertNotIn("<script>alert(1)", rules)
         self.assertNotIn('href="javascript:', rules)
@@ -482,7 +484,16 @@ class TestSite(unittest.TestCase):
         (history / "data").mkdir(parents=True)
         make_release(history / "data" / "202612.0")
         self.build(pin, "--history", history)
-        self.assertIn("202612.0", self.page("/releases"))
+        listing = self.page("/releases")
+        self.assertIn("202701.1", listing)
+        self.assertIn("(pending)", listing)
+        self.assertNotIn("202612.0", listing)
+        self.assertNotIn("/releases/202701.1/", listing)
+        self.assertNotIn("202612.1", listing.split("<main", 1)[1])
+        self.assertEqual(
+            read_json(self.site / "releases.json"),
+            {"current": None, "previous": [], "pending": "202701.1"},
+        )
         self.assertIn(
             "Open current registry", self.page("/releases/202612.1/R-1110.001")
         )
@@ -491,6 +502,22 @@ class TestSite(unittest.TestCase):
             self.assertNotIn("LLM01", p.read_text())
             self.assertNotIn("Sample framework", p.read_text())
         self.assertIn("Example law", self.page("/R-4110.001"))
+
+    def test_official_release_history_excludes_previews(self):
+        history = self.root / "old"
+        (history / "data").mkdir(parents=True)
+        for version in ("202612.5", "202701.1"):
+            make_release(history / "data" / version, version)
+        self.build(make_release(self.release, "202702.1"), "--history", history)
+        listing = self.page("/releases")
+        self.assertIn('href="/releases/202702.1/"', listing)
+        self.assertIn('href="/releases/202701.1/"', listing)
+        self.assertNotIn("202612.5", listing)
+        self.assertNotIn("(pending)", listing)
+        self.assertEqual(
+            read_json(self.site / "releases.json")["previous"],
+            [{"release": "202701.1", "date": "2026-12-14"}],
+        )
 
     def test_bad_pin_and_malformed_release(self):
         pin = make_release(self.release)

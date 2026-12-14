@@ -3,12 +3,12 @@
 {% block content %}
 <div class="split">
 <div>
-  <h1>AI Risk Registry</h1>
-  <p class="lead">A classification of risks arising from AI systems. Each risk has an identifier, a definition and an explanation of why it matters. Follow the links to see how risks relate to one another and to other frameworks.</p>
-  <p class="fine mono">Release {{ version }} · {{ rr.core.classes|length }} classes · {{ rr.core.domains|length }} domains · {{ rr.core.patterns|length }} patterns · {{ rr.core.risks|length }} risks</p>
+  <h1>{{ text('site.title') }}</h1>
+  <p class="lead">{{ inline('home.intro') }}</p>
+  <p class="fine mono">{{ text('preview.version' if preview else 'common.release', version=version) }} · {{ text('home.counts', classes=rr.core.classes|length, domains=rr.core.domains|length, patterns=rr.core.patterns|length, risks=rr.core.risks|length) }}</p>
   {{ search() }}
   <section class="space">
-    <div class="row"><h2>Classification</h2><a class="small" href="/browse">Browse patterns and risks <span aria-hidden="true">→</span></a></div>
+    <div class="row"><h2>{{ text('nav.classification') }}</h2><a class="small" href="/browse">{{ text('home.browse') }} <span aria-hidden="true">→</span></a></div>
     <div class="classes">
       {% for cls in rr.core.classes %}
       <section class="family">
@@ -24,36 +24,36 @@
     </div>
   </section>
   <section class="callout row">
-    <div><h2>Read a risk record</h2>
-    <p>Start with the defining pair, then look at the concern, related risks and framework links.</p></div>
-    <a href="{{ rpath(sample.id) }}" class="button primary">Open {{ sample.id }} <span aria-hidden="true">→</span></a>
+    <div><h2>{{ text('home.sample.title') }}</h2>
+    <p>{{ inline('home.sample.intro') }}</p></div>
+    <a href="{{ rpath(sample.id) }}" class="button primary">{{ text('home.sample.link', identifier=sample.id) }} <span aria-hidden="true">→</span></a>
   </section>
 </div>
-<aside class="panel" aria-label="Reference">
-  <h2 class="eyebrow">Reference</h2>
-  <section><h3>Current release</h3>
+<aside class="panel" aria-label="{{ text('common.reference') }}">
+  <h2 class="eyebrow">{{ text('common.reference') }}</h2>
+  <section><h3>{{ text('preview.current' if preview else 'home.current') }}</h3>
     <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
-    <div class="actions"><a href="{{ archive }}/">Release notes</a><a href="/releases/">All releases</a></div>
+    <div class="actions"><a href="{{ archive }}/">{{ text('preview.notes' if preview else 'common.release_notes') }}</a><a href="/releases/">{{ text('home.releases') }}</a></div>
   </section>
-  <section><h3>Cite a risk</h3>
+  <section><h3>{{ text('common.cite') }}</h3>
     <div class="mono cite">riskregistry:{{ sample.id }}</div>
-    <a href="{{ archive }}{{ rpath(sample.id) }}">Pinned citation</a>
+    <a href="{{ archive }}{{ rpath(sample.id) }}">{{ text('home.pinned') }}</a>
   </section>
   {% if rr.editions %}
-  <section><h3>Frameworks</h3>
-    <a href="/frameworks/">See how risks map to external references</a>
+  <section><h3>{{ text('nav.frameworks') }}</h3>
+    <a href="/frameworks/">{{ text('home.frameworks.link') }}</a>
     <ul class="stack">
       {% for key,edition in rr.editions.items() %}<li><a href="{{ epath(key) }}/">{{ edition.name }}</a></li>{% endfor %}
     </ul>
   </section>
   {% endif %}
-  <section><h3>Methodology</h3>
-    <a href="/methodology">Classification rules</a><br>
-    <a href="/boundaries">Boundary guide</a><br>
-    <a href="/decisions">Design decisions</a>
+  <section><h3>{{ text('nav.methodology') }}</h3>
+    <a href="/methodology">{{ text('common.classification_rules') }}</a><br>
+    <a href="/boundaries">{{ text('boundaries.title') }}</a><br>
+    <a href="/decisions">{{ text('decisions.title') }}</a>
   </section>
-  <section><h3>Data and tools</h3>
-    <a href="/data/">Downloads, API and MCP</a>
+  <section><h3>{{ text('home.data.title') }}</h3>
+    <a href="/data/">{{ text('home.data.link') }}</a>
   </section>
 </aside>
 </div>

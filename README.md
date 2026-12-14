@@ -2,6 +2,8 @@
 
 Build the site from a selected, verified public distribution. The generator needs no editorial workspace, product checkout, database or keys. It produces a static document root and a small read-only HTTP service for combined queries and MCP.
 
+Edit website wording in [content.md](content.md). The [editing guide](SITE.md#edit-website-wording) explains the placeholders and how the build uses them.
+
 ## Local build
 
 Use Python 3.12 or later with uv and the native libraries for WeasyPrint. On Apple Silicon with Homebrew, set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` if required by Pango. Install the declared packages and test with

@@ -5,16 +5,14 @@ import re
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote
 
 import jinja2
-import markdown
 from markupsafe import Markup, escape
 from weasyprint import HTML
 
 from .catalog import (
     FIT,
-    RELATIONS,
     Catalog,
     canonical_id,
     copy_release,
@@ -25,6 +23,7 @@ from .catalog import (
     record_path,
     summary,
 )
+from .content import SiteCopy, external, guide, render_guide
 
 PACKAGE = Path(__file__).parent
 RR_ID = re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
@@ -37,77 +36,42 @@ def write_json(path, obj):
     )
 
 
-def external(value):
-    return (
-        isinstance(value, str)
-        and urlsplit(value).scheme in ("https", "http")
-        and bool(urlsplit(value).netloc)
-    )
-
-
-class SafeLinkTree(markdown.treeprocessors.Treeprocessor):
-    """Keep guidance links within the HTTP(S) and in-page fragment vocabulary."""
-
-    def run(self, root):
-        for element in root.iter():
-            if element.tag == "a":
-                href = element.get("href", "")
-                if not (href.startswith("#") or external(href)):
-                    element.tag = "span"
-                    element.attrib.clear()
-            if element.tag == "img":
-                element.tag = "span"
-                element.text = element.get("alt", "")
-                element.attrib.clear()
-            if element.tag == "h1":
-                element.tag = "h2"
-
-
-def render_guide(text):
-    parser = markdown.Markdown(extensions=["tables", "toc", "sane_lists"])
-    parser.preprocessors.deregister("html_block")
-    parser.inlinePatterns.deregister("html")
-    parser.treeprocessors.register(SafeLinkTree(parser), "public_links", 0)
-    body = Markup(parser.convert(text))
-    return body, parser.toc_tokens
-
-
-def guide(text):
-    return render_guide(text)[0]
-
-
-def labels(item):
+def labels(item, text):
     if item.get("protected_subject"):
         return [
-            ("Protective regime", item["protective_regime"]),
-            ("Protected subject", item["protected_subject"]),
+            (text("record.regime"), item["protective_regime"]),
+            (text("record.subject"), item["protected_subject"]),
         ]
     return [
-        ("Control", item["control"]),
-        ("Object of control", item["object_of_control"]),
+        (text("record.control"), item["control"]),
+        (text("record.object"), item["object_of_control"]),
     ]
 
 
-def definition(item):
-    pair = labels(item)
+def definition(item, text):
+    pair = labels(item, text)
     lines = [item["description"]] + [f"**{label}**\n\n{body}" for label, body in pair]
-    return "\n\n".join([*lines, "**Concern**", item["concern"]])
+    return "\n\n".join([*lines, f"**{text('record.concern')}**", item["concern"]])
 
 
-def markdown_record(catalog, item):
+def markdown_record(catalog, item, text):
     uid = item["id"]
-    body = definition(item) if catalog.types[uid] == "Risk" else item["description"]
+    body = (
+        definition(item, text) if catalog.types[uid] == "Risk" else item["description"]
+    )
     lines = [
         f"# {canonical_id(uid)} · {item['name']}",
-        f"Release {catalog.version}",
+        text("common.release", version=catalog.version),
         body,
     ]
     for child in catalog.children[uid]:
         lines.append(f"- {canonical_id(child['id'])} · {child['name']}")
     for label, other, edge in catalog.edges[uid]:
-        lines.append(f"**{label} {other['id']} · {other['name']}**\n\n{edge['note']}")
+        lines.append(
+            f"**{text('edge.' + label)} {other['id']} · {other['name']}**\n\n{edge['note']}"
+        )
     for key, node, link in catalog.mappings[uid]:
-        secondary = ", secondary" if link["secondary"] else ""
+        secondary = ", " + text("download.secondary") if link["secondary"] else ""
         lines.append(
             f"- {catalog.editions[key]['name']} · {node} ({link['relation']}, {link['basis']}{secondary})"
         )
@@ -116,18 +80,25 @@ def markdown_record(catalog, item):
 
 def make_downloads(env, catalog, dest):
     """Generate readable exports from the same public records as the HTML views."""
+    text = env.globals["text"]
     if "registry.md" not in catalog.manifest["files"]:
         with (dest / "registry.md").open("w", encoding="utf-8") as out:
-            out.write(f"# AI Risk Registry\n\nRelease {catalog.version}\n\n")
+            out.write(
+                f"# {text('site.title')}\n\n{text('common.release', version=catalog.version)}\n\n"
+            )
             for group in catalog.core["classes"]:
                 for item in [group, *catalog.descendants[group["id"]]]:
-                    out.write(markdown_record(catalog, item) + "\n")
+                    out.write(markdown_record(catalog, item, text) + "\n")
     if "registry.pdf" not in catalog.manifest["files"]:
         source = env.get_template("print.html").render()
         HTML(string=source).write_pdf(dest / "registry.pdf")
 
 
-def environment(catalog, args, history):
+def environment(catalog, args, history, copy):
+    first = copy.text("release.first")
+    if not re.fullmatch(r"[0-9]{6}\.[0-9]", first):
+        raise ValueError("content.md: release.first must be a release number")
+    official = [item for item in history if item["release"] >= first]
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(PACKAGE / "templates"),
         autoescape=True,
@@ -146,7 +117,11 @@ def environment(catalog, args, history):
         version=catalog.version,
         origin=args.origin,
         api=args.api_origin,
-        history=history,
+        text=copy.text,
+        inline=copy.inline,
+        block=copy.block,
+        preview=catalog.version < first,
+        history=official,
         external=external,
         archive="/releases/" + catalog.version,
         data="/data/" + catalog.version,
@@ -154,8 +129,7 @@ def environment(catalog, args, history):
         epath=edition_path,
         npath=node_path,
         lpath=link_path,
-        labels=labels,
-        relations=RELATIONS,
+        labels=lambda item: labels(item, copy.text),
         fit_types=FIT,
         sample=catalog.core["risks"][0],
     )
@@ -168,6 +142,7 @@ class Renderer:
     def __init__(self, site, env, rr, prefix):
         self.site = site
         self.env = env
+        self.text = env.globals["text"]
         self.rr = rr
         self.prefix = prefix
         self.urls = set()
@@ -219,29 +194,41 @@ class Renderer:
     def render(self):
         rr = self.rr
         release = rr.version
+        text = self.text
+        preview = self.env.globals["preview"]
         if self.prefix:
-            self.page("/", f"Release {release}", "release", "Releases", rr.manifest)
+            title = text(
+                "preview.version" if preview else "common.release", version=release
+            )
+            self.page("/", title, "release", "releases", rr.manifest)
         else:
-            self.page("/", "AI Risk Registry", "home", "", rr.manifest)
+            self.page("/", text("site.title"), "home", "", rr.manifest)
+            listing = {
+                "current": None if preview else release,
+                "previous": self.env.globals["history"],
+            }
+            if preview:
+                listing["pending"] = text("release.first")
             self.page(
                 "/releases",
-                "Releases",
+                text("nav.releases"),
                 "release",
-                "Releases",
-                {
-                    "current": release,
-                    "previous": self.env.globals["history"],
-                },
+                "releases",
+                listing,
                 directory=True,
             )
             self.page(
-                "/404", "Record unavailable", "missing", "", {"error": "missing_record"}
+                "/404",
+                text("missing.title"),
+                "missing",
+                "",
+                {"error": "missing_record"},
             )
         self.page(
             "/browse",
-            "Browse the registry",
+            text("browse.title"),
             "browse",
-            "Browse",
+            "browse",
             {
                 "release": release,
                 "records": self.prefix + "/search-index.json",
@@ -252,8 +239,12 @@ class Renderer:
             {"release": release, "records": rr.index},
         )
         (self.site / self.prefix.strip("/") / "proposal.md").write_text(
-            f"# AI Risk Registry correction\n\nRelease {release}\n\n"
-            "## Identifier and source\n\n## Current text\n\n## Concrete case\n\n## Proposed change and evidence\n",
+            f"# {text('proposal.title')}\n\n{text('common.release', version=release)}\n\n"
+            + "\n\n".join(
+                "## " + text("proposal." + part)
+                for part in ("identifier", "current", "case", "change")
+            )
+            + "\n",
             encoding="utf-8",
         )
         self.records()
@@ -271,7 +262,7 @@ class Renderer:
                 path,
                 item["name"],
                 "record",
-                "Browse",
+                "browse",
                 payload,
                 uid=uid,
                 item=item,
@@ -281,16 +272,16 @@ class Renderer:
                 summaries=payload.get("child_links", []),
             )
             (self.site / (self.prefix + path + ".md").lstrip("/")).write_text(
-                markdown_record(rr, item), encoding="utf-8"
+                markdown_record(rr, item, self.text), encoding="utf-8"
             )
 
     def frameworks(self):
         rr = self.rr
         self.page(
             "/frameworks",
-            "Frameworks",
+            self.text("nav.frameworks"),
             "frameworks",
-            "Frameworks",
+            "frameworks",
             {
                 "release": rr.version,
                 "editions": [
@@ -305,7 +296,7 @@ class Renderer:
                 edition_path(key),
                 edition["name"],
                 "edition",
-                "Frameworks",
+                "frameworks",
                 {
                     "release": rr.version,
                     **edition,
@@ -320,7 +311,7 @@ class Renderer:
                     node_path(key, node_id),
                     node["name"],
                     "node",
-                    "Frameworks",
+                    "frameworks",
                     {
                         "release": rr.version,
                         "edition": key,
@@ -334,9 +325,9 @@ class Renderer:
                     rid = link["risk_id"]
                     self.page(
                         link_path(key, node_id, rid),
-                        f"{rid} and {node_id}",
+                        self.text("link.title", risk=rid, node=node_id),
                         "link",
-                        "Frameworks",
+                        "frameworks",
                         {
                             "release": rr.version,
                             "edition": key,
@@ -352,10 +343,10 @@ class Renderer:
     def guide_pages(self):
         rr = self.rr
         for path, title, key in (
-            ("methodology", "How the registry classifies risks", "methodology"),
-            ("spec", "Identifier scheme and rules", "rules"),
-            ("decisions", "Design decisions", "decisions"),
-            ("boundaries", "Boundary guide", "boundaries"),
+            ("methodology", self.text("method.title"), "methodology"),
+            ("spec", self.text("spec.title"), "rules"),
+            ("decisions", self.text("decisions.title"), "decisions"),
+            ("boundaries", self.text("boundaries.title"), "boundaries"),
         ):
             content = rr.guides[key]
             # The page already has a title. Keep the source heading in the JSON twin.
@@ -364,7 +355,7 @@ class Renderer:
                 "/" + path,
                 title,
                 "method",
-                "Methodology",
+                "methodology",
                 {
                     "release": rr.version,
                     "title": title,
@@ -375,15 +366,15 @@ class Renderer:
                 contents=contents,
             )
         for path, title in (
-            ("/use", "How to use the registry"),
-            ("/use/faq", "Frequently asked questions"),
-            ("/use/licensing", "Licensing and contributions"),
+            ("/use", self.text("use.title")),
+            ("/use/faq", self.text("faq.title")),
+            ("/use/licensing", self.text("nav.licensing")),
         ):
             self.page(
                 path,
                 title,
                 "use",
-                "Using the risks",
+                "use",
                 {
                     "release": rr.version,
                     "title": title,
@@ -393,9 +384,9 @@ class Renderer:
             )
         self.page(
             "/data",
-            "Data & API",
+            self.text("nav.data"),
             "data",
-            "Data & API",
+            "data",
             {
                 "release": rr.version,
                 "manifest": f"/data/{rr.version}/manifest.json",
@@ -416,18 +407,24 @@ def build(args):
         release, manifest = copy_release(args.release, site, args.manifest_sha256)
         catalog = Catalog(release, manifest)
         version = catalog.version
-        env = environment(catalog, args, history_items(args.history, version))
+        copy = SiteCopy((PACKAGE.parent / "content.md").read_text(encoding="utf-8"))
+        text = copy.text
+        env = environment(catalog, args, history_items(args.history, version), copy)
         archive = site / "releases" / version
         shutil.copytree(PACKAGE / "assets", archive / "assets")
+        script = archive / "assets/registry.js"
+        script.write_text(
+            copy.javascript(script.read_text(encoding="utf-8")), encoding="utf-8"
+        )
         make_downloads(env, catalog, release)
         for prefix in ("", "/releases/" + version):
             Renderer(site, env, catalog, prefix).render()
         (site / "llms.txt").write_text(
-            f"# AI Risk Registry\n\nRelease {version}\n\n"
-            f"- [Public data and usage]({args.origin}/data/)\n"
-            f"- [Manifest]({args.origin}/data/{version}/manifest.json)\n"
-            f"- [OpenAPI]({args.api_origin}/openapi.json)\n"
-            f"- [MCP]({args.origin}/mcp)\n",
+            f"# {text('site.title')}\n\n{text('common.release', version=version)}\n\n"
+            f"- [{text('discovery.data')}]({args.origin}/data/)\n"
+            f"- [{text('discovery.manifest')}]({args.origin}/data/{version}/manifest.json)\n"
+            f"- [{text('discovery.openapi')}]({args.api_origin}/openapi.json)\n"
+            f"- [{text('data.mcp')}]({args.origin}/mcp)\n",
             encoding="utf-8",
         )
         site.replace(dest)

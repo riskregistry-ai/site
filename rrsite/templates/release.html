@@ -3,33 +3,42 @@
 <div class="reading">
   <h1>{{ title }}</h1>
   {% if prefix %}
-    <p class="fine">{{ manifest.date }} · Core <span class="mono">{{ manifest.core }}</span></p>
+    <p class="fine">{{ manifest.date }} · {{ text('common.core') }} <span class="mono">{{ manifest.core }}</span></p>
     <p class="lead">{{ manifest.notes }}</p>
-    <section><h2>In this release</h2>
+    <section><h2>{{ text('release.summary') }}</h2>
       <ul>
-        <li><a href="{{ prefix }}/browse">{{ rr.core.risks|length }} risks</a> in {{ rr.core.classes|length }} classes, {{ rr.core.domains|length }} domains and {{ rr.core.patterns|length }} patterns</li>
-        <li>{{ rr.core.relationships|length }} directed relationships</li>
-        <li><a href="{{ prefix }}/frameworks/">{{ rr.editions|length }} crosswalk editions</a></li>
+        <li>{{ inline('release.structure',
+            risk_total=text('common.risk_count', count=rr.core.risks|length),
+            browse=prefix ~ '/browse', class_count=rr.core.classes|length,
+            domain_count=rr.core.domains|length, pattern_count=rr.core.patterns|length) }}</li>
+        <li>{{ text('release.relationships', count=rr.core.relationships|length) }}</li>
+        <li><a href="{{ prefix }}/frameworks/">{{ text('release.editions', count=rr.editions|length) }}</a></li>
       </ul>
       <div class="actions">
-        <a class="button primary" href="{{ prefix }}/browse">Browse the release</a>
-        <a class="button" href="{{ prefix }}/data/">Release data</a>
+        <a class="button primary" href="{{ prefix }}/browse">{{ text('release.browse') }}</a>
+        <a class="button" href="{{ prefix }}/data/">{{ text('release.data') }}</a>
       </div>
     </section>
-    <section><h2>How to cite this release</h2>
-      <p>Include the release after the identifier. A pinned reference keeps the definition and its published mappings together.</p>
+    <section><h2>{{ text('release.cite_title') }}</h2>
+      <p>{{ inline('release.cite') }}</p>
       <p><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ version }}</a></p>
     </section>
     {% set deprecated=rr.core.risks|selectattr("status","equalto","deprecated")|list %}
     {% if deprecated %}
-    <section><h2>Deprecated records</h2><ul>{% for item in deprecated %}<li><a href="{{ prefix }}{{ rpath(item.id) }}">{{ item.id }} {{ item.name }}</a></li>{% endfor %}</ul></section>
+    <section><h2>{{ text('release.deprecated') }}</h2><ul>{% for item in deprecated %}<li><a href="{{ prefix }}{{ rpath(item.id) }}">{{ item.id }} {{ item.name }}</a></li>{% endfor %}</ul></section>
     {% endif %}
-  {% else %}
-    <p class="lead">Each release identifies a core dataset and the crosswalk editions published with it. Open a release to browse the definitions used at that date.</p>
+  {% elif preview %}
     <ul class="contents">
-      <li><h2><a class="mono" href="{{ archive }}/">{{ version }}</a> <span class="chip active">Current</span></h2>
+      <li><h2><span class="mono">{{ text('release.first') }}</span> {{ text('release.pending') }}</h2>
+        <p>{{ inline('release.first_note') }}</p>
+      </li>
+    </ul>
+  {% else %}
+    <p class="lead">{{ inline('release.introduction') }}</p>
+    <ul class="contents">
+      <li><h2><a class="mono" href="{{ archive }}/">{{ version }}</a> <span class="chip active">{{ text('release.current') }}</span></h2>
         <p class="fine">{{ manifest.date }}</p><p>{{ manifest.notes }}</p>
-        <div class="actions"><a href="{{ archive }}/">Release notes</a><a href="{{ prefix }}/data/">Downloads</a></div>
+        <div class="actions"><a href="{{ archive }}/">{{ text('common.release_notes') }}</a><a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a></div>
       </li>
       {% for item in history %}
         <li><h2><a class="mono" href="/releases/{{ item.release }}/">{{ item.release }}</a></h2><p class="fine">{{ item.date }}</p></li>
