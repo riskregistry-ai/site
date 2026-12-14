@@ -11,6 +11,15 @@
 <a href="{{ prefix }}{{ rpath(item.id) }}" class="ref"><span class="mono">{{ item.id|identifier }}</span> {{ item.name }}</a>
 {% endmacro %}
 
+{% macro publisher_quote(quote) %}
+{% if quote %}
+<figure class="publisher-quote">
+  <figcaption class="eyebrow">{{ text('common.publisher_wording') }}</figcaption>
+  <blockquote>{{ quote }}</blockquote>
+</figure>
+{% endif %}
+{% endmacro %}
+
 {% macro tag(value) %}
 <span class="chip {{ value }}">{{ value|pretty|capitalize }}</span>
 {% endmacro %}

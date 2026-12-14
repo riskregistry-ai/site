@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import ref,tag,sidebar,crumbs,relation with context %}
+{% from "macros.html" import ref,tag,sidebar,crumbs,relation,publisher_quote with context %}
 {% block content %}
 {{ crumbs(edition) }}
 <div class="split">
@@ -15,6 +15,7 @@
       {% for claim in node.claims %}
       <li id="claim-{{ loop.index }}">
         <div class="actions"><span class="mono">{{ claim.id }}</span>{{ tag(claim.kind) }}</div>
+        {{ publisher_quote(claim.get("display_quote")) }}
         {% if claim.get("control") %}<p><strong>{{ claim.control }}</strong></p>{% endif %}
         {% if claim.get("object") %}<p class="small"><strong>{{ text('node.object') }}</strong> · {{ claim.object }}</p>{% endif %}
         {% if claim.get("role") or claim.get("obligation") %}<p class="fine">{{ claim.get("role","")|pretty|capitalize }}{% if claim.get("obligation") %} · {{ claim.obligation|pretty }}{% endif %}</p>{% endif %}

@@ -1243,6 +1243,10 @@ Coverage
 
 Source
 
+## common.publisher_wording
+
+Publisher’s wording
+
 ## common.framework_node
 
 Framework node

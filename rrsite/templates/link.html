@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import ref,sidebar,crumbs,tag with context %}
+{% from "macros.html" import ref,sidebar,crumbs,tag,publisher_quote with context %}
 {% block content %}
 {{ crumbs(edition,node) }}
 <div class="split">
@@ -17,6 +17,7 @@
     <p class="lead">{{ inline('link.context', basis=link.basis|pretty) }}</p>
   {% endif %}
   {% if link.secondary %}<p class="small muted">{{ inline('link.secondary') }}</p>{% endif %}
+  {{ publisher_quote(link.get("decision_card", {}).get("display_quote")) }}
   <section><h2>{{ text('link.reasoning') }}</h2>
     <p>{{ prose(link.rationale) }}</p>
     {% if link.get("argument") is string and link.argument and link.argument != link.rationale %}<p>{{ prose(link.argument) }}</p>{% endif %}

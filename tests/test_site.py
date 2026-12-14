@@ -8,11 +8,15 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from rrsite.catalog import Catalog, read_json
+
+CLAIM_QUOTE = "Keep <script>literal</script> & R-1110.001 [...] **unchanged**."
+LINK_QUOTE = "Keep <script>literal</script> & R-1110.001\n\nSecond paragraph."
 
 
 def digest(path):
@@ -26,6 +30,7 @@ def make_release(
     include_edition=True,
     deprecated=False,
     secondary=False,
+    quotes=False,
     permissions=None,
 ):
     """A small, independently authored example of the wire format."""
@@ -184,6 +189,16 @@ def make_release(
                 }
             ],
         }
+        if quotes:
+            node = edition["nodes"][0]
+            node["claims"][0].update(
+                display_quote=CLAIM_QUOTE,
+                sources=[
+                    {"passage": "p1", "quote": span}
+                    for span in CLAIM_QUOTE.split(" [...] ")
+                ],
+            )
+            node["mappings"][0]["decision_card"] = {"display_quote": LINK_QUOTE}
         if secondary:
             direct = edition["nodes"][0]
             edition["axis"] = direct["axis"] = "control"
@@ -351,6 +366,10 @@ class TestSite(unittest.TestCase):
             "/releases/202612.0/frameworks/owasp_llm_2025/LLM01",
             self.page("/releases/202612.0/R-1110.001"),
         )
+        for suffix in ("", "/R-1110.001"):
+            page = self.page("/frameworks/owasp_llm_2025/LLM01" + suffix)
+            self.assertNotIn("Publisher’s wording", page)
+            self.assertNotIn("<blockquote", page)
         self.assertIn("https://api.example/openapi.json", self.page("/data"))
         self.assertIn("https://rr.example/mcp", self.page("/data"))
         rules = self.page("/spec")
@@ -494,6 +513,24 @@ class TestSite(unittest.TestCase):
         self.assertEqual(
             read_json(self.site / "R-1110.002.json")["superseded_by"], "R-1110.001"
         )
+
+    def test_publisher_quotations_are_plain_text_in_current_and_pinned_views(self):
+        self.build(make_release(self.release, quotes=True, secondary=True))
+        for base in ("", "/releases/202612.0"):
+            for node in ("LLM01", "E01"):
+                path = base + "/frameworks/owasp_llm_2025/" + node
+                for suffix, quote in (("", CLAIM_QUOTE), ("/R-1110.001", LINK_QUOTE)):
+                    with self.subTest(page=path + suffix):
+                        page = self.page(path + suffix)
+                        self.assertIn("Publisher’s wording", page)
+                        expected = escape(quote)
+                        self.assertIn(f"<blockquote>{expected}</blockquote>", page)
+                        self.assertNotIn("<script>literal</script>", page)
+                        data = read_json(
+                            self.site / (path + suffix + ".json").lstrip("/")
+                        )
+                        record = data["decision_card"] if suffix else data["claims"][0]
+                        self.assertEqual(record["display_quote"], quote)
 
     def test_secondary_is_independent_of_mapping_basis(self):
         self.build(make_release(self.release, secondary=True))

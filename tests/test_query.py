@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from starlette.testclient import TestClient
-from test_site import make_release
+from test_site import CLAIM_QUOTE, LINK_QUOTE, make_release
 
 from rrquery.app import create_app
 
@@ -19,13 +19,19 @@ class LookupTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         (root / "data").mkdir()
-        make_release(root / "data/202612.0")
+        make_release(root / "data/202612.0", quotes=True)
         make_release(root / "data/202611.0", "202611.0", include_edition=False)
         self.app = create_app(
             root, "202612.0", "https://registry.test", "https://api.registry.test"
         )
         self.client = TestClient(self.app, base_url="https://api.registry.test")
         self.enterContext(self.client)
+
+    def assert_quotes(self, data):
+        self.assertEqual(data["claims"][0]["display_quote"], CLAIM_QUOTE)
+        self.assertEqual(
+            data["mappings"][0]["decision_card"]["display_quote"], LINK_QUOTE
+        )
 
     def test_contract(self):
         endpoints = {
@@ -49,6 +55,8 @@ class LookupTests(unittest.TestCase):
                 )
                 self.assertEqual(response.status_code, 200, response.text[:350])
                 self.assertEqual(response.json()["release"], root.version)
+                if path == "/v1/editions/{edition}/{node}":
+                    self.assert_quotes(response.json())
         self.assertEqual(
             self.client.get("/v1/records/riskregistry:R-1110.001").json()["id"],
             "R-1110.001",
@@ -106,6 +114,8 @@ class LookupTests(unittest.TestCase):
                 )
                 self.assertFalse(result.get("isError"), str(result)[:350])
                 self.assertIn("202612.0", json.dumps(result))
+                if t["name"] == "get_node":
+                    self.assert_quotes(json.loads(result["content"][0]["text"]))
 
     def test_rate_bound(self):
         self.app.state.budget.capacity = 2
