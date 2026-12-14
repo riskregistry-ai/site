@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "macros.html" import ref,tag,sidebar,link_table with context %}
+{% block content %}
+<nav aria-label="Breadcrumb" class="crumbs">
+  <a href="{{ prefix }}/browse">Browse</a>
+  {% for parent in parents %}{{ ref(parent) }}{% endfor %}
+</nav>
+<div class="split">
+<article>
+  <div class="actions"><span class="mono record-id">{{ uid|identifier }}</span>{{ tag(item.status) }}<span class="eyebrow">{{ kind }}</span></div>
+  <h1>{{ item.name }}</h1>
+  {% if kind=='Risk' %}
+  <dl class="pair">{% for label,text in labels(item) %}
+    <div><dt class="eyebrow">{{ label }}</dt><dd>{{ text }}</dd></div>
+    {% endfor %}
+  </dl>
+  <section><h2>Description</h2><p>{{ prose(item.description) }}</p></section>
+  <section><h2>Concern</h2><p>{{ prose(item.concern) }}</p></section>
+  {% if rr.edges[uid] %}
+  <section><h2>Relationships</h2>
+    <p class="muted small">Each link illustrates a possible sequence. Follow a risk to explore its other connections.</p>
+    <ul class="edge-list">
+      {% for label,other,edge in rr.edges[uid] %}
+      <li><span class="edge-label">{{ label }}</span><div>{{ ref(other) }}<p>{{ prose(edge.note) }}</p></div></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if rr.mappings[uid] %}
+  <section><h2>Frameworks</h2>
+    <p class="small muted">Read each relation from this risk to the framework node. Open the relation to see where their scopes differ.</p>
+    {{ link_table(rr.mappings[uid]) }}
+  </section>
+  {% endif %}
+  {% else %}
+    <p class="lead">{{ prose(item.description) }}</p>
+    <section><h2>{{ {'Class':'Domains','Domain':'Patterns','Pattern':'Risks'}[kind] }}</h2>
+      <ul class="contents">
+      {% for child in children %}
+        <li><h3>{{ ref(child) }}</h3><p>{{ prose(child.description) }}</p></li>
+      {% else %}
+        <li>This {{ kind|lower }} has no child records in this release.</li>
+      {% endfor %}
+      </ul>
+    </section>
+    {% if summaries %}
+    <section><h2>Framework links held by risks</h2>
+    <p class="small muted">The links below apply to individual risks in this pattern.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Links by framework node">
+    <table><thead><tr><th>Framework node</th><th>Risks</th></tr></thead><tbody>
+      {% for row in summaries %}
+      <tr><td><a href="{{ prefix }}{{ npath(row.edition,row.node) }}/">{{ rr.editions[row.edition].name }} · <span class="mono">{{ row.node }}</span></a></td>
+        <td>{% for rid in row.risks %}<a class="mono" href="{{ prefix }}{{ lpath(row.edition,row.node,rid) }}">{{ rid }}</a>{{ ', ' if not loop.last }}{% endfor %}</td></tr>
+      {% endfor %}
+    </tbody></table></div>
+    </section>
+    {% endif %}
+  {% endif %}
+</article>
+{% call sidebar('riskregistry:' ~ (uid|identifier) ~ '@' ~ version) %}
+  <section><h3>History</h3>
+    <dl class="meta">
+      {% if item.get("introduced_in") %}<dt>Introduced</dt><dd class="mono">{{ item.introduced_in }}</dd>{% endif %}
+      {% if item.get("deprecated_in") %}<dt>Deprecated</dt><dd class="mono">{{ item.deprecated_in }}</dd>{% endif %}
+      <dt>Status</dt><dd>{{ item.status|capitalize }}</dd>
+    </dl>
+    {% if item.get('superseded_by') %}{% for rid in item.superseded_by %}{{ ref(rr.records[rid]) }}{% endfor %}{% endif %}
+  </section>
+  {% if kind=='Risk' %}
+  <section><h3>Within this pattern</h3>
+    <a href="{{ prefix }}{{ rpath(item.pattern_id) }}">{{ parents[-1].name }}</a>
+    <ul class="stack">
+      {% for sibling in rr.children[item.pattern_id] if sibling.id!=uid %}<li>{{ ref(sibling) }}</li>{% endfor %}
+    </ul>
+    <a href="{{ prefix }}/boundaries">Boundary guide</a>
+  </section>
+  {% endif %}
+  <section><h3>How to read this record</h3>
+    <a href="{{ prefix }}/spec">Identifier scheme</a><br>
+    <a href="{{ prefix }}/methodology">Classification rules</a>
+  </section>
+{% endcall %}
+</div>
+{% endblock %}

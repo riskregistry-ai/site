@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "macros.html" import ref,search,tag with context %}
+{% block content %}
+<h1>Browse the registry</h1>
+<p class="lead">Open a class to explore its domains, patterns and individual risks. Select an identifier to read its full definition.</p>
+{{ search() }}
+<div id="filters" class="filters" hidden>
+  <label>Class<select id="class"><option value="">All classes</option>
+    {% for cls in rr.core.classes %}<option value="{{ cls.id }}">{{ cls.name }}</option>{% endfor %}
+  </select></label>
+  {% if rr.editions %}
+  <label>Framework<select id="framework"><option value="">All frameworks</option>
+    {% for key,edition in rr.editions.items() %}<option value="{{ key }}">{{ edition.name }}</option>{% endfor %}
+  </select></label>
+  {% endif %}
+  <label>Status<select id="status"><option value="">Any status</option>
+    {% for status in rr.core.risks|map(attribute='status')|unique|sort %}<option value="{{ status }}">{{ status|capitalize }}</option>{% endfor %}
+  </select></label>
+  <button class="plain" type="button" id="reset">Clear filters</button>
+</div>
+<div id="browse-list">
+  <div class="row">
+    <p id="count" role="status" aria-live="polite" class="fine">{{ rr.core.risks|length }} risks</p>
+    <div class="actions" hidden id="open-control"><button class="plain" id="expand">Expand all</button><button class="plain" id="collapse">Collapse all</button></div>
+  </div>
+  <div id="search-results" hidden></div>
+  <div id="tree">
+    {% for cls in rr.core.classes %}
+    <details class="tree class" data-class="{{ cls.id }}" open>
+      <summary><span class="mono">{{ cls.id|identifier }}</span>{{ cls.name }}<span class="number">{{ rr.descendants[cls.id]|length }}</span></summary>
+      <div class="branch">
+        <p>{{ ref(cls) }}</p>
+        {% for domain in rr.children[cls.id] %}
+        <details class="tree domain">
+          <summary><span class="mono">{{ domain.id }}</span>{{ domain.name }}<span class="number">{{ rr.descendants[domain.id]|length }}</span></summary>
+          <div class="branch">
+            <p>{{ ref(domain) }}</p>
+            {% for pattern in rr.children[domain.id] %}
+            <details class="tree pattern">
+              <summary><span class="mono">{{ pattern.id }}</span>{{ pattern.name }}<span class="number">{{ rr.children[pattern.id]|length }}</span></summary>
+              <div class="branch">
+                <p>{{ ref(pattern) }}</p>
+                <ul class="leaves">
+                {% for risk in rr.children[pattern.id] %}
+                  <li data-id="{{ risk.id }}" data-class="{{ cls.id }}" data-frameworks="{{ rr.edition_ids(risk.id)|join(' ') }}" data-status="{{ risk.status }}">
+                    {{ ref(risk) }}{% if risk.status!='active' %} {{ tag(risk.status) }}{% endif %}
+                  </li>
+                {% else %}<li>This pattern has no risks in this release.</li>{% endfor %}
+                </ul>
+              </div>
+            </details>
+            {% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

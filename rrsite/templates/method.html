@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import ref with context %}
+{% block content %}
+<div class="split">
+<article class="reading">
+  <h1>{{ title }}</h1>
+  {% if guide_name=="boundaries" %}
+    <p class="lead">When two entries seem to fit, first identify the subject. For a threat, failure mode or governance failure, compare the control and its object. For harms, compare the interests protected.</p>
+    {% if content %}<section><h2>Worked examples</h2>{{ content|md }}</section>{% endif %}
+    <section><h2>Compare risks within a pattern</h2>
+      <p>Open a pattern to compare the definitions of its risks, then follow each risk to its defining pair.</p>
+      {% for cls in rr.core.classes %}
+      <details class="disclosure"><summary>{{ cls.name }}</summary>
+        <ul class="stack">
+        {% for domain in rr.children[cls.id] %}
+          {% for p in rr.children[domain.id] if rr.children[p.id]|length > 1 %}
+            <li>{{ ref(p) }} · {{ rr.children[p.id]|length }} risks</li>
+          {% endfor %}
+        {% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
+    </section>
+  {% else %}
+    <div class="guide">{{ content|md }}</div>
+  {% endif %}
+  {% if guide_name=="methodology" %}
+    <section id="links">
+      <h2>How to read a framework link</h2>
+      <p>Read from the registry risk to the framework node. For a control, the comparison concerns the situations the control is intended to prevent.</p>
+      <dl class="legend">
+        <dt>Equivalent</dt><dd>Both describe the same situations.</dd>
+        <dt>Subset</dt><dd>Every situation in the risk fits the node. The node also covers other situations.</dd>
+        <dt>Superset</dt><dd>Every situation in the node fits the risk. The risk also covers other situations.</dd>
+        <dt>Related</dt><dd>They share some situations. Each also covers situations outside the other.</dd>
+      </dl>
+      <p>Companion and evidence links provide context for a direct mapping. Their presence alone does not establish coverage.</p>
+    </section>
+  {% endif %}
+</article>
+<aside class="panel">
+  <h2 class="eyebrow">Methodology</h2>
+  <section>
+    <h3>Classification</h3>
+    <ul class="stack">
+    {% for cls in rr.core.classes %}<li>{{ ref(cls) }}</li>{% endfor %}
+    </ul>
+  </section>
+  <section><h3>Reference</h3>
+    <ul class="stack">
+      <li><a href="{{ prefix }}/spec">Full identifier scheme</a></li>
+      <li><a href="{{ data }}/guidance/rules.md">Rules in Markdown</a></li>
+      <li><a href="{{ prefix }}/frameworks/">Framework coverage</a></li>
+      <li><a href="{{ archive }}/">Release {{ version }}</a></li>
+    </ul>
+  </section>
+</aside>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AI Risk Registry · {{ version }}</title>
+<style>
+@page{size:A4;margin:19mm 18mm;@top-left{content:'AI Risk Registry · {{ version }}';font:9pt sans-serif;color:#4A5160}@bottom-right{content:counter(page);font:9pt monospace}}
+body{font:10pt/1.4 sans-serif;color:#16181D}
+article{break-inside:avoid;border-top:1pt solid #dadde3;padding-top:8pt;margin-top:16pt}
+h1,h2,h3,h4{break-after:avoid;margin:10pt 0 5pt}
+h2{break-before:page;font-size:17pt}h3{font-size:14pt}h4{font-size:12pt}
+p{margin:5pt 0}code{font-size:9pt;color:#0b5cad}
+</style></head>
+<body>
+<h1>AI Risk Registry</h1>
+<p>{{ manifest.date }} · Release {{ version }}</p>
+<p>Definitions and concerns for {{ rr.core.risks|length }} risks. For relationships, sources and crosswalks, visit {{ origin }}{{ archive }}/.</p>
+{% for cls in rr.core.classes %}
+<h2><code>{{ cls.id|identifier }}</code> {{ cls.name }}</h2><p>{{ cls.description }}</p>
+{% for domain in rr.children[cls.id] %}
+<h3><code>{{ domain.id }}</code> {{ domain.name }}</h3><p>{{ domain.description }}</p>
+{% for pattern in rr.children[domain.id] %}
+<h4><code>{{ pattern.id }}</code> {{ pattern.name }}</h4><p>{{ pattern.description }}</p>
+{% for risk in rr.children[pattern.id] %}
+<article>
+<h4><code>{{ risk.id }}</code> {{ risk.name }}</h4>
+<p>{{ risk.description }}</p>
+{% for label,text in labels(risk) %}<p><strong>{{ label }}</strong> · {{ text }}</p>{% endfor %}
+<p><strong>Concern</strong> · {{ risk.concern }}</p>
+</article>
+{% endfor %}
+{% endfor %}
+{% endfor %}
+{% endfor %}
+</body></html>

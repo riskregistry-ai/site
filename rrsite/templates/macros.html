@@ -1,0 +1,64 @@
+{% macro search() %}
+<form role="search" class="search" action="{{ prefix }}/browse" method="get" data-search hidden>
+  <label for="q" class="sr-only">Search the registry or enter an identifier</label>
+  <input id="q" type="search" name="q" autocomplete="off" placeholder="Search, or enter an ID such as {{ sample.id }}">
+  <button type="submit" class="button">Search</button>
+</form>
+<noscript><p>Follow the <a href="{{ prefix }}/browse">classification tree</a> or <a href="{{ prefix }}/frameworks/">framework index</a> to find a record.</p></noscript>
+{% endmacro %}
+
+{% macro ref(item) %}
+<a href="{{ prefix }}{{ rpath(item.id) }}" class="ref"><span class="mono">{{ item.id|identifier }}</span> {{ item.name }}</a>
+{% endmacro %}
+
+{% macro tag(value) %}
+<span class="chip {{ value }}">{{ value|pretty|capitalize }}</span>
+{% endmacro %}
+
+{% macro sidebar(citation,extra="") %}
+<aside class="panel" aria-label="Reference">
+  <h2 class="eyebrow">Reference</h2>
+  <section>
+    <h3>Citation</h3>
+    <div class="mono cite">{{ citation }}</div>
+    <div class="actions">
+      <button type="button" class="plain" data-copy="{{ citation }}" hidden>Copy citation</button>
+      <a href="{{ origin }}{{ archive }}{{ path }}">Pinned page</a>
+    </div>
+  </section>
+  {% if extra %}{{ extra }}{% endif %}
+  <section><h3>Record</h3>
+    <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
+    <div class="actions">
+      <a href="{{ twin }}">JSON</a>
+      {% if path.startswith('/R-') %}<a href="{{ route }}.md">Markdown</a>{% endif %}
+      <a href="{{ prefix }}/use/licensing#contribute">Propose a correction</a>
+    </div>
+  </section>
+  {{ caller() if caller is defined else '' }}
+</aside>
+{% endmacro %}
+
+{% macro crumbs(edition,node=None) %}
+<nav aria-label="Breadcrumb" class="crumbs">
+  <a href="{{ prefix }}/frameworks/">Frameworks</a>
+  <a href="{{ prefix }}{{ epath(edition.id) }}/">{{ edition.name }}</a>
+  {% if node %}<a href="{{ prefix }}{{ npath(edition.id,node.id) }}/" class="mono">{{ node.id }}</a>{% endif %}
+</nav>
+{% endmacro %}
+
+{% macro relation(link) %}
+{% if link.basis == 'companion' %}Companion link{% elif link.basis == 'evidence' %}Evidence link{% else %}{{ relations[link.relation]|capitalize }}{% endif %}
+{% endmacro %}
+
+{% macro link_table(mappings) %}
+<div class="table" tabindex="0" role="region" aria-label="Framework links">
+<table><thead><tr><th scope="col">Framework</th><th scope="col">Node</th><th scope="col">Risk to node</th></tr></thead>
+<tbody>
+{% for key,node,link in mappings %}
+  <tr><td><a href="{{ prefix }}{{ epath(key) }}/">{{ rr.editions[key].name }}</a></td>
+    <td><a href="{{ prefix }}{{ npath(key,node) }}/"><span class="mono">{{ node }}</span> {{ rr.nodes[(key,node)].name }}</a></td>
+    <td><a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}">{{ relation(link) }} <span aria-hidden="true">→</span></a></td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endmacro %}

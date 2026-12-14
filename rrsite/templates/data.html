@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split">
+<article class="reading">
+  <h1>Data &amp; API</h1>
+  <p class="lead">Download release <a href="{{ archive }}/" class="mono">{{ version }}</a> or look up a record. The public interfaces accept anonymous, read-only requests.</p>
+  <section id="downloads">
+    <h2>Downloads</h2>
+    <div class="actions"><a class="button primary" download href="{{ data }}/registry.zip">Download release .zip</a>
+      <a class="button" download href="{{ data }}/registry.pdf">Print edition .pdf</a>
+      <a class="button" download href="{{ data }}/registry.md">Registry .md</a>
+    </div>
+    <p>The <a href="{{ data }}/core.json">core JSON</a> contains the classification, risks and directed relationships. Each <a href="{{ prefix }}/frameworks/">crosswalk edition</a> has its own JSON file.</p>
+    <p>Check the <a href="{{ data }}/manifest.json">manifest</a> against a trusted release reference, then compare each file with its SHA-256 digest. The print and Markdown editions are generated from the same release.</p>
+    <details class="disclosure"><summary>Files in the release manifest</summary>
+      <ul class="stack">{% for name in manifest.files|sort %}<li><a class="mono" href="{{ data }}/{{ name|urlencode }}">{{ name }}</a></li>{% endfor %}</ul>
+    </details>
+  </section>
+  <section id="api">
+    <h2>Query API</h2>
+    <p>Use the <a href="{{ api }}/openapi.json">OpenAPI description</a> for parameters and response shapes. Supply <code>release={{ version }}</code> for an exact lookup.</p>
+    <div class="table" tabindex="0" role="region" aria-label="Example API requests">
+      <table><thead><tr><th>Request</th><th>Example</th></tr></thead><tbody>
+      {% set routes=[('Record','records/' ~ sample.id),('Children','browse?parent=' ~ sample.pattern_id),('Search','search?q=' ~ (sample.name|urlencode) ~ '&limit=10'),('Relationships','relationships/' ~ sample.id ~ '?depth=1&direction=both'),('Rules','rules?section=8'),('Crosswalks','editions')] %}
+      {% for key,edition in rr.editions.items() if edition.nodes %}{% if loop.first %}{% set ignored=routes.append(('Node','editions/' ~ key ~ '/' ~ (edition.nodes[0].id|urlencode))) %}{% endif %}{% endfor %}
+      {% for label,path in routes %}
+        <tr><td>{{ label }}</td><td><a class="mono" href="{{ api }}/v1/{{ path }}{{ '&' if '?' in path else '?' }}release={{ version }}">/v1/{{ path }}</a></td></tr>
+      {% endfor %}
+        <tr><td>Releases</td><td><a class="mono" href="{{ api }}/v1/releases">/v1/releases</a></td></tr>
+      </tbody></table>
+    </div>
+  </section>
+  <section id="mcp">
+    <h2>Model Context Protocol</h2>
+    <p>Use this Streamable HTTP endpoint with an MCP client.</p>
+    <pre><code>{{ origin }}/mcp</code></pre>
+    <p>Resolve an identifier with <code>get_record</code>, navigate with <code>browse</code> and <code>search</code>, or follow <code>relationships</code>. Use <code>rules</code>, <code>editions</code>, <code>get_node</code> and <code>releases</code> for source context.</p>
+  </section>
+</article>
+<aside class="panel">
+  <h2 class="eyebrow">Reference</h2>
+  <section><h3>On this page</h3>
+    <ul class="stack"><li><a href="#downloads">Downloads</a></li><li><a href="#api">Query API</a></li><li><a href="#mcp">MCP</a></li></ul>
+  </section>
+  <section><h3>Record formats</h3>
+    <ul class="stack"><li><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}.json">{{ sample.id }}.json</a></li>
+      <li><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}.md">{{ sample.id }}.md</a></li></ul>
+  </section>
+  <section><h3>Schemas</h3>
+    <ul class="stack">{% for key in manifest.files if key.startswith('schemas/') %}<li><a href="{{ data }}/{{ key }}">{{ key.split('/')[-1] }}</a></li>{% endfor %}</ul>
+  </section>
+  <section><a href="{{ prefix }}/use/licensing">Licensing and contributions</a></section>
+</aside>
+</div>
+{% endblock %}

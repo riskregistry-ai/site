@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import search with context %}
+{% block content %}
+<div class="split">
+<div>
+  <h1>AI Risk Registry</h1>
+  <p class="lead">A classification of risks arising from AI systems. Each risk has an identifier, a definition and an explanation of why it matters. Follow the links to see how risks relate to one another and to other frameworks.</p>
+  <p class="fine mono">Release {{ version }} · {{ rr.core.classes|length }} classes · {{ rr.core.domains|length }} domains · {{ rr.core.patterns|length }} patterns · {{ rr.core.risks|length }} risks</p>
+  {{ search() }}
+  <section class="space">
+    <div class="row"><h2>Classification</h2><a class="small" href="/browse">Browse patterns and risks <span aria-hidden="true">→</span></a></div>
+    <div class="classes">
+      {% for cls in rr.core.classes %}
+      <section class="family">
+        <h3><a href="{{ rpath(cls.id) }}"><span class="mono">{{ cls.id|identifier }}</span>{{ cls.name }}</a></h3>
+        <p>{{ cls.description }}</p>
+        <ul class="domains">
+        {% for domain in rr.children[cls.id] %}
+          <li><span class="mono">{{ domain.id }}</span><a href="{{ rpath(domain.id) }}">{{ domain.name }}</a></li>
+        {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="callout row">
+    <div><h2>Read a risk record</h2>
+    <p>Start with the defining pair, then look at the concern, related risks and framework links.</p></div>
+    <a href="{{ rpath(sample.id) }}" class="button primary">Open {{ sample.id }} <span aria-hidden="true">→</span></a>
+  </section>
+</div>
+<aside class="panel" aria-label="Reference">
+  <h2 class="eyebrow">Reference</h2>
+  <section><h3>Current release</h3>
+    <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
+    <div class="actions"><a href="{{ archive }}/">Release notes</a><a href="/releases/">All releases</a></div>
+  </section>
+  <section><h3>Cite a risk</h3>
+    <div class="mono cite">riskregistry:{{ sample.id }}</div>
+    <a href="{{ archive }}{{ rpath(sample.id) }}">Pinned citation</a>
+  </section>
+  {% if rr.editions %}
+  <section><h3>Frameworks</h3>
+    <a href="/frameworks/">See coverage for {{ rr.editions|length }} edition{{ 's' if rr.editions|length != 1 }}</a>
+    <ul class="stack">
+      {% for key,edition in rr.editions.items() %}<li><a href="{{ epath(key) }}/">{{ edition.name }}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  <section><h3>Methodology</h3>
+    <a href="/methodology">Classification rules</a><br>
+    <a href="/boundaries">Boundary guide</a><br>
+    <a href="/decisions">Design decisions</a>
+  </section>
+  <section><h3>Data and tools</h3>
+    <a href="/data/">Downloads, API and MCP</a>
+  </section>
+</aside>
+</div>
+{% endblock %}

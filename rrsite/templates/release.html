@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="reading">
+  <h1>{{ title }}</h1>
+  {% if prefix %}
+    <p class="fine">{{ manifest.date }} · Core <span class="mono">{{ manifest.core }}</span></p>
+    <p class="lead">{{ manifest.notes }}</p>
+    <section><h2>In this release</h2>
+      <ul>
+        <li><a href="{{ prefix }}/browse">{{ rr.core.risks|length }} risks</a> in {{ rr.core.classes|length }} classes, {{ rr.core.domains|length }} domains and {{ rr.core.patterns|length }} patterns</li>
+        <li>{{ rr.core.relationships|length }} directed relationships</li>
+        <li><a href="{{ prefix }}/frameworks/">{{ rr.editions|length }} crosswalk editions</a></li>
+      </ul>
+      <div class="actions">
+        <a class="button primary" href="{{ prefix }}/browse">Browse the release</a>
+        <a class="button" href="{{ prefix }}/data/">Release data</a>
+      </div>
+    </section>
+    <section><h2>How to cite this release</h2>
+      <p>Include the release after the identifier. A pinned reference keeps the definition and its published mappings together.</p>
+      <p><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ version }}</a></p>
+    </section>
+    {% set deprecated=rr.core.risks|selectattr("status","equalto","deprecated")|list %}
+    {% if deprecated %}
+    <section><h2>Deprecated records</h2><ul>{% for item in deprecated %}<li><a href="{{ prefix }}{{ rpath(item.id) }}">{{ item.id }} {{ item.name }}</a></li>{% endfor %}</ul></section>
+    {% endif %}
+  {% else %}
+    <p class="lead">Each release identifies a core dataset and the crosswalk editions published with it. Open a release to browse the definitions used at that date.</p>
+    <ul class="contents">
+      <li><h2><a class="mono" href="{{ archive }}/">{{ version }}</a> <span class="chip active">Current</span></h2>
+        <p class="fine">{{ manifest.date }}</p><p>{{ manifest.notes }}</p>
+        <div class="actions"><a href="{{ archive }}/">Release notes</a><a href="{{ prefix }}/data/">Downloads</a></div>
+      </li>
+      {% for item in history %}
+        <li><h2><a class="mono" href="/releases/{{ item.release }}/">{{ item.release }}</a></h2><p class="fine">{{ item.date }}</p></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endblock %}

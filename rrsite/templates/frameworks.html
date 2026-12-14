@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Frameworks</h1>
+<p class="lead">Start with a framework you use. Each crosswalk explains which situations its source describes, where they overlap registry risks and what remains uncovered.</p>
+{% if rr.editions %}
+<div class="table" role="region" aria-label="Framework coverage" tabindex="0">
+<table class="counts">
+  <thead><tr><th>Framework and edition</th><th>Nodes</th><th>Full</th><th>Partial</th><th>None</th><th>Out of scope</th><th>Risks linked</th></tr></thead>
+  <tbody>
+    {% for key,edition in rr.editions.items() %}
+    <tr><th scope="row"><a href="{{ prefix }}{{ epath(key) }}/">{{ edition.name }}</a></th>
+      <td>{{ edition.nodes|length }}</td>
+      {% for fit in fit_types %}<td>{{ edition.counts[fit] }}</td>{% endfor %}
+      <td>{{ edition.risk_count }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<section class="reading">
+  <h2>Reading the table</h2>
+  <p>A node is one item in a particular edition, such as a threat, requirement or outcome. Coverage describes the situations linked to risks across the entire node. Several risks together can provide full coverage.</p>
+  <dl class="legend">
+    <dt>Full</dt><dd>Registry risks cover all in-scope situations.</dd>
+    <dt>Partial</dt><dd>At least one situation remains outside the linked risks.</dd>
+    <dt>None</dt><dd>The node is in scope, with no direct coverage.</dd>
+    <dt>Out of scope</dt><dd>The item falls outside the scope of risk mapping.</dd>
+  </dl>
+  <p>Risk counts refer to distinct risks in an edition. The same risk can appear in several editions.</p>
+  <a href="{{ prefix }}/methodology#links">How to read a framework link</a>
+</section>
+{% else %}<p class="notice">This release contains the registry core alone. <a href="{{ prefix }}/browse">Browse the hierarchy</a></p>{% endif %}
+{% endblock %}
