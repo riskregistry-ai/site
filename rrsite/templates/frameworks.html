@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Frameworks</h1>
-<p class="lead">Start with a framework you use. Each crosswalk explains which situations its source describes, where they overlap registry risks and what remains uncovered.</p>
+<p class="lead">{% if rr.editions %}This release covers {{ rr.editions|length }} framework edition{{ 's' if rr.editions|length != 1 }}. {% endif %} Each crosswalk explains which situations its source describes, where they overlap registry risks and what remains uncovered.</p>
 {% if rr.editions %}
 <div class="table" role="region" aria-label="Framework coverage" tabindex="0">
 <table class="counts">

@@ -41,7 +41,7 @@
   </section>
   {% if rr.editions %}
   <section><h3>Frameworks</h3>
-    <a href="/frameworks/">See coverage for {{ rr.editions|length }} edition{{ 's' if rr.editions|length != 1 }}</a>
+    <a href="/frameworks/">See how risks map to external references</a>
     <ul class="stack">
       {% for key,edition in rr.editions.items() %}<li><a href="{{ epath(key) }}/">{{ edition.name }}</a></li>{% endfor %}
     </ul>
