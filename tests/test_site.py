@@ -12,12 +12,16 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from rrsite.catalog import Catalog, read_json
+
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def make_release(root, version="202612.0", *, include_edition=True):
+def make_release(
+    root, version="202612.0", *, include_edition=True, deprecated=False, secondary=False
+):
     """A small, independently authored example of the wire format."""
     root.mkdir()
     guidance = root / "guidance"
@@ -29,48 +33,195 @@ def make_release(root, version="202612.0", *, include_edition=True):
     (guidance / "methodology.md").write_text("# Method\n\nReview independently.")
     (guidance / "decisions.md").write_text("# Decisions\n\nSeparate distinct subjects.")
     core = {
-        "classes": [{"id":"1","name":"Threats"}, {"id":"4","name":"Harms"}],
-        "domains": [{"id":"R-1100","class_id":"1","name":"Interface"}, {"id":"R-4100","class_id":"4","name":"Safety"}],
-        "patterns": [{"id":"R-1110","domain_id":"R-1100","name":"Injection"}, {"id":"R-4110","domain_id":"R-4100","name":"Injury"}],
-        "risks": [
-          {"id":"R-1110.001","name":"Example instruction override","pattern_id":"R-1110","control":"Input control","object_of_control":"Instruction channel"},
-          {"id":"R-4110.001","name":"Example injury","pattern_id":"R-4110","protective_regime":"Example law","protected_subject":"Physical safety"},
+        "classes": [
+            {"id": "1", "name": "Threats"},
+            {"id": "2", "name": "Failure Modes"},
+            {"id": "3", "name": "Governance Failures"},
+            {"id": "4", "name": "Harms"},
         ],
-        "relationships":[{"source":"R-1110.001","target":"R-4110.001","relationship_type":"causes","note":"A possible sequence."}],
+        "domains": [
+            {"id": "R-1100", "class_id": "1", "name": "Interface"},
+            {"id": "R-4100", "class_id": "4", "name": "Safety"},
+        ],
+        "patterns": [
+            {"id": "R-1110", "domain_id": "R-1100", "name": "Injection"},
+            {"id": "R-4110", "domain_id": "R-4100", "name": "Injury"},
+        ],
+        "risks": [
+            {
+                "id": "R-1110.001",
+                "name": "Example instruction override",
+                "pattern_id": "R-1110",
+                "control": "Input control",
+                "object_of_control": "Instruction channel",
+            },
+            {
+                "id": "R-4110.001",
+                "name": "Example injury",
+                "pattern_id": "R-4110",
+                "protective_regime": "Example law",
+                "protected_subject": "Physical safety",
+            },
+        ],
+        "relationships": [
+            {
+                "source": "R-1110.001",
+                "target": "R-4110.001",
+                "relationship_type": "causes",
+                "note": "A possible sequence.",
+            }
+        ],
     }
-    for kind in ["classes","domains","patterns","risks"]:
-        for item in core[kind]:
-            item.update(description="Example description.",status="active",slug=item["id"].lower())
-            if kind=="risks":
-                item.update(concern="Example concern.",introduced_in="202601.0",deprecated_in=None)
+    for kind in ["classes", "domains", "patterns", "risks"]:
+        for position, item in enumerate(core[kind], 1):
+            item.update(
+                description="Example description.",
+                status="active",
+                display_order=position,
+                slug=item["id"].lower(),
+            )
+            if kind == "risks":
+                item.update(
+                    concern="Example concern.",
+                    sequence=int(item["id"].split(".")[1]),
+                    introduced_in="202601.0",
+                    deprecated_in=None,
+                )
+            else:
+                item["code"] = int(
+                    item["id"]
+                    if kind == "classes"
+                    else item["id"][3]
+                    if kind == "domains"
+                    else item["id"][-2:]
+                )
+    if deprecated:
+        core["risks"].append(
+            {
+                **core["risks"][0],
+                "id": "R-1110.002",
+                "sequence": 2,
+                "display_order": 3,
+                "slug": "retired-example",
+                "name": "Earlier instruction override",
+                "status": "deprecated",
+                "deprecated_in": version,
+                "superseded_by": "R-1110.001",
+            }
+        )
     (root / "core.json").write_text(json.dumps(core))
     editions = []
     if include_edition:
         key = "owasp_llm_2025"
         editions.append(key)
         edition = {
-            "id":key,"name":"Sample framework","revision":"1","core":version,
-            "url":"https://example.org/","axis":"risk","terms":"Example terms","methodology":"Includes an example.",
-            "nodes":[{"id":"LLM01","name":"Example node","url":"https://example.org/LLM01",
-                "shape":"composite","axis":"risk","fit":"partial",
-                "claims":[{"id":"sample","kind":"covered","reason":"Example purpose","control":"Example obligation","object":"Illustration"}],
-                "mappings":[{"risk_id":"R-1110.001","relation":"subset_of","basis":"direct","claims":["sample"],"secondary":False,
-                  "rationale":"Substantive link <evidence>.","named_example":True,
-                  "regions":{"shared":[{"situation":"sample","extent":"part","text":"Shared case."}],
-                             "registry_only":[],"upstream_only":[{"situation":"other","extent":"part","text":"Only here.","covered_by":["R-4110.001"]}]} }],
-                "dropped":[{"risk_id":"R-4110.001","rationale":"Different protected subject."}]}],
+            "id": key,
+            "name": "Sample framework",
+            "revision": "1",
+            "core": version,
+            "url": "https://example.org/",
+            "axis": "risk",
+            "terms": "Example terms",
+            "methodology": "Includes an example.",
+            "nodes": [
+                {
+                    "id": "LLM01",
+                    "name": "Example node",
+                    "url": "https://example.org/LLM01",
+                    "shape": "composite",
+                    "axis": "risk",
+                    "fit": "partial",
+                    "claims": [
+                        {
+                            "id": "sample",
+                            "kind": "covered",
+                            "reason": "Example purpose",
+                            "control": "Example obligation",
+                            "object": "Illustration",
+                        }
+                    ],
+                    "mappings": [
+                        {
+                            "risk_id": "R-1110.001",
+                            "relation": "subset_of",
+                            "basis": "direct",
+                            "claims": ["sample"],
+                            "secondary": False,
+                            "rationale": "Substantive link <evidence>.",
+                            "named_example": True,
+                            "regions": {
+                                "shared": [
+                                    {
+                                        "situation": "sample",
+                                        "extent": "part",
+                                        "text": "Shared case.",
+                                    }
+                                ],
+                                "registry_only": [],
+                                "upstream_only": [
+                                    {
+                                        "situation": "other",
+                                        "extent": "part",
+                                        "text": "Only here.",
+                                        "covered_by": ["R-4110.001"],
+                                    }
+                                ],
+                            },
+                        }
+                    ],
+                    "dropped": [
+                        {
+                            "risk_id": "R-4110.001",
+                            "rationale": "Different protected subject.",
+                        }
+                    ],
+                }
+            ],
         }
+        if secondary:
+            direct = edition["nodes"][0]
+            edition["axis"] = direct["axis"] = "control"
+            mapping = direct["mappings"][0]
+            mapping["secondary"] = True
+            edition["nodes"].append(
+                {
+                    **direct,
+                    "id": "E01",
+                    "name": "Sample evidence",
+                    "mappings": [
+                        {
+                            **mapping,
+                            "basis": "evidence",
+                            "evidences": {"parent": "LLM01", "situations": ["sample"]},
+                            "relation": "related",
+                            "regions": {
+                                "registry_only": [],
+                                "shared": [],
+                                "upstream_only": [],
+                            },
+                        }
+                    ],
+                }
+            )
         directory = root / "crosswalks" / key
         directory.mkdir(parents=True)
         (directory / "edition.json").write_text(json.dumps(edition))
-    with zipfile.ZipFile(root/"registry.zip","w") as bundle:
-        bundle.write(root/"core.json","core.json")
+    with zipfile.ZipFile(root / "registry.zip", "w") as bundle:
+        bundle.write(root / "core.json", "core.json")
     manifest = {
-        "release":version,"date":"2026-12-14","core":version,"editions":editions,
-        "notes":"Local example.","files":{p.relative_to(root).as_posix():digest(p) for p in root.rglob("*") if p.is_file()},
+        "release": version,
+        "date": "2026-12-14",
+        "core": version,
+        "editions": editions,
+        "notes": "Local example.",
+        "files": {
+            p.relative_to(root).as_posix(): digest(p)
+            for p in root.rglob("*")
+            if p.is_file()
+        },
     }
-    (root/"manifest.json").write_text(json.dumps(manifest))
-    return digest(root/"manifest.json")
+    (root / "manifest.json").write_text(json.dumps(manifest))
+    return digest(root / "manifest.json")
 
 
 class References(HTMLParser):
@@ -78,16 +229,29 @@ class References(HTMLParser):
         super().__init__()
         self.links = []
         self.ids = []
-    def handle_starttag(self,tag,attrs):
-        for name,value in attrs:
-            if name in {"href","src","action"} and value:
-                self.links.append(urlsplit(value))
-            if name=="id":
+        self.h1 = 0
+        self.site = None
+        self.twin = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "link":
+            info = dict(attrs)
+            if info.get("rel") == "canonical":
+                self.site = urlsplit(info["href"]).netloc
+            if info.get("type") == "application/json":
+                self.twin = info["href"]
+        for name, value in attrs:
+            if name in {"href", "src", "action"} and value:
+                self.links.append((tag, urlsplit(value)))
+            if name == "id":
                 self.ids.append(value)
 
 
 class TestSite(unittest.TestCase):
     maxDiff = 1500
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -97,21 +261,39 @@ class TestSite(unittest.TestCase):
 
     def build(self, pin, *args, ok=True):
         proc = subprocess.run(
-            [sys.executable,"-m","rrsite","build","--release",str(self.release),
-             "--output",str(self.site),"--origin","https://rr.example","--api-origin","https://api.example","--manifest-sha256",pin,*map(str,args)],
-            capture_output=True,text=True,env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1"},check=False,
+            [
+                sys.executable,
+                "-m",
+                "rrsite",
+                "build",
+                "--release",
+                str(self.release),
+                "--output",
+                str(self.site),
+                "--origin",
+                "https://rr.example",
+                "--api-origin",
+                "https://api.example",
+                "--manifest-sha256",
+                pin,
+                *map(str, args),
+            ],
+            capture_output=True,
+            text=True,
+            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+            check=False,
         )
         if ok:
-            self.assertEqual(proc.returncode,0,proc.stderr)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
         else:
-            self.assertNotEqual(proc.returncode,0)
-            self.assertNotIn("Traceback",proc.stderr)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertNotIn("Traceback", proc.stderr)
             self.assertFalse(self.site.exists())
         return proc
 
-    def page(self,route):
+    def page(self, route):
         stem = self.site / route.lstrip("/")
-        for p in (stem/"index.html", Path(f"{stem}.html")):
+        for p in (stem / "index.html", Path(f"{stem}.html")):
             if p.is_file():
                 return p.read_text()
         self.fail(f"Missing {route}")
@@ -120,65 +302,211 @@ class TestSite(unittest.TestCase):
         pin = make_release(self.release)
         (self.release / "internal.txt").write_text("private")
         self.build(pin)
-        self.assertIn("Sample framework",self.page("/"))
+        self.assertIn("Sample framework", self.page("/"))
         risk = self.page("/R-1110.001")
-        for word in ["Input control","Instruction channel","Example description.","Example concern.","LLM01",
-                     "A possible sequence.","https://rr.example/releases/202612.0/R-1110.001","riskregistry:R-1110.001@202612.0"]:
-            self.assertIn(word,risk)
+        for word in [
+            "Input control",
+            "Instruction channel",
+            "Example description.",
+            "Example concern.",
+            "LLM01",
+            "A possible sequence.",
+            "https://rr.example/releases/202612.0/R-1110.001",
+            "riskregistry:R-1110.001@202612.0",
+        ]:
+            self.assertIn(word, risk)
         harm = self.page("/R-4110.001")
-        for word in ("Example law","Protected subject","Physical safety","A possible sequence."):
-            self.assertIn(word,harm)
-        self.assertIn("R-1110.001",self.page("/R-1110"))
-        self.assertIn("R-1100",self.page("/R-1000"))
-        self.assertIn("Substantive link &lt;evidence&gt;",self.page("/frameworks/owasp_llm_2025/LLM01/R-1110.001"))
-        self.assertIn("Different protected subject.",self.page("/frameworks/owasp_llm_2025/LLM01"))
-        self.assertIn("Shared case.",self.page("/frameworks/owasp_llm_2025/LLM01/R-1110.001"))
-        self.assertIn("/releases/202612.0/frameworks/owasp_llm_2025/LLM01",self.page("/releases/202612.0/R-1110.001"))
-        self.assertIn("https://api.example/openapi.json",self.page("/data"))
-        self.assertIn("https://rr.example/mcp",self.page("/data"))
+        for word in (
+            "Example law",
+            "Protected subject",
+            "Physical safety",
+            "A possible sequence.",
+        ):
+            self.assertIn(word, harm)
+        self.assertNotIn('class="chip secondary"', risk)
+        self.assertNotIn("direct, secondary", (self.site / "R-1110.001.md").read_text())
+        self.assertIn("R-1110.001", self.page("/R-1110"))
+        self.assertIn("R-1100", self.page("/R-1000"))
+        self.assertIn(
+            "Substantive link &lt;evidence&gt;",
+            self.page("/frameworks/owasp_llm_2025/LLM01/R-1110.001"),
+        )
+        self.assertIn(
+            "Different protected subject.",
+            self.page("/frameworks/owasp_llm_2025/LLM01"),
+        )
+        self.assertIn(
+            "Shared case.", self.page("/frameworks/owasp_llm_2025/LLM01/R-1110.001")
+        )
+        self.assertIn(
+            "/releases/202612.0/frameworks/owasp_llm_2025/LLM01",
+            self.page("/releases/202612.0/R-1110.001"),
+        )
+        self.assertIn("https://api.example/openapi.json", self.page("/data"))
+        self.assertIn("https://rr.example/mcp", self.page("/data"))
         rules = self.page("/spec")
-        self.assertNotIn("<script>alert(1)",rules)
-        self.assertNotIn('href="javascript:',rules)
-        self.assertEqual(json.loads((self.site/"R-1110.001.json").read_text())["id"],"R-1110.001")
-        self.assertTrue((self.site/"data/202612.0/registry.pdf").read_bytes().startswith(b"%PDF"))
-        self.assertIn("Example concern.",(self.site/"data/202612.0/registry.md").read_text())
+        self.assertIn('href="#rule-1"', rules)
+        self.assertNotIn("<script>alert(1)", rules)
+        self.assertNotIn('href="javascript:', rules)
+        self.assertEqual(
+            json.loads((self.site / "R-1110.001.json").read_text())["id"], "R-1110.001"
+        )
+        self.assertTrue(
+            (self.site / "data/202612.0/registry.pdf").read_bytes().startswith(b"%PDF")
+        )
+        self.assertIn(
+            "Example concern.", (self.site / "data/202612.0/registry.md").read_text()
+        )
         self.assertFalse(list(self.site.rglob("internal.txt")))
-        self.assertIn("R-1110.001",(self.site/"search-index.json").read_text())
-        for url in ("/browse","/use","/use/faq","/use/licensing","/spec","/boundaries","/methodology","/decisions","/releases","/releases/202612.0","/frameworks","/404"):
-            self.assertIn("<h1",self.page(url))
-        for path in self.site.rglob("*.html"):
-            parser=References()
-            parser.feed(path.read_text())
-            self.assertEqual(len(parser.ids),len(set(parser.ids)),path)
-            for url in parser.links:
-                if url.netloc or not url.path:
-                    continue
-                self.assertTrue(url.path.startswith("/"),(path,url))
-                local = self.site/unquote(url.path.lstrip("/"))
-                self.assertTrue(local.is_file() or (local/"index.html").is_file() or Path(f"{local}.html").is_file(),(path,url.path))
+        self.assertIn("R-1110.001", (self.site / "search-index.json").read_text())
+        for url in (
+            "/browse",
+            "/use",
+            "/use/faq",
+            "/use/licensing",
+            "/spec",
+            "/boundaries",
+            "/methodology",
+            "/decisions",
+            "/releases",
+            "/releases/202612.0",
+            "/frameworks",
+            "/404",
+        ):
+            self.assertIn("<h1", self.page(url))
+        self.check_documents(self.site)
+        if real := os.environ.get("RR_SITE_ROOT"):
+            self.check_documents(Path(real))
+
+    def check_documents(self, root):
+        """Inspect HTML, JSON, fragments and search targets in the assembled site."""
+        paths = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+        self.assertIn("index.html", paths)
+        self.assertIn("search-index.json", paths)
+
+        def target(url):
+            name = unquote(url).strip("/")
+            options = (
+                name,
+                name + ".html",
+                name + "/index.html" if name else "index.html",
+            )
+            for candidate in options:
+                if candidate in paths:
+                    return candidate
+            self.fail(f"Missing static target {url}")
+
+        anchors = {}
+        fragments = {}
+        for name in sorted(paths):
+            if name.endswith(".json"):
+                record = json.loads((root / name).read_bytes())
+                if name.endswith("search-index.json"):
+                    base = name.removesuffix("search-index.json")
+                    for item in record["records"]:
+                        target(base + item["url"].lstrip("/"))
+                if isinstance(record, dict):
+                    for link in record.get("links", []):
+                        target(link["url"])
+            elif name.endswith(".html"):
+                parser = References()
+                parser.feed((root / name).read_text())
+                self.assertEqual(parser.h1, 1, name)
+                self.assertIsNotNone(parser.twin, name)
+                self.assertTrue(target(parser.twin).endswith(".json"), name)
+                self.assertEqual(len(parser.ids), len(set(parser.ids)), name)
+                anchors[name] = set(parser.ids)
+                for tag, url in parser.links:
+                    if url.netloc and url.netloc != parser.site:
+                        self.assertEqual(tag, "a", (name, url))
+                        continue
+                    self.assertTrue(
+                        not url.path or url.path.startswith("/"), (name, url)
+                    )
+                    page = target(url.path) if url.path else name
+                    if url.fragment:
+                        fragments[(page, unquote(url.fragment))] = name
+        for (page, anchor), source in fragments.items():
+            self.assertIn(anchor, anchors.get(page, set()), (source, page, anchor))
+
+    def test_deprecated_successor_is_one_id(self):
+        self.build(make_release(self.release, deprecated=True))
+        for base in ("", "/releases/202612.0"):
+            page = self.page(base + "/R-1110.002")
+            history = page.split("<h3>History</h3>", 1)[1].split("</section>", 1)[0]
+            self.assertIn("Superseded by", history)
+            self.assertEqual(history.count('href="' + base + '/R-1110.001"'), 1)
+        self.assertEqual(
+            read_json(self.site / "R-1110.002.json")["superseded_by"], "R-1110.001"
+        )
+
+    def test_secondary_is_independent_of_mapping_basis(self):
+        self.build(make_release(self.release, secondary=True))
+        for base in ("", "/releases/202612.0"):
+            rid = "R-1110.001"
+            root = self.site / base.strip("/")
+            with self.subTest(surface="risk", base=base):
+                self.assertEqual(
+                    self.page(base + "/" + rid).count('class="chip secondary"'), 2
+                )
+            with self.subTest(surface="reverse JSON", base=base):
+                links = read_json(root / (rid + ".json"))["links"]
+                self.assertEqual(
+                    [(m["basis"], m.get("secondary")) for m in links],
+                    [("direct", True), ("evidence", True)],
+                )
+            for nid, basis in (("LLM01", "direct"), ("E01", "evidence")):
+                with self.subTest(surface="node", node=nid, base=base):
+                    node = base + "/frameworks/owasp_llm_2025/" + nid
+                    self.assertIn('class="chip secondary">Secondary', self.page(node))
+                with self.subTest(surface="mapping", node=nid, base=base):
+                    mapping = self.page(node + "/" + rid)
+                    self.assertIn('class="chip secondary">Secondary', mapping)
+                    self.assertIn('class="chip ' + basis + '"', mapping)
+                for document in (
+                    root / (rid + ".md"),
+                    self.site / "data/202612.0/registry.md",
+                ):
+                    with self.subTest(surface="Markdown", node=nid, file=document):
+                        self.assertIn(basis + ", secondary", document.read_text())
+
+    def test_public_guidance_section_is_shared(self):
+        make_release(self.release)
+        catalog = Catalog(self.release, read_json(self.release / "manifest.json"))
+        self.assertIn("Consider R-1110.001.", catalog.guides["boundaries"])
+        self.assertNotIn("Classify the risk.", catalog.guides["boundaries"])
 
     def test_core_only_and_retained_releases(self):
-        pin = make_release(self.release,"202612.1",include_edition=False)
-        history = self.root/"old"
-        (history/"data").mkdir(parents=True)
-        make_release(history/"data"/"202612.0")
-        self.build(pin,"--history",history)
-        self.assertIn("202612.0",self.page("/releases"))
-        self.assertFalse((self.site/"frameworks"/"owasp_llm_2025").exists())
+        pin = make_release(self.release, "202612.1", include_edition=False)
+        history = self.root / "old"
+        (history / "data").mkdir(parents=True)
+        make_release(history / "data" / "202612.0")
+        self.build(pin, "--history", history)
+        self.assertIn("202612.0", self.page("/releases"))
+        self.assertIn(
+            "Open current registry", self.page("/releases/202612.1/R-1110.001")
+        )
+        self.assertFalse((self.site / "frameworks" / "owasp_llm_2025").exists())
         for p in self.site.rglob("*.html"):
-            self.assertNotIn("LLM01",p.read_text())
-            self.assertNotIn("Sample framework",p.read_text())
-        self.assertIn("Example law",self.page("/R-4110.001"))
+            self.assertNotIn("LLM01", p.read_text())
+            self.assertNotIn("Sample framework", p.read_text())
+        self.assertIn("Example law", self.page("/R-4110.001"))
 
     def test_bad_pin_and_malformed_release(self):
-        pin=make_release(self.release)
-        self.assertIn("manifest",self.build("0"*64,ok=False).stderr.lower())
-        (self.release/"core.json").write_text("{")
-        self.assertIn("core.json",self.build(pin,ok=False).stderr)
-        manifest=json.loads((self.release/"manifest.json").read_text())
-        manifest["files"]["core.json"]=digest(self.release/"core.json")
-        (self.release/"manifest.json").write_text(json.dumps(manifest))
-        self.assertIn("core.json",self.build(digest(self.release/"manifest.json"),ok=False).stderr)
-        manifest["files"]["../outside"]="0"*64
-        (self.release/"manifest.json").write_text(json.dumps(manifest))
-        self.assertIn("outside",self.build(digest(self.release/"manifest.json"),ok=False).stderr)
+        pin = make_release(self.release)
+        self.assertIn("manifest", self.build("0" * 64, ok=False).stderr.lower())
+        (self.release / "core.json").write_text("{")
+        self.assertIn("core.json", self.build(pin, ok=False).stderr)
+        manifest = json.loads((self.release / "manifest.json").read_text())
+        manifest["files"]["core.json"] = digest(self.release / "core.json")
+        (self.release / "manifest.json").write_text(json.dumps(manifest))
+        self.assertIn(
+            "core.json",
+            self.build(digest(self.release / "manifest.json"), ok=False).stderr,
+        )
+        manifest["files"]["../outside"] = "0" * 64
+        (self.release / "manifest.json").write_text(json.dumps(manifest))
+        self.assertIn(
+            "outside",
+            self.build(digest(self.release / "manifest.json"), ok=False).stderr,
+        )

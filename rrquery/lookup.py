@@ -208,15 +208,7 @@ class Lookup:
         c = self.version(release)
         if guide != "rules" and section:
             raise ValueError("Section numbers apply to rules only")
-        if guide == "boundaries":
-            match = re.search(
-                r"^### Worked boundary checks\s*\n(.*?)(?=^#{1,3} |\Z)",
-                c.guides["rules"],
-                re.MULTILINE | re.DOTALL,
-            )
-            text = match[1].strip() if match else ""
-        else:
-            text = c.guides[guide]
+        text = c.guides[guide]
         if section:
             match = re.search(
                 rf"^## Rule {section}\b.*?(?=^## |\Z)", text, re.MULTILINE | re.DOTALL

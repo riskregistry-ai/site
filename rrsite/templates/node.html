@@ -35,7 +35,7 @@
         <table><thead><tr><th>Risk</th><th>Relation to node</th></tr></thead><tbody>
         {% for link in node.mappings %}
         <tr><td>{{ ref(rr.records[link.risk_id]) }}</td>
-          <td><a href="{{ prefix }}{{ lpath(edition.id,node.id,link.risk_id) }}">{{ relation(link) }} →</a></td>
+          <td>{{ relation(edition.id,node.id,link) }}</td>
         </tr>
         {% endfor %}
         </tbody></table>

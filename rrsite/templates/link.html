@@ -4,7 +4,7 @@
 {{ crumbs(edition,node) }}
 <div class="split">
 <article>
-  <div class="actions"><span class="eyebrow">Link record</span>{{ tag(link.basis) }}{% if link.named_example %}{{ tag('named_example') }}{% endif %}</div>
+  <div class="actions"><span class="eyebrow">Link record</span>{{ tag(link.basis) }}{% if link.secondary %}{{ tag('secondary') }}{% endif %}{% if link.named_example %}{{ tag('named_example') }}{% endif %}</div>
   <h1>{{ item.id }} and {{ node.id }}</h1>
   <div class="comparison">
     <div><span class="eyebrow">Registry risk</span>{{ ref(item) }}</div>
@@ -16,6 +16,7 @@
   {% else %}
     <p class="lead">This {{ link.basis|pretty }} link supplies context. It contributes no direct coverage.</p>
   {% endif %}
+  {% if link.secondary %}<p class="small muted">This secondary link identifies an attack the control helps prevent. The primary links describe failures in the control itself.</p>{% endif %}
   <section><h2>Reasoning</h2>
     <p>{{ prose(link.rationale) }}</p>
     {% if link.get("argument") is string and link.argument and link.argument != link.rationale %}<p>{{ prose(link.argument) }}</p>{% endif %}

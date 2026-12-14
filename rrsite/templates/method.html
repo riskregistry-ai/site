@@ -6,7 +6,7 @@
   <h1>{{ title }}</h1>
   {% if guide_name=="boundaries" %}
     <p class="lead">When two entries seem to fit, first identify the subject. For a threat, failure mode or governance failure, compare the control and its object. For harms, compare the interests protected.</p>
-    {% if content %}<section><h2>Worked examples</h2>{{ content|md }}</section>{% endif %}
+    {% if content %}<section><h2>Worked examples</h2>{{ content }}</section>{% endif %}
     <section><h2>Compare risks within a pattern</h2>
       <p>Open a pattern to compare the definitions of its risks, then follow each risk to its defining pair.</p>
       {% for cls in rr.core.classes %}
@@ -22,7 +22,7 @@
       {% endfor %}
     </section>
   {% else %}
-    <div class="guide">{{ content|md }}</div>
+    <div class="guide">{{ content }}</div>
   {% endif %}
   {% if guide_name=="methodology" %}
     <section id="links">
@@ -34,12 +34,24 @@
         <dt>Superset</dt><dd>Every situation in the node fits the risk. The risk also covers other situations.</dd>
         <dt>Related</dt><dd>They share some situations. Each also covers situations outside the other.</dd>
       </dl>
+      <p>A secondary link identifies an attack the control helps prevent. This distinction is separate from the basis for the link. A direct mapping and an evidence link can each be secondary.</p>
       <p>Companion and evidence links provide context for a direct mapping. Their presence alone does not establish coverage.</p>
     </section>
   {% endif %}
 </article>
 <aside class="panel">
   <h2 class="eyebrow">Methodology</h2>
+  {% if contents %}
+  <section>
+    <h3>On this page</h3>
+    <ul class="stack">
+      {% for heading in contents %}
+        <li><a href="#{{ heading.id }}">{{ heading.name }}</a></li>
+      {% endfor %}
+      {% if guide_name=='methodology' %}<li><a href="#links">How to read a framework link</a></li>{% endif %}
+    </ul>
+  </section>
+  {% endif %}
   <section>
     <h3>Classification</h3>
     <ul class="stack">

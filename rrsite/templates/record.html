@@ -64,7 +64,9 @@
       {% if item.get("deprecated_in") %}<dt>Deprecated</dt><dd class="mono">{{ item.deprecated_in }}</dd>{% endif %}
       <dt>Status</dt><dd>{{ item.status|capitalize }}</dd>
     </dl>
-    {% if item.get('superseded_by') %}{% for rid in item.superseded_by %}{{ ref(rr.records[rid]) }}{% endfor %}{% endif %}
+    {% if item.get('superseded_by') %}
+      <p>Superseded by {{ ref(rr.records[item.superseded_by]) }}</p>
+    {% endif %}
   </section>
   {% if kind=='Risk' %}
   <section><h3>Within this pattern</h3>

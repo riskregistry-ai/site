@@ -47,8 +47,9 @@
 </nav>
 {% endmacro %}
 
-{% macro relation(link) %}
-{% if link.basis == 'companion' %}Companion link{% elif link.basis == 'evidence' %}Evidence link{% else %}{{ relations[link.relation]|capitalize }}{% endif %}
+{% macro relation(key,node,link) %}
+<a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}">{% if link.basis == 'companion' %}Companion link{% elif link.basis == 'evidence' %}Evidence link{% else %}{{ relations[link.relation]|capitalize }}{% endif %} <span aria-hidden="true">→</span></a>
+{% if link.secondary %}{{ tag('secondary') }}{% endif %}
 {% endmacro %}
 
 {% macro link_table(mappings) %}
@@ -58,7 +59,7 @@
 {% for key,node,link in mappings %}
   <tr><td><a href="{{ prefix }}{{ epath(key) }}/">{{ rr.editions[key].name }}</a></td>
     <td><a href="{{ prefix }}{{ npath(key,node) }}/"><span class="mono">{{ node }}</span> {{ rr.nodes[(key,node)].name }}</a></td>
-    <td><a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}">{{ relation(link) }} <span aria-hidden="true">→</span></a></td></tr>
+    <td>{{ relation(key,node,link) }}</td></tr>
 {% endfor %}
 </tbody></table></div>
 {% endmacro %}

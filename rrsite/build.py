@@ -1,5 +1,5 @@
 """Build the current and pinned views of a public release without a database."""
-import html
+
 import json
 import re
 import shutil
@@ -13,101 +13,150 @@ from markupsafe import Markup, escape
 from weasyprint import HTML
 
 from .catalog import (
-    Catalog,FIT,RELATIONS,canonical_id,copy_release,history_items,
-    record_path,edition_path,node_path,link_path,summary,
+    FIT,
+    RELATIONS,
+    Catalog,
+    canonical_id,
+    copy_release,
+    edition_path,
+    history_items,
+    link_path,
+    node_path,
+    record_path,
+    summary,
 )
 
-PACKAGE=Path(__file__).parent
-RR_ID=re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
+PACKAGE = Path(__file__).parent
+RR_ID = re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
 
 
-def write_json(path,obj):
-    path.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+def write_json(path, obj):
+    path.write_text(
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
 
 
 def external(value):
-    return isinstance(value,str) and urlsplit(value).scheme in ("https","http") and bool(urlsplit(value).netloc)
+    return (
+        isinstance(value, str)
+        and urlsplit(value).scheme in ("https", "http")
+        and bool(urlsplit(value).netloc)
+    )
 
 
 class SafeLinkTree(markdown.treeprocessors.Treeprocessor):
     """Keep guidance links within the HTTP(S) and in-page fragment vocabulary."""
+
     def run(self, root):
         for element in root.iter():
-            if element.tag=="a":
-                href=element.get("href","")
+            if element.tag == "a":
+                href = element.get("href", "")
                 if not (href.startswith("#") or external(href)):
-                    element.tag="span"
+                    element.tag = "span"
                     element.attrib.clear()
-            if element.tag=="img":
-                element.tag="span"
-                element.text=element.get("alt","")
+            if element.tag == "img":
+                element.tag = "span"
+                element.text = element.get("alt", "")
                 element.attrib.clear()
-            if element.tag=="h1":
-                element.tag="h2"
+            if element.tag == "h1":
+                element.tag = "h2"
+
+
+def render_guide(text):
+    parser = markdown.Markdown(extensions=["tables", "toc", "sane_lists"])
+    parser.preprocessors.deregister("html_block")
+    parser.inlinePatterns.deregister("html")
+    parser.treeprocessors.register(SafeLinkTree(parser), "public_links", 0)
+    body = Markup(parser.convert(text))
+    return body, parser.toc_tokens
 
 
 def guide(text):
-    parser=markdown.Markdown(extensions=["tables","toc","sane_lists"])
-    parser.preprocessors.deregister("html_block")
-    parser.inlinePatterns.deregister("html")
-    parser.treeprocessors.register(SafeLinkTree(parser),"public_links",0)
-    return Markup(parser.convert(text))
-
-
-def compact(text):
-    return " ".join(text.split())
+    return render_guide(text)[0]
 
 
 def labels(item):
     if item.get("protected_subject"):
-        return [("Protective regime",item["protective_regime"]),("Protected subject",item["protected_subject"])]
-    return [("Control",item["control"]),("Object of control",item["object_of_control"])]
+        return [
+            ("Protective regime", item["protective_regime"]),
+            ("Protected subject", item["protected_subject"]),
+        ]
+    return [
+        ("Control", item["control"]),
+        ("Object of control", item["object_of_control"]),
+    ]
 
 
 def definition(item):
-    pair=labels(item)
-    lines=[item["description"]]+[f"**{label}**\n\n{body}" for label,body in pair]
-    return "\n\n".join([*lines,"**Concern**",item["concern"]])
+    pair = labels(item)
+    lines = [item["description"]] + [f"**{label}**\n\n{body}" for label, body in pair]
+    return "\n\n".join([*lines, "**Concern**", item["concern"]])
 
 
-def markdown_record(catalog,item):
-    uid=item["id"]
-    body=definition(item) if catalog.types[uid]=="Risk" else item["description"]
-    lines=[f"# {canonical_id(uid)} · {item['name']}",f"Release {catalog.version}",body]
+def markdown_record(catalog, item):
+    uid = item["id"]
+    body = definition(item) if catalog.types[uid] == "Risk" else item["description"]
+    lines = [
+        f"# {canonical_id(uid)} · {item['name']}",
+        f"Release {catalog.version}",
+        body,
+    ]
     for child in catalog.children[uid]:
         lines.append(f"- {canonical_id(child['id'])} · {child['name']}")
-    for label,other,edge in catalog.edges[uid]:
+    for label, other, edge in catalog.edges[uid]:
         lines.append(f"**{label} {other['id']} · {other['name']}**\n\n{edge['note']}")
-    for key,node,link in catalog.mappings[uid]:
-        lines.append(f"- {catalog.editions[key]['name']} · {node} ({link['relation']}, {link['basis']})")
-    return "\n\n".join(lines)+"\n"
+    for key, node, link in catalog.mappings[uid]:
+        secondary = ", secondary" if link["secondary"] else ""
+        lines.append(
+            f"- {catalog.editions[key]['name']} · {node} ({link['relation']}, {link['basis']}{secondary})"
+        )
+    return "\n\n".join(lines) + "\n"
 
 
-def make_downloads(env,catalog,dest):
+def make_downloads(env, catalog, dest):
     """Generate readable exports from the same public records as the HTML views."""
     if "registry.md" not in catalog.manifest["files"]:
-        with (dest/"registry.md").open("w",encoding="utf-8") as out:
+        with (dest / "registry.md").open("w", encoding="utf-8") as out:
             out.write(f"# AI Risk Registry\n\nRelease {catalog.version}\n\n")
             for group in catalog.core["classes"]:
-                for item in [group,*catalog.descendants[group["id"]]]:
-                    out.write(markdown_record(catalog,item)+"\n")
+                for item in [group, *catalog.descendants[group["id"]]]:
+                    out.write(markdown_record(catalog, item) + "\n")
     if "registry.pdf" not in catalog.manifest["files"]:
-        source=env.get_template("print.html").render()
-        HTML(string=source).write_pdf(dest/"registry.pdf")
+        source = env.get_template("print.html").render()
+        HTML(string=source).write_pdf(dest / "registry.pdf")
 
 
-def environment(catalog,args,history):
-    env=jinja2.Environment(
-        loader=jinja2.FileSystemLoader(PACKAGE/"templates"),autoescape=True,undefined=jinja2.StrictUndefined,
-        trim_blocks=True,lstrip_blocks=True,
+def environment(catalog, args, history):
+    env = jinja2.Environment(
+        loader=jinja2.FileSystemLoader(PACKAGE / "templates"),
+        autoescape=True,
+        undefined=jinja2.StrictUndefined,
+        trim_blocks=True,
+        lstrip_blocks=True,
     )
-    env.filters.update(md=guide,identifier=canonical_id,compact=compact,pretty=lambda s:str(s).replace("_"," "))
+    env.filters.update(
+        md=guide,
+        identifier=canonical_id,
+        pretty=lambda s: str(s).replace("_", " "),
+    )
     env.globals.update(
-        rr=catalog,manifest=catalog.manifest,version=catalog.version,
-        origin=args.origin,api=args.api_origin,history=history,external=external,
-        archive="/releases/"+catalog.version,data="/data/"+catalog.version,
-        rpath=record_path,epath=edition_path,npath=node_path,lpath=link_path,
-        labels=labels,relations=RELATIONS,fit_types=FIT,
+        rr=catalog,
+        manifest=catalog.manifest,
+        version=catalog.version,
+        origin=args.origin,
+        api=args.api_origin,
+        history=history,
+        external=external,
+        archive="/releases/" + catalog.version,
+        data="/data/" + catalog.version,
+        rpath=record_path,
+        epath=edition_path,
+        npath=node_path,
+        lpath=link_path,
+        labels=labels,
+        relations=RELATIONS,
+        fit_types=FIT,
         sample=catalog.core["risks"][0],
     )
     return env
@@ -115,149 +164,271 @@ def environment(catalog,args,history):
 
 class Renderer:
     """All internal links are relative to the same view of the same release."""
-    def __init__(self,site,env,rr,prefix):
-        self.site=site
-        self.env=env
-        self.rr=rr
-        self.prefix=prefix
-        self.urls=set()
 
-    def prose(self,text):
-        pieces=[]
-        offset=0
+    def __init__(self, site, env, rr, prefix):
+        self.site = site
+        self.env = env
+        self.rr = rr
+        self.prefix = prefix
+        self.urls = set()
+
+    def prose(self, text):
+        pieces = []
+        offset = 0
         for match in RR_ID.finditer(text):
-            uid=match.group()
+            uid = match.group()
             if uid not in self.rr.records:
                 continue
-            pieces.append(escape(text[offset:match.start()]))
-            pieces.append(Markup('<a class="mono" href="{}">{}</a>').format(self.prefix+record_path(uid),uid))
-            offset=match.end()
+            pieces.append(escape(text[offset : match.start()]))
+            pieces.append(
+                Markup('<a class="mono" href="{}">{}</a>').format(
+                    self.prefix + record_path(uid), uid
+                )
+            )
+            offset = match.end()
         pieces.append(escape(text[offset:]))
         return Markup("").join(pieces)
 
-    def page(self,path,title,template,section,payload,*,directory=False,**context):
-        route=self.prefix+path
-        slug=unquote(route).strip("/")
-        if path=="/":
-            slug=(slug+"/" if slug else "")+"index"
+    def page(
+        self, path, title, template, section, payload, *, directory=False, **context
+    ):
+        route = self.prefix + path
+        slug = unquote(route).strip("/")
+        if path == "/":
+            slug = (slug + "/" if slug else "") + "index"
         if slug.casefold() in self.urls:
             raise ValueError(f"Conflicting static pages at {route}")
         self.urls.add(slug.casefold())
-        stem=self.site/slug
-        page=stem/"index.html" if directory else Path(f"{stem}.html")
-        page.parent.mkdir(exist_ok=True,parents=True)
-        twin=Path(f"{stem}.json")
-        write_json(twin,payload)
-        output=self.env.get_template(template+".html").render(
-            path=path,route=route,title=title,section=section,prefix=self.prefix,
-            twin="/"+twin.relative_to(self.site).as_posix(),prose=self.prose,
+        stem = self.site / slug
+        page = stem / "index.html" if directory else Path(f"{stem}.html")
+        page.parent.mkdir(exist_ok=True, parents=True)
+        twin = Path(f"{stem}.json")
+        write_json(twin, payload)
+        output = self.env.get_template(template + ".html").render(
+            path=path,
+            route=route,
+            title=title,
+            section=section,
+            prefix=self.prefix,
+            twin="/" + twin.relative_to(self.site).as_posix(),
+            prose=self.prose,
             **context,
         )
-        page.write_text(output,encoding="utf-8")
+        page.write_text(output, encoding="utf-8")
 
     def render(self):
-        rr=self.rr
-        release=rr.version
+        rr = self.rr
+        release = rr.version
         if self.prefix:
-            self.page("/",f"Release {release}","release","Releases",rr.manifest)
+            self.page("/", f"Release {release}", "release", "Releases", rr.manifest)
         else:
-            self.page("/","AI Risk Registry","home","",rr.manifest)
-            self.page("/releases","Releases","release","Releases",{
-                "current":release,"previous":self.env.globals["history"],
-            },directory=True)
-            self.page("/404","Record unavailable","missing","",{"error":"missing_record"})
-        self.page("/browse","Browse the registry","browse","Browse",{
-            "release":release,"records":self.prefix+"/search-index.json",
-        })
-        write_json(self.site/self.prefix.strip("/")/"search-index.json",{"release":release,"records":rr.index})
-        (self.site/self.prefix.strip("/")/"proposal.md").write_text(
+            self.page("/", "AI Risk Registry", "home", "", rr.manifest)
+            self.page(
+                "/releases",
+                "Releases",
+                "release",
+                "Releases",
+                {
+                    "current": release,
+                    "previous": self.env.globals["history"],
+                },
+                directory=True,
+            )
+            self.page(
+                "/404", "Record unavailable", "missing", "", {"error": "missing_record"}
+            )
+        self.page(
+            "/browse",
+            "Browse the registry",
+            "browse",
+            "Browse",
+            {
+                "release": release,
+                "records": self.prefix + "/search-index.json",
+            },
+        )
+        write_json(
+            self.site / self.prefix.strip("/") / "search-index.json",
+            {"release": release, "records": rr.index},
+        )
+        (self.site / self.prefix.strip("/") / "proposal.md").write_text(
             f"# AI Risk Registry correction\n\nRelease {release}\n\n"
-            "## Identifier and source\n\n## Current text\n\n## Concrete case\n\n## Proposed change and evidence\n", encoding="utf-8"
+            "## Identifier and source\n\n## Current text\n\n## Concrete case\n\n## Proposed change and evidence\n",
+            encoding="utf-8",
         )
         self.records()
         self.frameworks()
         self.guide_pages()
 
     def records(self):
-        rr=self.rr
-        for uid,item in rr.records.items():
-            path=record_path(uid)
-            payload=rr.public_record(item)
-            for link in payload.get("links",[]):
-                link["url"]=self.prefix+link["url"]
-            self.page(path,item["name"],"record","Browse",payload,uid=uid,item=item,
-                      kind=rr.types[uid],children=rr.children[uid],parents=rr.parents[uid],
-                      summaries=payload.get("child_links",[]))
-            (self.site/(self.prefix+path+".md").lstrip("/")).write_text(markdown_record(rr,item),encoding="utf-8")
+        rr = self.rr
+        for uid, item in rr.records.items():
+            path = record_path(uid)
+            payload = rr.public_record(item)
+            for link in payload.get("links", []):
+                link["url"] = self.prefix + link["url"]
+            self.page(
+                path,
+                item["name"],
+                "record",
+                "Browse",
+                payload,
+                uid=uid,
+                item=item,
+                kind=rr.types[uid],
+                children=rr.children[uid],
+                parents=rr.parents[uid],
+                summaries=payload.get("child_links", []),
+            )
+            (self.site / (self.prefix + path + ".md").lstrip("/")).write_text(
+                markdown_record(rr, item), encoding="utf-8"
+            )
 
     def frameworks(self):
-        rr=self.rr
-        self.page("/frameworks","Frameworks","frameworks","Frameworks",{
-            "release":rr.version,
-            "editions":[{k:v for k,v in ed.items() if k not in {"methodology","nodes"}} for ed in rr.editions.values()],
-        },directory=True)
-        for key,edition in rr.editions.items():
-            self.page(edition_path(key),edition["name"],"edition","Frameworks",{
-                "release":rr.version,**edition,"nodes":[summary(n) for n in edition["nodes"]],
-            },directory=True,edition=edition)
+        rr = self.rr
+        self.page(
+            "/frameworks",
+            "Frameworks",
+            "frameworks",
+            "Frameworks",
+            {
+                "release": rr.version,
+                "editions": [
+                    {k: v for k, v in ed.items() if k not in {"methodology", "nodes"}}
+                    for ed in rr.editions.values()
+                ],
+            },
+            directory=True,
+        )
+        for key, edition in rr.editions.items():
+            self.page(
+                edition_path(key),
+                edition["name"],
+                "edition",
+                "Frameworks",
+                {
+                    "release": rr.version,
+                    **edition,
+                    "nodes": [summary(n) for n in edition["nodes"]],
+                },
+                directory=True,
+                edition=edition,
+            )
             for node in edition["nodes"]:
-                node_id=node["id"]
-                self.page(node_path(key,node_id),node["name"],"node","Frameworks",{
-                    "release":rr.version,"edition":key,**node,
-                },directory=True,edition=edition,node=node)
+                node_id = node["id"]
+                self.page(
+                    node_path(key, node_id),
+                    node["name"],
+                    "node",
+                    "Frameworks",
+                    {
+                        "release": rr.version,
+                        "edition": key,
+                        **node,
+                    },
+                    directory=True,
+                    edition=edition,
+                    node=node,
+                )
                 for link in node["mappings"]:
-                    rid=link["risk_id"]
-                    self.page(link_path(key,node_id,rid), f"{rid} and {node_id}","link","Frameworks",{
-                        "release":rr.version,"edition":key,"node":node_id,**link,
-                    },edition=edition,node=node,link=link,item=rr.records[rid])
+                    rid = link["risk_id"]
+                    self.page(
+                        link_path(key, node_id, rid),
+                        f"{rid} and {node_id}",
+                        "link",
+                        "Frameworks",
+                        {
+                            "release": rr.version,
+                            "edition": key,
+                            "node": node_id,
+                            **link,
+                        },
+                        edition=edition,
+                        node=node,
+                        link=link,
+                        item=rr.records[rid],
+                    )
 
     def guide_pages(self):
-        rr=self.rr
-        for path,title,key in (
-            ("methodology","How the registry classifies risks","methodology"),
-            ("spec","Identifier scheme and rules","rules"),
-            ("decisions","Design decisions","decisions"),
-            ("boundaries","Boundary guide","boundaries"),
+        rr = self.rr
+        for path, title, key in (
+            ("methodology", "How the registry classifies risks", "methodology"),
+            ("spec", "Identifier scheme and rules", "rules"),
+            ("decisions", "Design decisions", "decisions"),
+            ("boundaries", "Boundary guide", "boundaries"),
         ):
-            content=rr.guides.get(key,"")
-            if key=="boundaries":
-                examples=re.search(r"^### Worked boundary checks\s*\n(.*?)(?=^#{1,3} |\Z)",rr.guides["rules"],re.M|re.S)
-                content=examples.group(1).strip() if examples else ""
-            self.page("/"+path,title,"method","Methodology",{
-                "release":rr.version,"title":title,"text":content,
-            },guide_name=key,content=content)
-        for path,title in (("/use","How to use the registry"),("/use/faq","Frequently asked questions"),("/use/licensing","Licensing and contributions")):
-            self.page(path,title,"use","Using the risks",{
-                "release":rr.version,"title":title,"citation":f"riskregistry:{self.env.globals['sample']['id']}@{rr.version}",
-            },directory=path=="/use")
-        self.page("/data","Data & API","data","Data & API",{
-            "release":rr.version,"manifest":f"/data/{rr.version}/manifest.json",
-            "openapi":self.env.globals["api"]+"/openapi.json","mcp":self.env.globals["origin"]+"/mcp",
-        },directory=True)
+            content = rr.guides[key]
+            # The page already has a title. Keep the source heading in the JSON twin.
+            body, contents = render_guide(re.sub(r"^# [^\n]+\n", "", content, count=1))
+            self.page(
+                "/" + path,
+                title,
+                "method",
+                "Methodology",
+                {
+                    "release": rr.version,
+                    "title": title,
+                    "text": content,
+                },
+                guide_name=key,
+                content=body,
+                contents=contents,
+            )
+        for path, title in (
+            ("/use", "How to use the registry"),
+            ("/use/faq", "Frequently asked questions"),
+            ("/use/licensing", "Licensing and contributions"),
+        ):
+            self.page(
+                path,
+                title,
+                "use",
+                "Using the risks",
+                {
+                    "release": rr.version,
+                    "title": title,
+                    "citation": f"riskregistry:{self.env.globals['sample']['id']}@{rr.version}",
+                },
+                directory=path == "/use",
+            )
+        self.page(
+            "/data",
+            "Data & API",
+            "data",
+            "Data & API",
+            {
+                "release": rr.version,
+                "manifest": f"/data/{rr.version}/manifest.json",
+                "openapi": self.env.globals["api"] + "/openapi.json",
+                "mcp": self.env.globals["origin"] + "/mcp",
+            },
+            directory=True,
+        )
 
 
 def build(args):
-    dest=args.output
+    dest = args.output
     if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
         raise ValueError(f"Choose a new or empty output directory: {dest}")
-    dest.parent.mkdir(exist_ok=True,parents=True)
-    with TemporaryDirectory(dir=dest.parent,prefix=".rr-stage-") as temp:
-        site=Path(temp)/"www"
-        release,manifest=copy_release(args.release,site,args.manifest_sha256)
-        catalog=Catalog(release,manifest)
-        version=catalog.version
-        env=environment(catalog,args,history_items(args.history,version))
-        archive=site/"releases"/version
-        shutil.copytree(PACKAGE/"assets",archive/"assets")
-        make_downloads(env,catalog,release)
-        for prefix in ("","/releases/"+version):
-            Renderer(site,env,catalog,prefix).render()
-        (site/"llms.txt").write_text(
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=dest.parent, prefix=".rr-stage-") as temp:
+        site = Path(temp) / "www"
+        release, manifest = copy_release(args.release, site, args.manifest_sha256)
+        catalog = Catalog(release, manifest)
+        version = catalog.version
+        env = environment(catalog, args, history_items(args.history, version))
+        archive = site / "releases" / version
+        shutil.copytree(PACKAGE / "assets", archive / "assets")
+        make_downloads(env, catalog, release)
+        for prefix in ("", "/releases/" + version):
+            Renderer(site, env, catalog, prefix).render()
+        (site / "llms.txt").write_text(
             f"# AI Risk Registry\n\nRelease {version}\n\n"
             f"- [Public data and usage]({args.origin}/data/)\n"
             f"- [Manifest]({args.origin}/data/{version}/manifest.json)\n"
             f"- [OpenAPI]({args.api_origin}/openapi.json)\n"
-            f"- [MCP]({args.origin}/mcp)\n",encoding="utf-8"
+            f"- [MCP]({args.origin}/mcp)\n",
+            encoding="utf-8",
         )
         site.replace(dest)
     return version

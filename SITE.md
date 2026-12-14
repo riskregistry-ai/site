@@ -1,0 +1,57 @@
+# Publishing the static registry
+
+Use [the bundle workflow](README.md) for a deployable release with its query service, MCP service, retained releases and file inventory. For template development, the following command builds a static document root on its own.
+
+## Build a preview
+
+Use the repository's locked Python environment. WeasyPrint needs Pango and its native dependencies. On Apple Silicon with Homebrew, set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` if the dynamic loader cannot find them.
+
+Set `RELEASE_DIR` to the verified public distribution directory and `MANIFEST_SHA256` to the independently retained digest of its manifest. Use the standalone verifier in the public data release before building. Set `OUTPUT` to a new or empty directory. The generator creates its parent directory when necessary.
+
+```sh
+uv sync --frozen --extra test
+source .venv/bin/activate
+python -m rrsite build \
+  --release "$RELEASE_DIR" \
+  --manifest-sha256 "$MANIFEST_SHA256" \
+  --output "$OUTPUT" \
+  --origin https://local.riskregistry.ai \
+  --api-origin https://local.api.riskregistry.ai
+```
+
+Choose the two origins at build time. Links to publishers are ordinary references. The site loads no remote font, script, image or stylesheet. The design uses IBM Plex Sans and IBM Plex Mono where installed, with system fonts elsewhere.
+
+The generator stages the files listed in the manifest, verifies the requested digest and each file hash, and reads the staged records to build the site. It refuses a nonempty output directory. Failed validation or rendering leaves the chosen destination unchanged. A successful build prints the release identifier. Keep the destination separate from the data checkout.
+
+`--history` reads release dates and identifiers from an earlier verified document root. The [bundle builder](bundle.py) uses this option to retain those earlier records, files and assets alongside the new release. Use that builder whenever prior versions must be reachable.
+
+## Serve the output
+
+Serve only the document root. For a path such as `/R-1110.001`, serve the corresponding `.html` file. For a directory such as `/frameworks/`, serve `index.html`. Preserve extension-bearing files such as JSON and Markdown. Return `404.html` with HTTP 404 for missing pages.
+
+The root shows the active release. A risk record has an HTML page, a JSON record and a Markdown definition. Its citation points into `/releases/<release>/`, where navigation, styles, search and framework links stay with the selected version. The release ZIP, manifest, schemas, core, guidance, crosswalks and generated PDF and Markdown downloads live under `/data/<release>/`.
+
+The hierarchy, references, downloads and editorial pages remain readable without JavaScript. The optional browser script provides search over the release's static index, hierarchy and coverage filtering, citation copying and theme selection. Search accepts an ID, a `riskregistry:` reference or a pinned reference such as `riskregistry:R-1110.001@202612.0`. The browser stores only the theme locally.
+
+## Verify the generated site
+
+Run the small public sample through the actual generator and inspect its output. The suite covers both forms of risk identity, links in both directions, source overlap and exclusions, a core-only release, a retained-release listing, malformed input and invalid digests.
+
+```sh
+python -m unittest discover -s tests -p 'test_site*.py' -v
+```
+
+To check every page in a complete bundle as well, supply its assembled document root. For a standalone preview without release history, supply the preview directory directly.
+
+```sh
+RR_SITE_ROOT="$OUTPUT/www" python -m unittest discover -s tests -p 'test_site*.py' -v
+```
+
+The check parses the JSON, follows local page and asset paths, verifies alternate JSON targets and fragment identifiers, and checks each index entry and mapping link. It runs offline.
+
+## Where changes belong
+
+- Published definitions, directed relationships, rule passages and framework links come from the distribution. A change to any of them needs a new data release.
+- [The catalog](rrsite/catalog.py) creates the hierarchy and reverse lookup used by the generator and the query service.
+- [The renderer](rrsite/build.py) produces the static records and reading formats. Edit [templates](rrsite/templates/) for presentation and navigation, and [assets](rrsite/assets/) for styling and progressive enhancement.
+- [The site tests](tests/test_site.py) exercise the public command. Neither the build nor the tests require the editorial checkout.
