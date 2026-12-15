@@ -14,20 +14,63 @@ source .venv/bin/activate
 python -m unittest discover -s tests
 ```
 
-Set RELEASE_DIR to a release directory from a public checkout, MANIFEST_SHA256 to its independently retained manifest digest and OUTPUT to a new directory. Verify the release with its standalone verifier first. Choose the origins used for this build.
+Set RELEASE_DIR to a release directory from a public checkout, MANIFEST_SHA256 to its independently retained manifest digest and OUTPUT to a new directory. Verify the release with its standalone verifier first. Set `SITE_VERSION` to the matching site version, for example `202701.1.1-beta.01` for `202701.1-beta.01`. Choose the origins used for this build.
 
 ```sh
 python bundle.py --release "$RELEASE_DIR" --manifest-sha256 "$MANIFEST_SHA256" \
-  --generator "$(git rev-parse HEAD)" --site-version 202612.0.1 \
+  --generator "$(git rev-parse HEAD)" --site-version "$SITE_VERSION" \
   --origin https://local.riskregistry.ai --api-origin https://local.api.riskregistry.ai \
   --output "$OUTPUT"
 ```
 
-For subsequent releases add `--history <previous verified bundle>/www`. The build retains pinned pages and data. The bundle manifest identifies the generator, distribution, service, indexes and all static files. Save the printed SHA-256 separately for selection by the host. A template change alone needs only a new site version.
+For an official build after `202701.1.1`, add `--history <previous verified bundle>/www` to retain older official pages and data. The release workflow filters out withdrawn entries before this step. The bundle manifest identifies the generator, distribution, service, indexes and all static files. Save the printed SHA-256 separately for selection by the host. A template change alone needs only a new site version.
+
+## Signed GitHub releases
+
+Before the first beta, enable immutable releases in both public repositories. Restrict creation of `v*` tags to maintainers and prevent updates or deletion. The [workflow](.github/workflows/release.yml) runs read-only checks on pull requests and pushes to main. Its publishing job runs only for tags pushed to `riskregistry-ai/site`. GitHub OIDC provides the signing identity.
+
+Publish the [data release](https://github.com/riskregistry-ai/registry/releases) first. Choose a site tag higher than all published builds. Insert the build number before the beta suffix, starting at 1 for each new data version. Increase just the build number for a site correction. A change to the registry needs a new data version.
+
+| Registry tag | Site tag |
+| --- | --- |
+| `v202701.1-beta.01` | `v202701.1.1-beta.01`, then `v202701.1.2-beta.01` for a site fix |
+| `v202701.1-beta.02` | `v202701.1.1-beta.02` |
+| `v202701.1` | `v202701.1.1` |
+
+Only the first official release can have betas, numbered `01` through `99`. To rehearse the next build locally, use the locked environment above, an authenticated GitHub CLI and Cosign. Choose a new output directory. This reads published inputs and leaves an unsigned local archive.
+
+```sh
+tag=v202701.1.1-beta.01
+python -m rrsite.release --tag "$tag" --generator "$(git rev-parse HEAD)" --output dist
+RR_SITE_ROOT=dist/bundle/www python -m unittest discover -s tests
+```
+
+When ready to publish, tag the reviewed site commit and push that tag.
+
+```sh
+git tag "$tag" HEAD
+git push origin "refs/tags/$tag"
+```
+
+CI checks the registry index on main and the exact registry archive's signature and manifest. Each beta and the first official build start with empty history. Later builds retain available releases from the highest signed official site. CI tests the assembled site, signs the archive, attaches both files to a draft, verifies them and publishes the release. Betas are GitHub prereleases. If a run fails after creating a draft, inspect the failure and remove the unpublished draft before retrying. Corrections to a published release need a new tag. Hosting is a separate step.
+
+To verify a published build, select its tag independently and run these commands in an empty directory before extracting the archive.
+
+```sh
+tag=v202701.1.1-beta.01
+archive="site-${tag#v}.tar.gz"
+gh release download "$tag" --repo riskregistry-ai/site \
+  --pattern "$archive" --pattern "$archive.sigstore.json"
+cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity "https://github.com/riskregistry-ai/site/.github/workflows/release.yml@refs/tags/$tag"
+```
+
+The archive contains `www/`, `service/` with its dependency lock and `bundle.json` with the versions, generator revision, origins and file hashes.
 
 ## Serving
 
-The host verifies the bundle, serves only `www/` as static content with directory indexes and extensionless HTML URLs, and routes the API origin's `/openapi.json`, `/v1/*` and the website's `/mcp` to the following process. The service uses the public data installed inside the bundle.
+The host verifies the bundle, serves only `www/` as static content with directory indexes and extensionless HTML URLs, and routes the API origin's `/openapi.json`, `/v1/*` and both origins' `/mcp` to the following process. The service uses the public data installed inside the bundle.
 
 ```sh
 (cd "$OUTPUT/service" && python -B -m rrquery --port 8846)

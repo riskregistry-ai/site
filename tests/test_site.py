@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from rrquery.lookup import Lookup
 from rrsite.catalog import Catalog, read_json
 
 CLAIM_QUOTE = "Keep <script>literal</script> & R-1110.001 [...] **unchanged**."
@@ -425,6 +426,28 @@ class TestSite(unittest.TestCase):
                 if candidate in paths:
                     return candidate
             self.fail(f"Missing static target {url}")
+
+        index = read_json(root / "search-index.json")
+        active = index["release"]
+        lookup = Lookup(root, active, "https://riskregistry.ai")
+        items = {item["id"]: item for item in index["records"]}
+        data = root / "data" / active
+        manifest = read_json(data / "manifest.json")
+        self.assertEqual(manifest["release"], active)
+        for name, expected in manifest["files"].items():
+            self.assertEqual(digest(data / name), expected, name)
+        self.assertTrue((data / "registry.md").stat().st_size)
+        self.assertTrue((data / "registry.pdf").stat().st_size)
+        for risk in read_json(data / "core.json")["risks"]:
+            uid = risk["id"]
+            page = read_json(root / f"{uid}.json")
+            record = lookup.get_record(uid)
+            self.assertEqual(page["release"], active)
+            self.assertEqual(record["release"], active)
+            for key in ("name", "description"):
+                self.assertEqual(page[key], risk[key], uid)
+                self.assertEqual(record[key], risk[key], uid)
+                self.assertEqual(items[uid][key], risk[key], uid)
 
         anchors = {}
         fragments = {}

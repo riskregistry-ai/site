@@ -43,7 +43,7 @@
 {% endif %}
 {% if prefix %}
 <div class="pinned"><div class="wrap row">
-  <span>{{ text('preview.viewing' if preview else 'nav.viewing') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</span>
+  <span>{{ text(preview_key ~ '.viewing' if preview else 'nav.viewing') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</span>
   <a href="/">{{ text('nav.current') }} <span aria-hidden="true">→</span></a>
 </div></div>
 {% endif %}
@@ -53,7 +53,7 @@
 <footer><div class="wrap row">
   <div><a class="wordmark" href="{{ prefix }}/"><span class="brand">{{ text('site.mark') }}</span>{{ text('site.title') }}</a>
     {% if path != '/releases' or not preview %}
-    <div class="fine">{{ text('preview.label' if preview else 'nav.release') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</div>
+    <div class="fine">{{ text(preview_key ~ '.label' if preview else 'nav.release') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</div>
     {% endif %}
   </div>
   <nav aria-label="{{ text('nav.footer') }}">

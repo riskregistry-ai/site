@@ -50,6 +50,10 @@ class LookupTests(unittest.TestCase):
         edition, node = next(iter(root.nodes))
         for path, query in endpoints.items():
             with self.subTest(path=path):
+                responses = document["paths"][path]["get"]["responses"]
+                schema = responses["200"]["content"]["application/json"]["schema"]
+                self.assertEqual(schema["properties"]["prerelease"]["format"], "uri")
+                self.assertNotIn("prerelease", schema["required"])
                 response = self.client.get(
                     path.format(id="R-1110.001", edition=edition, node=node) + query
                 )

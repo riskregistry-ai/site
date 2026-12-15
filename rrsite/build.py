@@ -24,6 +24,7 @@ from .catalog import (
     summary,
 )
 from .content import SiteCopy, external, guide, render_guide
+from .versions import FIRST, prerelease_url
 
 PACKAGE = Path(__file__).parent
 RR_ID = re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
@@ -96,9 +97,16 @@ def make_downloads(env, catalog, dest):
 
 def environment(catalog, args, history, copy):
     first = copy.text("release.first")
-    if not re.fullmatch(r"[0-9]{6}\.[0-9]", first):
-        raise ValueError("content.md: release.first must be a release number")
-    official = [item for item in history if item["release"] >= first]
+    if first != FIRST:
+        raise ValueError(f"content.md: release.first must be {FIRST}")
+    preview = bool(catalog.prerelease) or catalog.version < first
+    official = [
+        item
+        for item in history
+        if not preview
+        and item["release"] >= first
+        and not prerelease_url(item["release"])
+    ]
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(PACKAGE / "templates"),
         autoescape=True,
@@ -120,7 +128,8 @@ def environment(catalog, args, history, copy):
         text=copy.text,
         inline=copy.inline,
         block=copy.block,
-        preview=catalog.version < first,
+        preview=preview,
+        preview_key="beta" if catalog.prerelease else "preview",
         history=official,
         external=external,
         archive="/releases/" + catalog.version,
@@ -198,7 +207,10 @@ class Renderer:
         preview = self.env.globals["preview"]
         if self.prefix:
             title = text(
-                "preview.version" if preview else "common.release", version=release
+                self.env.globals["preview_key"] + ".version"
+                if preview
+                else "common.release",
+                version=release,
             )
             self.page("/", title, "release", "releases", rr.manifest)
         else:
@@ -375,6 +387,8 @@ class Renderer:
                 "title": title,
                 "citation": f"riskregistry:{self.env.globals['sample']['id']}@{rr.version}",
             }
+            if rr.prerelease:
+                payload["prerelease"] = rr.prerelease
             if path == "/use/licensing" and self.env.globals["permissions"]:
                 data = self.env.globals["data"]
                 payload.update(

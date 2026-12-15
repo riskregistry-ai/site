@@ -11,6 +11,7 @@ from pathlib import Path
 from rrsite.__main__ import origin
 from rrsite.build import build
 from rrsite.catalog import read_json
+from rrsite.versions import FIRST, RELEASE_BASE, SiteVersion, prerelease_url
 
 BASE = Path(__file__).resolve().parent
 
@@ -21,6 +22,9 @@ def digest(path):
 
 
 def render(args):
+    site = SiteVersion.parse(args.site_version)
+    if site.suffix or (site.data == FIRST and site.build == 1):
+        args.history = None
     destination = args.output
     if destination.exists():
         raise FileExistsError(destination)
@@ -30,13 +34,19 @@ def render(args):
         args.output = root / "www"
         root.mkdir()
         version = build(args)
+        if site.data != version:
+            raise ValueError("Site version does not match distribution")
         data = root / "www" / "data" / version
         if digest(data / "manifest.json") != args.manifest_sha256:
             raise ValueError("Unexpected data release")
         if args.history:
             for info in (args.history / "data").glob("*/manifest.json"):
                 previous = info.parent.name
-                if not re.fullmatch(r"[0-9]{6}\.[0-9]", previous):
+                if prerelease_url(previous) or (
+                    site.base >= FIRST and previous < FIRST
+                ):
+                    continue
+                if not re.fullmatch(RELEASE_BASE, previous):
                     raise ValueError("Invalid release in previous site")
                 if previous == version:
                     if digest(info) != args.manifest_sha256:
@@ -51,7 +61,9 @@ def render(args):
         for name in [
             "rrsite/__init__.py",
             "rrsite/catalog.py",
+            "rrsite/versions.py",
             "pyproject.toml",
+            "uv.lock",
             *[p.relative_to(BASE) for p in (BASE / "rrquery").glob("*.py")],
         ]:
             target = root / "service" / name

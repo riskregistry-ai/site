@@ -92,6 +92,11 @@ def route_for(path, fn):
                             "properties": {
                                 "release": {"type": "string"},
                                 "citation": {"type": "string", "format": "uri"},
+                                "prerelease": {
+                                    "type": "string",
+                                    "format": "uri",
+                                    "description": "For a beta, cite the record ID with this signed GitHub prerelease.",
+                                },
                             },
                         }
                     }
@@ -133,7 +138,7 @@ def create_app(root, release, origin, api_origin):
         "AI Risk Registry",
         website_url=origin,
         version=release,
-        instructions="Use releases to identify available data. Cite the returned record and release. Relationship paths are illustrative.",
+        instructions="Use releases to identify available data. Cite the returned record and release. Include the prerelease URL when present. Relationship paths are illustrative.",
     )
     document = {
         "openapi": "3.1.0",

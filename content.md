@@ -601,6 +601,34 @@ Rules in Markdown
 
 This will be the first official release of the AI Risk Registry.
 
+## beta.version
+
+Beta {{ version }}
+
+## beta.label
+
+Beta
+
+## beta.current
+
+Current beta
+
+## beta.notes
+
+Beta notes
+
+## beta.viewing
+
+Viewing beta
+
+## beta.archive
+
+Signed beta on GitHub
+
+## beta.cite
+
+Cite the record ID with the [signed beta on GitHub]({{ archive }}). This site's beta links expire when the data version changes.
+
 ## preview.version
 
 Preview {{ version }}

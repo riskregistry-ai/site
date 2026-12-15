@@ -10,7 +10,7 @@ Keep placeholder names unchanged. The build supplies their values for the page b
 
 Use plain text for headings, labels and browser messages. Body paragraphs support Markdown emphasis, inline code and links. The contribution steps are a Markdown list. Templates use `text` for plain text, `inline` for a single Markdown paragraph and `block` for a Markdown block. The build inserts browser messages into the static script. No browser or query service needs the source file.
 
-The Releases page and its JSON counterpart show the first official release as pending until that version is built. `release.first` sets the first official version. Keep this value fixed for later releases so previews stay out of the history. Preview data, citations and the query service retain the version of the distribution they actually serve.
+The Releases page and its JSON counterpart show the first official release as pending until that version is built. `release.first` must match the first official version `202701.1`. Use `beta.*` for public beta labels and `preview.*` for local previews. Cite a beta record with its full data version and the matching signed GitHub prerelease. Site links and lookup pins for a beta expire when the data version changes. Official releases retain earlier official citations unless withdrawn.
 
 ## Licensing page
 

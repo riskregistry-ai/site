@@ -67,6 +67,8 @@ class Lookup:
         return f"{self.origin}/releases/{c.version}{path}"
 
     def answer(self, c, path, **data):
+        if c.prerelease:
+            data["prerelease"] = c.prerelease
         return {**data, "release": c.version, "citation": self.url(c, path)}
 
     def releases(self, release: Release | None = None) -> dict:

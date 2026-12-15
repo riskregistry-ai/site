@@ -1,0 +1,79 @@
+name: Publish signed site
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - &install
+        name: Install renderer and locked environment
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-dejavu-core
+          uv sync --frozen --python 3.14 --extra test
+      - run: .venv/bin/python -m unittest discover -s tests
+
+  release:
+    needs: checks
+    if: github.repository == 'riskregistry-ai/site' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    concurrency: site-release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.6
+      - *install
+      - name: Build from signed registry and site history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          .venv/bin/python -m rrsite.release --tag "$GITHUB_REF_NAME" --generator "$(git rev-parse HEAD)" --output dist
+      - name: Check the assembled site
+        env:
+          RR_SITE_ROOT: dist/bundle/www
+        run: .venv/bin/python -m unittest discover -s tests
+      - name: Sign, verify and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          archive="dist/site-$version.tar.gz"
+          data=$(jq -r .release dist/bundle/bundle.json)
+          prerelease=false
+          if [[ "$version" == *-beta.* ]]; then prerelease=true; fi
+          cosign sign-blob --yes --bundle "$archive.sigstore.json" "$archive"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --prerelease="$prerelease" \
+            --title "AI Risk Registry site $version" \
+            --notes "Built from [AI Risk Registry $data](https://github.com/riskregistry-ai/registry/releases/tag/v$data)." \
+            "$archive" "$archive.sigstore.json"
+          cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity "https://github.com/riskregistry-ai/site/.github/workflows/release.yml@${GITHUB_REF}"
+          gh release edit "$GITHUB_REF_NAME" --draft=false

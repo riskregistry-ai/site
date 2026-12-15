@@ -5,7 +5,7 @@
 <div>
   <h1>{{ text('site.title') }}</h1>
   <p class="lead">{{ inline('home.intro') }}</p>
-  <p class="fine mono">{{ text('preview.version' if preview else 'common.release', version=version) }} · {{ text('home.counts', classes=rr.core.classes|length, domains=rr.core.domains|length, patterns=rr.core.patterns|length, risks=rr.core.risks|length) }}</p>
+  <p class="fine mono">{{ text(preview_key ~ '.version' if preview else 'common.release', version=version) }} · {{ text('home.counts', classes=rr.core.classes|length, domains=rr.core.domains|length, patterns=rr.core.patterns|length, risks=rr.core.risks|length) }}</p>
   {{ search() }}
   <section class="space">
     <div class="row"><h2>{{ text('nav.classification') }}</h2><a class="small" href="/browse">{{ text('home.browse') }} <span aria-hidden="true">→</span></a></div>
@@ -31,13 +31,18 @@
 </div>
 <aside class="panel" aria-label="{{ text('common.reference') }}">
   <h2 class="eyebrow">{{ text('common.reference') }}</h2>
-  <section><h3>{{ text('preview.current' if preview else 'home.current') }}</h3>
+  <section><h3>{{ text(preview_key ~ '.current' if preview else 'home.current') }}</h3>
     <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
-    <div class="actions"><a href="{{ archive }}/">{{ text('preview.notes' if preview else 'common.release_notes') }}</a><a href="/releases/">{{ text('home.releases') }}</a></div>
+    <div class="actions"><a href="{{ archive }}/">{{ text(preview_key ~ '.notes' if preview else 'common.release_notes') }}</a><a href="/releases/">{{ text('home.releases') }}</a></div>
   </section>
   <section><h3>{{ text('common.cite') }}</h3>
+    {% if rr.prerelease %}
+    <div class="mono cite">riskregistry:{{ sample.id }}@{{ version }}</div>
+    <a href="{{ rr.prerelease }}">{{ text('beta.archive') }}</a>
+    {% else %}
     <div class="mono cite">riskregistry:{{ sample.id }}</div>
     <a href="{{ archive }}{{ rpath(sample.id) }}">{{ text('home.pinned') }}</a>
+    {% endif %}
   </section>
   {% if rr.editions %}
   <section><h3>{{ text('nav.frameworks') }}</h3>
