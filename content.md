@@ -1032,11 +1032,11 @@ How to give credit
 
 ## licensing.credit
 
-When reproducing or distributing registry content, identify the registry, the release used and the applicable license. Indicate any modifications.
+When sharing registry content, credit the AI Risk Registry Contributors. Identify the release and the applicable license, and indicate any changes you made.
 
 ## licensing.attribution
 
-AI Risk Registry, release {{ version }}. [riskregistry.ai]({{ registry }}). Licensed under [CC BY-NC 4.0]({{ cc }}) with [additional permissions]({{ permissions }}).
+AI Risk Registry Contributors. [AI Risk Registry]({{ registry }}), release {{ version }}. Licensed under [CC BY-NC 4.0]({{ cc }}) with [additional permissions]({{ permissions }}).
 
 ## licensing.citation
 
@@ -1068,7 +1068,7 @@ Commercial licensing terms apply equally to all vendors, including organizations
 
 ## licensing.contact
 
-[Commercial licensing contact]
+licensing@riskregistry.ai
 
 ## licensing.release_title
 

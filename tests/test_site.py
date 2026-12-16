@@ -483,7 +483,9 @@ class TestSite(unittest.TestCase):
                 self.assertEqual(len(parser.ids), len(set(parser.ids)), name)
                 anchors[name] = set(parser.ids)
                 for tag, url in parser.links:
-                    if url.netloc and url.netloc != parser.site:
+                    if url.scheme == "mailto" or (
+                        url.netloc and url.netloc != parser.site
+                    ):
                         self.assertEqual(tag, "a", (name, url))
                         continue
                     self.assertTrue(
@@ -588,6 +590,16 @@ class TestSite(unittest.TestCase):
             self.assertIn('href="/data/202612.0/LICENSE.txt"', page)
             self.assertNotIn("Publication and redistribution terms are pending", page)
             self.assertIn("What you want to do", page)
+            self.assertIn("AI Risk Registry Contributors", page)
+            self.assertIn('href="mailto:licensing@riskregistry.ai"', page)
+            markdown = (
+                self.site / (prefix + "/use/licensing.md").lstrip("/")
+            ).read_text()
+            self.assertIn("AI Risk Registry Contributors", markdown)
+            self.assertIn(
+                "[licensing@riskregistry.ai](mailto:licensing@riskregistry.ai)",
+                markdown,
+            )
             self.assertEqual(page.count("<td>No</td>"), 10)
             self.assertEqual(page.count("<td><strong>Yes</strong></td>"), 2)
             self.assertIn(
