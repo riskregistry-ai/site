@@ -967,7 +967,7 @@ The AI Risk Registry is free to use in almost all circumstances, including withi
 
 ## licensing.scope
 
-A separate commercial license is required only when you incorporate the registry into a commercial risk evaluation product or service offered to others.
+You need a separate license only when you incorporate the registry into a commercial product or service that enables others to assess or monitor risks. Developing and distributing open-source software is expressly permitted.
 
 ## licensing.uses_link
 
@@ -985,17 +985,18 @@ Do I need a commercial license?
 | Embed the registry in internal applications, policies or risk registers | No |
 | Teach a course, conduct training or publish educational materials, including for a fee | No |
 | Conduct research or publish articles, books or other commentary | No |
-| Provide individualized legal, consulting or audit services to clients | No |
+| Provide individualized legal, consulting, audit or risk assessment services, including with the assistance of software | No |
 | Include registry content in client opinions, assessments and reports | No |
-| Develop or distribute an open-source project incorporating the registry | No |
-| Use an open-source project incorporating the registry internally | No |
-| Cite risk identifiers and names in a commercial product | No |
-| Incorporate the registry into a commercial risk evaluation product offered to customers | **Yes** |
-| Operate a commercial risk evaluation service using software that incorporates the registry, including open-source software | **Yes** |
+| Cite risk identifiers, names or the classification hierarchy in a commercial product | No |
+| Develop or distribute open-source software incorporating the registry | No |
+| Deploy that software for internal use | No |
+| Operate a noncommercial risk evaluation service for others | No |
+| Incorporate the registry into a proprietary risk evaluation product offered commercially to others | **Yes** |
+| Operate a commercial risk evaluation service for others, including one using open-source software | **Yes** |
 
 ## licensing.attribution_note
 
-Attribution requirements apply when sharing registry content.
+Attribution requirements apply when sharing registry content. A service can be commercial even if users are not charged directly.
 
 ## licensing.license_title
 

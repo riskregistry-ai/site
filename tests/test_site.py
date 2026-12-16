@@ -588,7 +588,7 @@ class TestSite(unittest.TestCase):
             self.assertIn('href="/data/202612.0/LICENSE.txt"', page)
             self.assertNotIn("Publication and redistribution terms are pending", page)
             self.assertIn("What you want to do", page)
-            self.assertEqual(page.count("<td>No</td>"), 9)
+            self.assertEqual(page.count("<td>No</td>"), 10)
             self.assertEqual(page.count("<td><strong>Yes</strong></td>"), 2)
             self.assertIn(
                 'href="' + prefix + '/use/licensing"', self.page(prefix + "/data")
