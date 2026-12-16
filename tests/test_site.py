@@ -331,6 +331,10 @@ class TestSite(unittest.TestCase):
         (self.release / "internal.txt").write_text("private")
         self.build(pin)
         self.assertIn("Sample framework", self.page("/"))
+        self.assertIn('id="q" type="search" maxlength="200"', self.page("/browse"))
+        self.assertIn(
+            'maxlength="200" id="find-node"', self.page("/frameworks/owasp_llm_2025")
+        )
         risk = self.page("/R-1110.001")
         for word in [
             "Input control",

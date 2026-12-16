@@ -330,3 +330,17 @@ class Publication(unittest.TestCase):
                     )
                     publish = f"gh release edit {tag} --draft=false"
                     self.assertEqual(publish in lines, not failure)
+
+    def test_lookup_budget(self):
+        from bundle import check_lookup_sizes
+
+        root = self.root / "data" / "202612.0"
+        root.parent.mkdir()
+        make_release(root)
+        lookup = Lookup(self.root, "202612.0", "https://registry.test")
+        largest = check_lookup_sizes(lookup)
+        self.assertGreater(largest, 0)
+        self.assertEqual(check_lookup_sizes(lookup, largest), largest)
+        lookup.current.guides["rules"] = '"' * largest
+        with self.assertRaisesRegex(ValueError, "rules exceeds lookup budget"):
+            check_lookup_sizes(lookup, largest)

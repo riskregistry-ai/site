@@ -8,6 +8,7 @@ import shutil
 import tempfile
 from pathlib import Path
 
+from rrquery.lookup import Lookup
 from rrsite.__main__ import origin
 from rrsite.build import build
 from rrsite.catalog import read_json
@@ -19,6 +20,43 @@ BASE = Path(__file__).resolve().parent
 def digest(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def check_lookup_sizes(lookup, ceiling=1024 * 1024):
+    """Budget the MCP text result including JSON escaping, before publication."""
+    largest = 0
+
+    def size(value):
+        return len(
+            json.dumps(
+                json.dumps(value, ensure_ascii=False), ensure_ascii=False
+            ).encode()
+        )
+
+    def check(label, result):
+        nonlocal largest
+        measured = size(result)
+        if measured > ceiling:
+            raise ValueError(f"{label} exceeds lookup budget ({measured} bytes)")
+        largest = max(largest, measured)
+
+    for release, catalog in lookup.catalogs.items():
+        check("releases", lookup.releases(release))
+        check("editions", lookup.editions(release))
+        for guide in catalog.guides:
+            check(guide, lookup.rules(guide=guide, release=release))
+        for uid in catalog.records:
+            check(uid, lookup.get_record(uid, release))
+            check(uid, lookup.relationships(uid, depth=3, limit=100, release=release))
+        for edition, node in catalog.nodes:
+            page = lookup.get_node(edition, node, limit=100, release=release)
+            # Bound any offset, including pages crossing a 100-row boundary.
+            for field in ("mappings", "dropped"):
+                if page["total" if field == "mappings" else "total_dropped"] > 100:
+                    rows = catalog.nodes[edition, node][field]
+                    page[field] = sorted(rows, key=size, reverse=True)[:100]
+            check(f"{edition}/{node}", page)
+    return largest
 
 
 def render(args):
@@ -57,6 +95,7 @@ def render(args):
                     shutil.copytree(
                         source, args.output / section / previous, symlinks=True
                     )
+        check_lookup_sizes(Lookup(args.output, version, args.origin))
         # The server never imports the generator or any authoring modules.
         for name in [
             "rrsite/__init__.py",

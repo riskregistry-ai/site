@@ -13,7 +13,7 @@
   <section>
     <h2>{{ text('edition.nodes') }}</h2>
     <div class="filters" data-node-filter hidden>
-      <label>{{ text('edition.find') }}<input type="search" id="find-node" placeholder="{{ text('edition.placeholder') }}"></label>
+      <label>{{ text('edition.find') }}<input type="search" maxlength="200" id="find-node" placeholder="{{ text('edition.placeholder') }}"></label>
       <label>{{ text('common.coverage') }}<select id="coverage"><option value="">{{ text('edition.any_coverage') }}</option>
       {% for fit in fits %}<option value="{{ fit }}">{{ text('frameworks.' ~ fit ~ '_title') }}</option>{% endfor %}
       </select></label>

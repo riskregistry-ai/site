@@ -59,9 +59,15 @@
     });
   }
 
+  function boundedValue(field) {
+    if (field.value.length > field.maxLength)
+      field.value = field.value.slice(0, field.maxLength).replace(/[\uD800-\uDBFF]$/, "");
+    return field.value;
+  }
+
   function jump(value) {
     const match =
-      /^(?:riskregistry:)?(R-[0-9a-f]{4}(?:\.[0-9a-f]{3})?)(?:@([a-z0-9][a-z0-9._-]*))?$/i.exec(
+      /^(?:riskregistry:)?(R-[0-9a-f]{4}(?:\.[0-9a-f]{3})?)(?:@([a-z0-9][a-z0-9._-]{0,31}))?$/i.exec(
         value.trim(),
       );
     if (!match) return false;
@@ -73,7 +79,7 @@
   if (form) {
     form.hidden = false;
     form.addEventListener("submit", (event) => {
-      if (jump(get("#q").value)) event.preventDefault();
+      if (jump(boundedValue(get("#q")))) event.preventDefault();
     });
   }
   const findNode = get("#find-node");
@@ -82,13 +88,14 @@
     const coverage = get("#coverage");
     get("[data-node-filter]").hidden = false;
     function filterNodes() {
+      const term = boundedValue(findNode).trim().toLowerCase();
       let count = 0;
       for (const row of rows) {
         row.hidden = Boolean(
           (coverage.value && row.dataset.fit !== coverage.value) ||
           !row.cells[0].textContent
             .toLowerCase()
-            .includes(findNode.value.trim().toLowerCase()),
+            .includes(term),
         );
         if (!row.hidden) count++;
       }
@@ -114,7 +121,7 @@
   const filters = all("#filters select");
   get("#filters").hidden = false;
   q.value = params.get("q") || "";
-  if (jump(q.value)) return;
+  if (jump(boundedValue(q))) return;
   for (const field of filters) {
     field.value = params.get(field.id) || "";
     if (field.selectedIndex === -1) field.selectedIndex = 0;
@@ -212,7 +219,7 @@
 
   function update() {
     revision++;
-    const text = q.value.trim();
+    const text = boundedValue(q).trim();
     const active = filters.some((field) => field.value);
     const next = new URLSearchParams();
     if (text) next.set("q", text);

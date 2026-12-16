@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from starlette.testclient import TestClient
 from test_site import CLAIM_QUOTE, LINK_QUOTE, make_release
@@ -112,6 +113,7 @@ class LookupTests(unittest.TestCase):
         self.assertEqual(set(args), {tool["name"] for tool in tools})
         for t in tools:
             with self.subTest(tool=t["name"]):
+                self.assertFalse(t["inputSchema"]["additionalProperties"])
                 self.assertTrue(t["annotations"]["readOnlyHint"])
                 result = rpc(
                     "tools/call", {"name": t["name"], "arguments": args[t["name"]]}
@@ -125,3 +127,82 @@ class LookupTests(unittest.TestCase):
         self.app.state.budget.capacity = 2
         for status in (200, 200, 429):
             self.assertEqual(self.client.get("/v1/releases").status_code, status)
+
+    def test_mcp_contract(self):
+        headers = {
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+        }
+
+        def call(args):
+            response = self.client.post(
+                "/mcp",
+                headers=headers,
+                json={
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "tools/call",
+                    "params": {"name": "search", "arguments": args},
+                },
+            )
+            return response.json()["result"]
+
+        for args in (
+            {"private-marker": 1},
+            {"limit": True},
+            {"limit": "2"},
+            {"limit": 101},
+            {"q": "private-marker" * 20},
+            {"release": "private-marker"},
+        ):
+            with self.subTest(args=args):
+                result = call(args)
+                self.assertTrue(result["isError"])
+                for detail in (
+                    "private-marker",
+                    "pydantic",
+                    "input_value",
+                    "Traceback",
+                ):
+                    self.assertNotIn(detail, json.dumps(result))
+        with patch.object(
+            self.app.state.lookup, "version", side_effect=RuntimeError("private-marker")
+        ):
+            failure = call({})
+            self.assertTrue(failure["isError"])
+            self.assertEqual(failure["content"][0]["text"], "Lookup failed")
+        self.assertFalse(call({"limit": 100, "q": "x" * 200})["isError"])
+        self.assertEqual(
+            self.client.post("/mcp", headers=headers, content=b" " * 32769).status_code,
+            413,
+        )
+
+    def test_request_target(self):
+        prefix = "/v1/search?q="
+        target = prefix + "a" * (8192 - len(prefix))
+        self.assertEqual(self.client.get(target).status_code, 422)
+        self.assertEqual(self.client.get(target + "a").status_code, 414)
+        for n, status in ((12, 200), (13, 422)):
+            self.assertEqual(
+                self.client.get("/openapi.json?" + "&".join(["x=1"] * n)).status_code,
+                status,
+            )
+
+    def test_client_isolation(self):
+        self.app.state.budget.capacity = 1
+        self.assertEqual(self.client.get("/v1/releases").status_code, 200)
+        limited = self.client.post("/mcp")
+        self.assertEqual(limited.status_code, 429)
+        self.assertEqual(limited.headers["retry-after"], "60")
+        other = TestClient(self.app, client=("192.0.2.1", 1234))
+        self.addCleanup(other.close)
+        self.assertEqual(other.get("/v1/releases").status_code, 200)
+
+    def test_search_page(self):
+        search = self.app.state.lookup.search
+        full = search(limit=100)
+        self.assertGreater(full["total"], 1)
+        page = search(offset=1, limit=1)
+        self.assertEqual(page["results"], full["results"][1:2])
+        self.assertEqual(page["total"], full["total"])
+        self.assertEqual(search(offset=100000)["results"], [])

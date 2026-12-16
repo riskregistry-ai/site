@@ -55,6 +55,18 @@ class Lookup:
                 raise ValueError("Mismatched release directory")
             self.catalogs[manifest["release"]] = Catalog(path.parent, manifest)
         self.current = self.catalogs[active]
+        self.search_index = {
+            version: [
+                (
+                    e["id"],
+                    e["name"].casefold(),
+                    f"{e['id']} {e['name']} {e['description']} {e['text']}".casefold(),
+                )
+                for e in catalog.index
+                if e["kind"] == "Risk"
+            ]
+            for version, catalog in self.catalogs.items()
+        }
 
     def version(self, release):
         if release is None:
@@ -132,10 +144,7 @@ class Lookup:
         term = q.casefold().strip().removeprefix("riskregistry:")
         words = term.split()
         results = []
-        for entry in c.index:
-            if entry["kind"] != "Risk":
-                continue
-            uid = entry["id"]
+        for uid, title, content in self.search_index[c.version]:
             if (
                 class_id
                 and uid[2] != class_id
@@ -145,17 +154,17 @@ class Lookup:
                 continue
             if edition and edition not in c.edition_ids(uid):
                 continue
-            title = entry["name"].casefold()
-            content = f"{uid} {title} {entry['description']} {entry['text']}".casefold()
             if not all(word in content for word in words):
                 continue
             rank = 0 if uid.casefold() == term else (1 if term in title else 2)
             results.append((rank, uid))
         data = [
             {**overview(c.records[uid]), "url": self.url(c, record_path(uid))}
-            for _, uid in sorted(results)
+            for _, uid in sorted(results)[offset : offset + limit]
         ]
-        return self.answer(c, "/browse", **page(data, limit, offset))
+        return self.answer(
+            c, "/browse", results=data, total=len(results), offset=offset
+        )
 
     def relationships(
         self,
