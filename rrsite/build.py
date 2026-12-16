@@ -5,7 +5,7 @@ import re
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import unquote
+from urllib.parse import unquote, urlencode
 
 import jinja2
 from markupsafe import Markup, escape
@@ -113,6 +113,14 @@ def make_downloads(env, catalog, dest):
     if "registry.pdf" not in catalog.manifest["files"]:
         source = env.get_template("print.html").render()
         HTML(string=source).write_pdf(dest / "registry.pdf")
+
+
+def correction_url(version, record=None):
+    """Prefill the public registry's issue form using its field IDs."""
+    fields = {"template": "correction.yml", "release": version}
+    if record:
+        fields["record"] = record
+    return "https://github.com/riskregistry-ai/registry/issues/new?" + urlencode(fields)
 
 
 def environment(catalog, args, history, copy):
@@ -224,7 +232,16 @@ class Renderer:
         return Markup("").join(pieces)
 
     def page(
-        self, path, title, template, section, payload, *, directory=False, **context
+        self,
+        path,
+        title,
+        template,
+        section,
+        payload,
+        *,
+        directory=False,
+        issue_record=None,
+        **context,
     ):
         route = self.prefix + path
         slug = unquote(route).strip("/")
@@ -246,6 +263,7 @@ class Renderer:
             prefix=self.prefix,
             twin="/" + twin.relative_to(self.site).as_posix(),
             markdown=md_path(route),
+            correction=correction_url(self.rr.version, issue_record),
             prose=self.prose,
             rule_links=self.rule_links,
             **context,
@@ -303,15 +321,6 @@ class Renderer:
             self.site / self.prefix.strip("/") / "search-index.json",
             {"release": release, "records": rr.index},
         )
-        (self.site / self.prefix.strip("/") / "proposal.md").write_text(
-            f"# {text('proposal.title')}\n\n{text('common.release', version=release)}\n\n"
-            + "\n\n".join(
-                "## " + text("proposal." + part)
-                for part in ("identifier", "current", "case", "change")
-            )
-            + "\n",
-            encoding="utf-8",
-        )
         self.records()
         self.frameworks()
         self.guide_pages()
@@ -330,6 +339,7 @@ class Renderer:
                 "browse",
                 payload,
                 uid=uid,
+                issue_record=canonical_id(uid),
                 item=item,
                 kind=rr.types[uid],
                 children=rr.children[uid],
@@ -366,6 +376,7 @@ class Renderer:
                 },
                 directory=True,
                 edition=edition,
+                issue_record=key,
             )
             for node in edition["nodes"]:
                 node_id = node["id"]
@@ -383,6 +394,7 @@ class Renderer:
                     edition=edition,
                     node=node,
                     parts=coverage_parts(key, node, rr.nodes),
+                    issue_record=f"{key} / {node_id}",
                 )
                 for link in node["mappings"]:
                     rid = link["risk_id"]
@@ -401,6 +413,7 @@ class Renderer:
                         node=node,
                         link=link,
                         item=rr.records[rid],
+                        issue_record=f"{key} / {node_id} / {rid}",
                     )
 
     def guide_pages(self):
@@ -433,6 +446,7 @@ class Renderer:
                     "text": content,
                 },
                 guide_name=key,
+                issue_record=title,
                 comparisons=comparisons,
                 rules=self.rules,
                 content=body,

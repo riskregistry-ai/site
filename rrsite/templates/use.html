@@ -28,7 +28,7 @@
   <section><h2>{{ text('faq.compliance_question') }}</h2><p>{{ inline('faq.compliance') }}</p></section>
   <section><h2>{{ text('faq.partial_question') }}</h2><p>{{ inline('faq.partial') }}</p></section>
   <section><h2>{{ text('faq.changes_question') }}</h2><p>{{ inline('faq.changes', spec=prefix ~ '/spec') }}</p></section>
-  <section><h2>{{ text('faq.correction_question') }}</h2><p>{{ inline('faq.correction', contribute=prefix ~ '/use/licensing#contribute') }}</p></section>
+  <section><h2>{{ text('faq.correction_question') }}</h2><p>{{ inline('faq.correction', correction=correction) }}</p></section>
 {% else %}
   {% if permissions %}
     {% include "licensing.html" %}
@@ -45,7 +45,8 @@
   <section id="contribute"><h2>{{ text('common.correction') }}</h2>
     <p>{{ inline('licensing.proposal') }}</p>
     {{ block('licensing.steps') }}
-    <a class="button" href="{{ prefix }}/proposal.md" download>{{ text('licensing.download') }}</a>
+    <p>{{ inline('licensing.contribution', cc0='https://creativecommons.org/publicdomain/zero/1.0/') }}</p>
+    <a class="button" href="{{ correction }}">{{ text('licensing.open_issue') }}</a>
   </section>
 {% endif %}
 </article>
@@ -75,7 +76,7 @@
     <ul class="stack">
       <li><a href="{{ prefix }}/methodology">{{ text('nav.classification') }}</a></li>
       <li><a href="{{ prefix }}/use/faq">{{ text('faq.title') }}</a></li>
-      <li><a href="{{ prefix }}/use/licensing#contribute">{{ text('common.correction') }}</a></li>
+      <li><a href="{{ correction }}">{{ text('common.github_correction') }}</a></li>
     </ul>
   </section>
   {% endif %}

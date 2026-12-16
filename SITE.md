@@ -20,6 +20,10 @@ The release's node coverage is authoritative. A claim with `kind: covered` can h
 
 Rule links use the actual headings and anchors from the release's classification scheme. Maintain the short explanation for each numbered rule in `rule.summary_N` in [content.md](content.md). The boundary comparison includes every pattern with at least two risks. The counts come from the selected hierarchy.
 
+## Corrections
+
+Correction links open [the registry issue form](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml) with the selected release and, where available, the record, framework node or mapping. Keep the `release` and `record` field IDs in the registry repository's `.github/ISSUE_TEMPLATE/correction.yml` in sync with `correction_url` in the generator. The contributor confirms the CC0 dedication on GitHub before submitting. The site stores no reports.
+
 ## Licensing page
 
 Edit the guidance and commercial contact in [content.md](content.md). The terms displayed under

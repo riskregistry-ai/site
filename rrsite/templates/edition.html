@@ -48,6 +48,7 @@
     </dl>
     <div class="actions"><a href="#method">{{ text('common.mapping_method') }}</a><a href="{{ archive }}{{ path }}/">{{ text('edition.pinned') }}</a></div>
     <div class="actions"><a href="{{ data }}/crosswalks/{{ edition.id }}/edition.json">{{ text('edition.json') }}</a></div>
+    <div class="actions"><a href="{{ correction }}">{{ text('common.github_correction') }}</a></div>
   </section>
   <section><h3>{{ text('common.source') }}</h3>
     {% if external(edition.url) %}<a href="{{ edition.url }}" rel="external noreferrer">{{ edition.name }} ↗</a>{% endif %}

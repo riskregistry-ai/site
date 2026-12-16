@@ -11,7 +11,7 @@ import zipfile
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from rrquery.lookup import Lookup
 from rrsite.catalog import Catalog, read_json
@@ -530,6 +530,47 @@ class TestSite(unittest.TestCase):
             self.assertIn("https://api.example/openapi.json", document("data"))
             self.assertNotIn("<button", document("browse"))
             self.assertIn("Example law", document("R-4110.001"))
+
+    def test_correction_form_carries_the_release_and_page_in_both_formats(self):
+        version = "202701.1-beta.01"
+        self.build(make_release(self.release, version))
+        form = "https://github.com/riskregistry-ai/registry/issues/new"
+        for prefix in ("", "/releases/" + version):
+            for route, record in (
+                ("/use/licensing", None),
+                ("/use/faq", None),
+                ("/R-1000", "R-1000"),
+                ("/R-1110.001", "R-1110.001"),
+                ("/frameworks/owasp_llm_2025", "owasp_llm_2025"),
+                ("/frameworks/owasp_llm_2025/LLM01", "owasp_llm_2025 / LLM01"),
+                (
+                    "/frameworks/owasp_llm_2025/LLM01/R-1110.001",
+                    "owasp_llm_2025 / LLM01 / R-1110.001",
+                ),
+                ("/spec", "Identifier scheme and rules"),
+            ):
+                path = prefix + route
+                parser = References()
+                parser.feed(self.page(path))
+                forms = [
+                    url
+                    for tag, url in parser.links
+                    if tag == "a" and url.geturl().split("?")[0] == form
+                ]
+                self.assertTrue(forms, path)
+                expected = {"template": ["correction.yml"], "release": [version]}
+                if record:
+                    expected["record"] = [record]
+                for url in forms:
+                    self.assertEqual(parse_qs(url.query), expected, path)
+                    self.assertIn(
+                        f"({url.geturl()})",
+                        (self.site / (path.lstrip("/") + ".md")).read_text(),
+                    )
+            self.assertFalse((self.site / prefix.lstrip("/") / "proposal.md").exists())
+            page = self.page(prefix + "/use/licensing")
+            self.assertNotIn("Download proposal template", page)
+            self.assertIn("https://creativecommons.org/publicdomain/zero/1.0/", page)
 
     def test_licensing_uses_the_selected_distribution(self):
         grant = "# Additional permissions\n\n## 1. Terms\n\nUnique **test clause**.\n\n<script>bad()</script>"

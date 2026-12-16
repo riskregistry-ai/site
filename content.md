@@ -957,7 +957,7 @@ How do I propose a correction?
 
 ## faq.correction
 
-Identify the record, cite the release and give a concrete case. Review the [contribution guidance]({{ contribute }}) for the evidence maintainers need.
+Open the [correction form on GitHub]({{ correction }}). Identify the record and release, describe a concrete case or factual error, and suggest a change.
 
 # Licensing and contributions
 
@@ -1095,17 +1095,21 @@ Model Monster supports the registry by providing hosting.
 
 ## licensing.proposal
 
-Prepare a proposal for the maintainers through the public data repository. For this local preview, save the proposal with your review notes.
+We review corrections in GitHub Issues. Reports are public, so leave out confidential information.
 
 ## licensing.steps
 
 1. Name the record and release. For a mapping, include the edition and source node.
-2. Quote the statement in question and describe a concrete case it gets wrong.
+2. Quote the statement in question and give a concrete counterexample or identify a factual error.
 3. Suggest wording and cite the source or nearby record that supports it.
 
-## licensing.download
+## licensing.contribution
 
-Download proposal template
+The form asks you to dedicate your original contributions to the public domain under [CC0 1.0 Universal]({{ cc0 }}).
+
+## licensing.open_issue
+
+Open correction form on GitHub
 
 # Missing pages
 
@@ -1279,6 +1283,10 @@ Downloads
 
 Propose a correction
 
+## common.github_correction
+
+Propose a correction on GitHub
+
 ## common.search
 
 Search
@@ -1441,7 +1449,7 @@ Search unavailable
 
 {{ count }} risks
 
-# Downloads and proposals
+# Downloads
 
 ## print.intro
 
@@ -1450,26 +1458,6 @@ Definitions and concerns for {{ count }} risks. For relationships, sources and c
 ## download.secondary
 
 secondary
-
-## proposal.title
-
-AI Risk Registry correction
-
-## proposal.identifier
-
-Identifier and source
-
-## proposal.current
-
-Current text
-
-## proposal.case
-
-Concrete case
-
-## proposal.change
-
-Proposed change and evidence
 
 # Discovery
 
