@@ -541,7 +541,7 @@ Relation definitions
 
 ## spec.expansion
 
-Identifiers currently use decimal digits. If the registry needs more space, it can use hexadecimal digits (0–9 and A–F) without making identifiers longer.
+Identifiers currently use decimal digits. If more space is needed, the registry can use hexadecimal digits (0–9 and A–F) without making identifiers longer.
 
 ## boundaries.introduction
 
@@ -569,11 +569,11 @@ Identify the event, condition, omission or harm that a requirement addresses.
 
 ## rule.summary_2
 
-Decide whether the statement describes adversarial conduct or intentional misuse, a technical condition, an organizational failure or a harm.
+Decide whether the statement describes an adversary's conduct, a technical condition, an organizational failure or a harm.
 
 ## rule.summary_3
 
-In Classes 1–3, a risk that would remain unchanged without AI generally falls outside scope. Exceptions cover theft of core AI artifacts and risks that multiple independent sources or documented incidents show are particularly important to AI systems and their lifecycle. For harms, look for an authoritative source that recognizes the role of AI.
+Check whether the risk is specific to AI or AI contributes substantially to it. For a harm, identify the source that recognizes the injury as an AI harm.
 
 ## rule.summary_4
 
@@ -597,11 +597,11 @@ Distinguish independent protection decisions from incomplete coverage of one req
 
 ## rule.summary_9
 
-Each distinct risk receives its own number within a pattern. The number does not indicate severity.
+Assign a new identifier within the chosen pattern only after establishing a distinct risk.
 
 ## rule.summary_10
 
-From the first official release, a published identifier stays with the same risk even if its name or description changes.
+From version 1.0, a published identifier stays fixed even when its name or description changes.
 
 ## method.links_title
 

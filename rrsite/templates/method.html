@@ -20,6 +20,7 @@
       {% endfor %}
     </section>
   {% else %}
+    {% if guide_name=="rules" %}<p class="lead">{{ inline('spec.expansion') }}</p>{% endif %}
     <div class="guide">{{ content }}</div>
   {% endif %}
   {% if guide_name=="methodology" %}
@@ -68,7 +69,6 @@
     <ul class="stack">
     {% for cls in rr.core.classes %}<li>{{ ref(cls) }}</li>{% endfor %}
     </ul>
-    {% if guide_name=="rules" %}<p class="muted small">{{ inline('spec.expansion') }}</p>{% endif %}
   </section>
   <section><h3>{{ text('common.reference') }}</h3>
     <ul class="stack">
