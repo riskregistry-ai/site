@@ -977,6 +977,7 @@ dependencies = [
     { name = "mcp" },
     { name = "pydantic" },
     { name = "starlette" },
+    { name = "tinyhtml5" },
     { name = "uvicorn" },
     { name = "weasyprint" },
 ]
@@ -996,6 +997,7 @@ requires-dist = [
     { name = "mcp", specifier = "==2.3.0" },
     { name = "pydantic", specifier = ">=2.12,<3" },
     { name = "starlette", specifier = ">=1.10,<2" },
+    { name = "tinyhtml5", specifier = ">=2,<3" },
     { name = "uvicorn", specifier = ">=0.40,<1" },
     { name = "weasyprint", specifier = ">=68,<71" },
 ]

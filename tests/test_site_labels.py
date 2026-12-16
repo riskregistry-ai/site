@@ -1,0 +1,181 @@
+"""Reader-facing framework labels and order leave the public records intact."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+from test_site import digest, make_release
+
+from rrsite.build import build
+from rrsite.catalog import node_label, read_json
+
+
+class TestFrameworkViews(unittest.TestCase):
+    title = "Develop robust, agent-specific evaluations"
+    name = f"ASD AA future-risks.2 ({title})"
+
+    def build_site(self, extra_fit="out_of_scope"):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        release = Path(tmp.name) / "input"
+        site = Path(tmp.name) / "site"
+        make_release(release)
+        edition = read_json(release / "crosswalks/owasp_llm_2025/edition.json")
+        edition.update(id="asd_aa", name="ASD", axis="control")
+        node = edition["nodes"][0]
+        node.update(
+            id="future-risks.2",
+            name=self.name,
+            fit="full",
+            axis="control",
+            shape="control",
+        )
+        claim = node["claims"][0]
+        node["claims"] = [
+            {**claim, "id": "example.10", "reason": "Tenth example."},
+            {
+                **claim,
+                "id": "example.2",
+                "reason": "Second example.",
+                "rule": "Rule 1",
+                "role": "control-failure",
+            },
+        ]
+        link = node["mappings"][0]
+        link["claims"] = ["example.10"]
+        link["regions"]["shared"][0]["situation"] = "example.10"
+        link["regions"]["upstream_only"][0]["situation"] = "example.2"
+        edition["nodes"].insert(
+            0,
+            {
+                **node,
+                "id": "future-risks.10",
+                "name": "Another node",
+                "fit": extra_fit,
+                "mappings": [],
+                "claims": [],
+                "shape": "leaf",
+            },
+        )
+        path = release / "crosswalks/asd_aa/edition.json"
+        path.parent.mkdir()
+        path.write_text(json.dumps(edition))
+        manifest = release / "manifest.json"
+        data = read_json(manifest)
+        data["editions"].append(edition["id"])
+        data["files"][path.relative_to(release).as_posix()] = digest(path)
+        manifest.write_text(json.dumps(data))
+        build(
+            SimpleNamespace(
+                release=release,
+                manifest_sha256=digest(manifest),
+                output=site,
+                history=None,
+                origin="https://rr.example",
+                api_origin="https://api.example",
+            )
+        )
+        return site
+
+    def test_only_matching_title_wrappers_are_removed(self):
+        node = {"id": "risks.1", "name": "ASD AA risks.1 (Design)"}
+        self.assertEqual(node_label("other", node), node["name"])
+        self.assertEqual(node_label("asd_aa", {**node, "id": "risks.2"}), node["name"])
+        for uid, label in [("A.2.2", "Control A.2.2"), ("clause_4.1", "Clause 4.1")]:
+            node = {"id": uid, "name": f"ISO/IEC 42001:2023, {label} (Title)"}
+            self.assertEqual(node_label("iso_42001", node), "Title")
+
+    def test_asd_label_displays_the_identifier_once_and_preserves_source_name(self):
+        site = self.build_site()
+        for view in (site, site / "releases/202612.0"):
+            framework = view / "frameworks/asd_aa"
+            node = framework / "future-risks.2"
+            for page in (
+                framework / "index.html",
+                node / "R-1110.001.html",
+                view / "R-1110.001.html",
+            ):
+                self.assertIn(f"future-risks.2</span> {self.title}", page.read_text())
+            self.assertIn(f"<h1>{self.title}</h1>", (node / "index.html").read_text())
+            self.assertEqual(
+                read_json(framework / "future-risks.2.json")["name"], self.name
+            )
+            rows = read_json(view / "search-index.json")["records"]
+            entry = next(row for row in rows if row["id"] == "future-risks.2")
+            self.assertEqual(entry["name"], self.title)
+            self.assertIn(self.name, entry["text"])
+
+    def test_parts_and_links_use_the_same_natural_order_in_both_views(self):
+        site = self.build_site()
+        for prefix in ("", "/releases/202612.0"):
+            view = site / prefix.lstrip("/")
+            edition = view / "frameworks/asd_aa"
+            node = edition / "future-risks.2"
+            route = prefix + "/frameworks/asd_aa/future-risks.2/"
+            for listing in (edition / "index.html", view / "frameworks/asd_aa.md"):
+                body = listing.read_text()
+                self.assertLess(
+                    body.index("future-risks.2"), body.index("future-risks.10")
+                )
+            for page in (node / "index.html", edition / "future-risks.2.md"):
+                body = page.read_text()
+                self.assertIn("Control · 1 link", body)
+                self.assertNotIn("Control · Control", body)
+                self.assertIn("Control failure", body)
+                self.assertNotIn("example.10", body)
+                self.assertLess(body.index("Part 1"), body.index("Second example."))
+                self.assertLess(body.index("Second example."), body.index("Part 2"))
+                self.assertLess(body.index("Part 2"), body.index("Tenth example."))
+            link = (node / "R-1110.001.html").read_text()
+            self.assertNotIn("example.10", link)
+            self.assertEqual(link.count(f'href="{route}#claim-2">Part 2</a>'), 2)
+            self.assertIn(f'href="{route}#claim-1">Part 1</a>', link)
+            self.assertIn(
+                f"[Part 2](https://rr.example{route}#claim-2)",
+                (node / "R-1110.001.md").read_text(),
+            )
+            self.assertIn('id="claim-2"', (node / "index.html").read_text())
+            href = f"{prefix}/spec#rule-1"
+            for page in (node / "index.html", view / "methodology.html"):
+                self.assertIn(f'href="{href}">Rule 1</a>', page.read_text())
+            self.assertIn(
+                f"[Rule 1](https://rr.example{href})",
+                (edition / "future-risks.2.md").read_text(),
+            )
+            self.assertNotIn(
+                "· Leaf", (edition / "future-risks.10/index.html").read_text()
+            )
+            self.assertEqual(
+                read_json(view / "frameworks/asd_aa.json")["nodes"][0]["id"],
+                "future-risks.10",
+            )
+            self.assertEqual(
+                read_json(edition / "future-risks.2.json")["claims"][0]["id"],
+                "example.10",
+            )
+
+    def test_counts_legend_and_filters_only_use_present_categories(self):
+        for fit, shown, hidden in (
+            ("out_of_scope", "Out of scope", "None"),
+            ("none", "None", "Out of scope"),
+        ):
+            with self.subTest(fit=fit):
+                site = self.build_site(fit)
+                index = (site / "frameworks/index.html").read_text()
+                self.assertIn(f"<th>{shown}</th>", index)
+                self.assertIn(f"<dt>{shown}</dt>", index)
+                self.assertNotIn(f"<th>{hidden}</th>", index)
+                self.assertNotIn(f"<dt>{hidden}</dt>", index)
+                table = (site / "frameworks.md").read_text()
+                self.assertIn(
+                    f"| Nodes | Full | Partial | {shown} | Risks linked |", table
+                )
+                self.assertIn("| 2 | 1 | 0 | 1 | 1 |", table)
+                self.assertIn("| 1 | 0 | 1 | 0 | 1 |", table)
+                edition = (site / "frameworks/asd_aa/index.html").read_text()
+                self.assertIn(f'<option value="{fit}">{shown}</option>', edition)
+                self.assertNotIn('<option value="partial">', edition)
+                self.assertNotIn("Partial", edition)
+                self.assertNotIn(hidden, edition)

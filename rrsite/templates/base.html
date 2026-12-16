@@ -7,6 +7,7 @@
 <title>{{ title }}{% if path != '/' or prefix %} · {{ text('site.title') }}{% endif %}{% if prefix %} · {{ version }}{% endif %}</title>
 <link rel="canonical" href="{{ origin }}{{ route }}">
 <link rel="alternate" type="application/json" href="{{ twin }}">
+<link rel="alternate" type="text/markdown" href="{{ markdown }}">
 <link rel="icon" href="{{ archive }}/assets/mark.svg">
 <link rel="stylesheet" href="{{ archive }}/assets/registry.css">
 <script src="{{ archive }}/assets/registry.js" defer></script>
@@ -43,7 +44,7 @@
 {% endif %}
 {% if prefix %}
 <div class="pinned"><div class="wrap row">
-  <span>{{ text(preview_key ~ '.viewing' if preview else 'nav.viewing') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</span>
+  <span>{{ text(preview_key ~ '.viewing' if preview else 'nav.viewing') }} <a class="mono" href="{{ archive }}/">{{ version }}</a></span>
   <a href="/">{{ text('nav.current') }} <span aria-hidden="true">→</span></a>
 </div></div>
 {% endif %}
@@ -53,7 +54,7 @@
 <footer><div class="wrap row">
   <div><a class="wordmark" href="{{ prefix }}/"><span class="brand">{{ text('site.mark') }}</span>{{ text('site.title') }}</a>
     {% if path != '/releases' or not preview %}
-    <div class="fine">{{ text(preview_key ~ '.label' if preview else 'nav.release') }} <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}</div>
+    <div class="fine">{{ text(preview_key ~ '.label' if preview else 'nav.release') }} <a class="mono" href="{{ archive }}/">{{ version }}</a></div>
     {% endif %}
   </div>
   <nav aria-label="{{ text('nav.footer') }}">
@@ -61,6 +62,7 @@
     <a href="{{ prefix }}/use/licensing">{{ text('nav.terms') }}</a>
     <a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a>
     <a href="{{ twin }}">{{ text('common.json') }}</a>
+    <a href="{{ markdown }}">{{ text('common.markdown') }}</a>
   </nav>
 </div></footer>
 </body>

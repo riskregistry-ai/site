@@ -12,6 +12,14 @@ Use plain text for headings, labels and browser messages. Body paragraphs suppor
 
 The Releases page and its JSON counterpart show the first official release as pending until that version is built. `release.first` must match the first official version `202701.1`. Use `beta.*` for public beta labels and `preview.*` for local previews. Cite a beta record with its full data version and the matching signed GitHub prerelease. Site links and lookup pins for a beta expire when the data version changes. Official releases retain earlier official citations unless withdrawn.
 
+## Framework and rule labels
+
+Framework pages order node and part identifiers by their numeric components. Each node numbers its parts in that order. Mapping references use the same numbers and link to the corresponding parts. The coverage table shows categories present across the selected editions. Each edition shows its own categories. For editions that repeat an identifier in a title, `NODE_TITLES` in [the catalog](rrsite/catalog.py) describes the prefix to remove when the number matches. These display choices leave the source identifiers and names in the data intact.
+
+The release's node coverage is authoritative. A claim with `kind: covered` can have an uncovered portion. On a partial node, the page shows that part as Partial and lists examples from primary mappings that explicitly mark an uncovered remainder. A difference with one risk alone says nothing about coverage by other risks. Evidence pages follow the claim's full list of parent requirements, including those that have no corresponding risk link. Only the cited requirements contribute to that part.
+
+Rule links use the actual headings and anchors from the release's classification scheme. Maintain the short explanation for each numbered rule in `rule.summary_N` in [content.md](content.md). The boundary comparison includes every pattern with at least two risks. The counts come from the selected hierarchy.
+
 ## Licensing page
 
 Edit the guidance and commercial contact in [content.md](content.md). The terms displayed under
@@ -50,6 +58,12 @@ Serve only the document root. For a path such as `/R-1110.001`, serve the corres
 The root shows the active release. A risk record has an HTML page, a JSON record and a Markdown definition. Its citation points into `/releases/<release>/`, where navigation, styles, search and framework links stay with the selected version. The release ZIP, manifest, schemas, core, guidance, crosswalks and generated PDF and Markdown downloads live under `/data/<release>/`.
 
 The hierarchy, references, downloads and editorial pages remain readable without JavaScript. The optional browser script provides search over the release's static index, hierarchy and coverage filtering, citation copying and theme selection. Search accepts an ID, a `riskregistry:` reference or a pinned reference such as `riskregistry:R-1110.001@202612.0`. The browser stores only the theme locally.
+
+## Markdown and discovery
+
+Each HTML page links to a Markdown alternative generated from the same page body. Serve these files as `text/markdown`. The home page is `/index.md`, the framework list is `/frameworks.md`, and a node such as `/frameworks/asd_aa/future-risks.2/` has a sibling at `/frameworks/asd_aa/future-risks.2.md`. The same paths work under `/releases/<release>/`. Links to a specific section use its HTML anchor. Publisher quotations use fenced blocks to preserve the text.
+
+`/llms.txt` indexes the reading paths, data and services. `/llms-full.txt` combines the classification guidance, rules, design decisions and complete registry for the active release. It links to the individual crosswalk decisions so readers can follow the evidence for each risk. Pages identify the release by version. The manifest retains its exact date.
 
 ## Verify the generated site
 

@@ -14,8 +14,8 @@
     <div><dt class="eyebrow">{{ label }}</dt><dd>{{ value }}</dd></div>
     {% endfor %}
   </dl>
-  <section><h2>{{ text('record.description') }}</h2><p>{{ prose(item.description) }}</p></section>
-  <section><h2>{{ text('record.concern') }}</h2><p>{{ prose(item.concern) }}</p></section>
+  <section><h2 class="field-label">{{ text('record.description') }}</h2><p>{{ prose(item.description) }}</p></section>
+  <section><h2 class="field-label">{{ text('record.concern') }}</h2><p>{{ prose(item.concern) }}</p></section>
   {% if rr.edges[uid] %}
   <section><h2>{{ text('common.relationships') }}</h2>
     <p class="muted small">{{ inline('record.relationships') }}</p>

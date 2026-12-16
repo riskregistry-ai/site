@@ -301,7 +301,7 @@ Partial
 
 ## frameworks.partial
 
-At least one situation remains outside the linked risks.
+Registry risks cover some in-scope situations and leave others uncovered. A part can have a gap even when it links to several risks.
 
 ## frameworks.none_title
 
@@ -383,13 +383,33 @@ Full JSON
 
 {{ count }} links
 
+## node.one_link
+
+1 link
+
+## node.part
+
+Part {{ number }}
+
 ## node.contents
 
 What the node contains
 
 ## node.parts
 
-Each part has its own coverage decision. A covered part can still have limits. Read the explanation alongside the links below.
+Partial means some in-scope situations have a matching risk and others do not. Uncovered means none do. Excluded parts fall outside the registry’s scope and do not count against coverage.
+
+## node.evidence
+
+Requirements this evidence supports
+
+## node.gaps
+
+Examples with a coverage gap
+
+## node.gap_note
+
+Each example includes a situation the linked risks leave uncovered. Follow the risk link to see which parts overlap.
 
 ## node.object
 
@@ -497,6 +517,14 @@ Source only
 
 Covered by
 
+## link.remainder
+
+Part remains uncovered
+
+## link.generic_uninstantiated
+
+No specific instance identified
+
 ## link.no_cases
 
 No separate cases.
@@ -529,7 +557,51 @@ Compare risks within a pattern
 
 ## boundaries.compare
 
-Open a pattern to compare the definitions of its risks, then follow each risk to its defining pair.
+Of the {{ total }} patterns, {{ count }} contain at least two risks. Open one below to compare the risks and their defining pairs. [Browse all patterns]({{ browse }}) to see single-risk patterns too.
+
+## method.rules_title
+
+Classification rules at a glance
+
+## rule.summary_1
+
+Identify the event, condition, omission or harm that a requirement addresses.
+
+## rule.summary_2
+
+Decide whether the statement describes an adversary's conduct, a technical condition, an organizational failure or a harm.
+
+## rule.summary_3
+
+Check whether the risk is specific to AI or AI contributes substantially to it. For a harm, identify the source that recognizes the injury as an AI harm.
+
+## rule.summary_4
+
+Choose the domain where the mechanism is best controlled or the type of injury belongs.
+
+## rule.summary_5
+
+Identify the facts that would establish or rule out the risk and where a reviewer can observe them.
+
+## rule.summary_6
+
+Locate the earliest point in the causal chain where all the defining facts hold.
+
+## rule.summary_7
+
+Match the technique, failure mechanism, broken process or kind of harm to a pattern within the domain.
+
+## rule.summary_8
+
+Distinguish independent protection decisions from incomplete coverage of one requirement. For harms, compare the protected interests.
+
+## rule.summary_9
+
+Assign a new identifier within the chosen pattern only after establishing a distinct risk.
+
+## rule.summary_10
+
+From version 1.0, a published identifier stays fixed even when its name or description changes.
 
 ## method.links_title
 
@@ -687,7 +759,7 @@ Deprecated records
 
 ## release.introduction
 
-Each release identifies a core dataset and the crosswalk editions published with it. Open a release to browse the definitions used at that date.
+Each release identifies a core dataset and the crosswalk editions published with it. Open a release to browse its definitions.
 
 ## release.current
 
@@ -1399,6 +1471,28 @@ Concrete case
 
 Proposed change and evidence
 
+# Discovery
+
+## discovery.read
+
+Read the control, its object and the concern. For a harm, identify the protected subject. The listed laws are examples. Follow the relationships to see what can enable a risk and what it can cause.
+
+## discovery.cite
+
+Cite the identifier with the exact data version.
+
+## discovery.crosswalks
+
+Read each comparison from the registry risk to the source. Follow the link for the reasoning and limits of the match. Coverage alone cannot establish compliance.
+
+## discovery.full
+
+Classification guidance and complete registry
+
+## discovery.registry
+
+Complete registry in Markdown
+
 ## discovery.data
 
 Public data and usage
@@ -1410,3 +1504,7 @@ Manifest
 ## discovery.openapi
 
 OpenAPI
+
+## discovery.query
+
+Use `release={{ version }}` to query this version.

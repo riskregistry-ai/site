@@ -1,0 +1,75 @@
+"""Generate reading guides for the public site and its versioned documents."""
+
+from pathlib import Path
+
+from .catalog import canonical_id, record_path
+
+
+def write_discovery(site: Path, env):
+    values = env.globals
+    text = values["text"]
+    rr = values["rr"]
+    origin = values["origin"]
+    archive = values["archive"]
+    data = values["data"]
+    example = values["sample"]["id"]
+    citation = f"riskregistry:{example}@{rr.version}"
+    version = text(
+        values["preview_key"] + ".version" if values["preview"] else "common.release",
+        version=rr.version,
+    )
+    intro = f"# {text('site.title')}\n\n> {text('home.intro')}\n\n{version}"
+    if rr.prerelease:
+        intro += "\n\n" + text("beta.cite", archive=rr.prerelease)
+
+    def entry(key, path):
+        return f"- [{text(key)}]({origin}{path})"
+
+    classes = [
+        f"- [{canonical_id(c['id'])} · {c['name']}]({origin}{record_path(c['id'])}.md) {c['description']}"
+        for c in rr.core["classes"]
+    ]
+    index = [
+        intro,
+        f"\n## {text('nav.classification')}\n",
+        entry("site.title", "/index.md"),
+        entry("browse.title", "/browse.md"),
+        *classes,
+        f"\n## {text('use.title')}\n",
+        f"- [{example}]({origin}{record_path(example)}.md) {text('discovery.read')}",
+        f"- [{citation}]({origin}{archive}{record_path(example)}.md) {text('discovery.cite')}",
+        entry("nav.use", "/use.md"),
+        entry("faq.title", "/use/faq.md"),
+        entry("nav.licensing", "/use/licensing.md"),
+        entry("nav.releases", "/releases.md"),
+        f"\n## {text('nav.methodology')}\n",
+        entry("method.title", "/methodology.md"),
+        entry("spec.title", "/spec.md"),
+        entry("boundaries.title", "/boundaries.md"),
+        entry("decisions.title", "/decisions.md"),
+        entry("data.crosswalks", "/frameworks.md") + " " + text("discovery.crosswalks"),
+        f"\n## {text('home.data.title')}\n",
+        entry("discovery.full", "/llms-full.txt"),
+        entry("discovery.registry", f"{data}/registry.md"),
+        entry("discovery.data", "/data.md"),
+        entry("discovery.manifest", f"{data}/manifest.json"),
+        f"- [{text('discovery.openapi')}]({values['api']}/openapi.json) "
+        + text("discovery.query", version=rr.version),
+        entry("data.mcp", "/mcp") + " " + text("data.operations"),
+    ]
+    (site / "llms.txt").write_text("\n".join(index) + "\n", encoding="utf-8")
+
+    # Keep the crosswalks separate. Their individual decisions are linked from risks.
+    with (site / "llms-full.txt").open("w", encoding="utf-8") as full:
+        full.write(intro + "\n\n")
+        for name, label in (
+            ("browse", "browse.title"),
+            ("frameworks", "data.crosswalks"),
+            ("use/licensing", "nav.licensing"),
+        ):
+            full.write(entry(label, f"{archive}/{name}.md") + "\n")
+        for name in ("methodology", "spec", "decisions"):
+            guide = site / archive.lstrip("/") / f"{name}.md"
+            full.write("\n" + guide.read_text(encoding="utf-8").strip() + "\n")
+        registry = site / data.lstrip("/") / "registry.md"
+        full.write("\n" + registry.read_text(encoding="utf-8"))

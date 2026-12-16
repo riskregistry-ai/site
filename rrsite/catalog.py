@@ -123,6 +123,29 @@ def link_path(key, uid, risk_id):
     return node_path(key, uid) + record_path(risk_id)
 
 
+# Edition title formats with an identifier already shown alongside the title.
+# The key prefix is the part of the machine ID absent from the printed number.
+NODE_TITLES = {
+    "asd_aa": {"": "ASD AA"},
+    "iso_42001": {
+        "clause_": "ISO/IEC 42001:2023, Clause",
+        "": "ISO/IEC 42001:2023, Control",
+    },
+}
+
+
+def node_label(edition_id, node):
+    """Return the title for views that already show the node ID."""
+    name = node["name"]
+    for key, label in NODE_TITLES.get(edition_id, {}).items():
+        if not node["id"].startswith(key):
+            continue
+        prefix = f"{label} {node['id'].removeprefix(key)} ("
+        if name.startswith(prefix) and name.endswith(")"):
+            return name[len(prefix) : -1].strip() or name
+    return name
+
+
 def summary(node):
     return {key: node[key] for key in ("id", "name", "fit")}
 
@@ -236,16 +259,17 @@ class Catalog:
         )
         for node in edition["nodes"]:
             uid = node["id"]
+            label = node_label(key, node)
             counts[node["fit"]] += 1
             self.nodes[(key, uid)] = node
             self.index.append(
                 {
                     "id": uid,
                     "kind": "Node",
-                    "name": node["name"],
+                    "name": label,
                     "url": node_path(key, uid),
                     "description": edition["name"],
-                    "text": key,
+                    "text": key if label == node["name"] else f"{key} {node['name']}",
                 }
             )
             for mapping in node["mappings"]:

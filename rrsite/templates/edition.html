@@ -6,23 +6,24 @@
 <article>
   <h1>{{ edition.name }}</h1>
   <p class="fine">{{ text('edition.summary', nodes=edition.nodes|length, risks=edition.risk_count) }}</p>
+  {% set fits = coverage_types([edition]) %}
   <div class="coverage">
-    {% for fit in fit_types %}<div><span class="eyebrow">{{ fit|pretty }}</span><strong>{{ edition.counts[fit] }}</strong></div>{% endfor %}
+    {% for fit in fits %}<div><span class="eyebrow">{{ text('frameworks.' ~ fit ~ '_title') }}</span><strong>{{ edition.counts[fit] }}</strong></div>{% endfor %}
   </div>
   <section>
     <h2>{{ text('edition.nodes') }}</h2>
     <div class="filters" data-node-filter hidden>
       <label>{{ text('edition.find') }}<input type="search" id="find-node" placeholder="{{ text('edition.placeholder') }}"></label>
       <label>{{ text('common.coverage') }}<select id="coverage"><option value="">{{ text('edition.any_coverage') }}</option>
-      {% for fit in fit_types %}<option value="{{ fit }}">{{ fit|pretty|capitalize }}</option>{% endfor %}
+      {% for fit in fits %}<option value="{{ fit }}">{{ text('frameworks.' ~ fit ~ '_title') }}</option>{% endfor %}
       </select></label>
       <span role="status" class="fine" id="node-count"></span>
     </div>
     <div class="table" role="region" aria-label="{{ text('edition.table') }}" tabindex="0">
       <table><thead><tr><th>{{ text('common.node') }}</th><th>{{ text('common.coverage') }}</th><th>{{ text('common.links') }}</th></tr></thead><tbody>
-        {% for node in edition.nodes %}
+        {% for node in ordered(edition.nodes) %}
         <tr data-fit="{{ node.fit }}">
-          <td><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node.name }}</a></td>
+          <td><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node_label(edition.id,node) }}</a></td>
           <td>{{ tag(node.fit) }}</td>
           <td>{{ node.mappings|length }}</td>
         </tr>

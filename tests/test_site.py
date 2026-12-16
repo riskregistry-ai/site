@@ -257,6 +257,7 @@ class References(HTMLParser):
         self.h1 = 0
         self.site = None
         self.twin = None
+        self.markdown = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "h1":
@@ -267,6 +268,8 @@ class References(HTMLParser):
                 self.site = urlsplit(info["href"]).netloc
             if info.get("type") == "application/json":
                 self.twin = info["href"]
+            if info.get("rel") == "alternate" and info.get("type") == "text/markdown":
+                self.markdown = info["href"]
         for name, value in attrs:
             if name in {"href", "src", "action"} and value:
                 self.links.append((tag, urlsplit(value)))
@@ -467,6 +470,16 @@ class TestSite(unittest.TestCase):
                 self.assertEqual(parser.h1, 1, name)
                 self.assertIsNotNone(parser.twin, name)
                 self.assertTrue(target(parser.twin).endswith(".json"), name)
+                if (
+                    not name.startswith("releases/")
+                    or name.startswith(f"releases/{active}/")
+                    or name == "releases/index.html"
+                ):
+                    self.assertIsNotNone(parser.markdown, name)
+                    self.assertEqual(
+                        target(parser.markdown),
+                        target(parser.twin).removesuffix(".json") + ".md",
+                    )
                 self.assertEqual(len(parser.ids), len(set(parser.ids)), name)
                 anchors[name] = set(parser.ids)
                 for tag, url in parser.links:
@@ -481,6 +494,42 @@ class TestSite(unittest.TestCase):
                         fragments[(page, unquote(url.fragment))] = name
         for (page, anchor), source in fragments.items():
             self.assertIn(anchor, anchors.get(page, set()), (source, page, anchor))
+
+    def test_navigable_markdown_preserves_source_text_and_release(self):
+        self.build(make_release(self.release, quotes=True, secondary=True))
+        for prefix in ("", "/releases/202612.0"):
+            base = "https://rr.example" + prefix
+            view = self.site / prefix.lstrip("/")
+
+            def document(path, view=view):
+                return (view / (path + ".md")).read_text()
+
+            risk = document("R-1110.001")
+            node = "frameworks/owasp_llm_2025/LLM01"
+            self.assertIn("riskregistry:R-1110.001@202612.0", risk)
+            self.assertIn(f"({base}/R-1110.md)", risk)
+            self.assertIn(f"({base}/R-4110.001.md)", risk)
+            self.assertIn(f"({base}/R-1110.001.md)", document("R-1110"))
+            self.assertIn(f"({base}/{node}.md)", risk)
+            self.assertIn(f"({base}/{node}/R-1110.001.md)", risk)
+            self.assertIn(f"({base}/{node}.md)", document("frameworks/owasp_llm_2025"))
+            self.assertIn(f"({base}/{node}/R-1110.001.md)", document(node))
+            self.assertIn(CLAIM_QUOTE, document(node))
+            decision = document(node + "/R-1110.001")
+            self.assertIn(LINK_QUOTE, decision)
+            self.assertIn("Shared case.", decision)
+            self.assertIn("Only here.", decision)
+            self.assertIn(f"({base}/R-4110.001.md)", decision)
+            self.assertIn("Review independently.", document("methodology"))
+            self.assertIn("Consider R-1110.001.", document("boundaries"))
+            self.assertIn(
+                "Of the 2 patterns, 0 contain at least two risks.",
+                document("boundaries"),
+            )
+            self.assertIn(f"({base}/R-1110.001.md)", document("browse"))
+            self.assertIn("https://api.example/openapi.json", document("data"))
+            self.assertNotIn("<button", document("browse"))
+            self.assertIn("Example law", document("R-4110.001"))
 
     def test_licensing_uses_the_selected_distribution(self):
         grant = "# Additional permissions\n\n## 1. Terms\n\nUnique **test clause**.\n\n<script>bad()</script>"
@@ -585,6 +634,71 @@ class TestSite(unittest.TestCase):
                     with self.subTest(surface="Markdown", node=nid, file=document):
                         self.assertIn(basis + ", secondary", document.read_text())
 
+    def test_partial_coverage_shows_direct_gaps_and_only_referenced_parent_parts(self):
+        make_release(self.release, secondary=True)
+        path = self.release / "crosswalks/owasp_llm_2025/edition.json"
+        edition = read_json(path)
+        parent, evidence = edition["nodes"]
+        parent["claims"].extend(
+            [
+                {
+                    "id": "sample.2",
+                    "control": "Encrypted storage",
+                    "kind": "uncovered",
+                    "reason": "No matching risk.",
+                },
+                {
+                    "id": "sample.3",
+                    "control": "Unrelated requirement",
+                    "kind": "excluded",
+                    "reason": "Ordinary practice.",
+                },
+            ]
+        )
+        direct = parent["mappings"][0]
+        direct["secondary"] = False
+        case = direct["regions"]["upstream_only"][0]
+        case.update(situation="sample", covered_by=["R-4110.001", "uncovered"])
+        evidence["claims"] = [
+            {
+                "id": "proof",
+                "kind": "covered",
+                "evidences": ["sample", "sample.2"],
+                "reason": "Configuration evidence.",
+            }
+        ]
+        evidence["mappings"][0]["claims"] = ["proof"]
+        path.write_text(json.dumps(edition))
+        manifest = self.release / "manifest.json"
+        data = read_json(manifest)
+        data["files"][path.relative_to(self.release).as_posix()] = digest(path)
+        manifest.write_text(json.dumps(data))
+        self.build(digest(manifest))
+        for prefix in ("", "/releases/202612.0"):
+            folder = prefix + "/frameworks/owasp_llm_2025/"
+            root = self.site / folder.lstrip("/")
+            for name in ("E01/index.html", "E01.md"):
+                body = (root / name).read_text()
+                self.assertIn(folder + "LLM01/#claim-1", body)
+                self.assertIn(folder + "LLM01/#claim-2", body)
+                self.assertIn("Encrypted storage", body)
+                self.assertIn("Uncovered", body)
+                self.assertNotIn("Unrelated requirement", body)
+            for name in ("LLM01/index.html", "LLM01.md"):
+                body = (root / name).read_text()
+                self.assertIn("Only here.", body)
+                self.assertIn("Examples with a coverage gap", body)
+            self.assertIn(
+                'Part 1</strong><span class="chip partial">Partial',
+                self.page(folder + "E01"),
+            )
+            self.assertEqual(
+                read_json(root / "E01.json")["claims"][0]["kind"], "covered"
+            )
+            comparison = self.page(folder + "LLM01/R-1110.001")
+            self.assertIn("Part remains uncovered", comparison)
+            self.assertNotIn(", uncovered", comparison)
+
     def test_public_guidance_section_is_shared(self):
         make_release(self.release)
         catalog = Catalog(self.release, read_json(self.release / "manifest.json"))
@@ -627,6 +741,7 @@ class TestSite(unittest.TestCase):
         self.assertIn('href="/releases/202701.1/"', listing)
         self.assertNotIn("202612.5", listing)
         self.assertNotIn("(pending)", listing)
+        self.assertNotIn("2026-12-14", listing)
         self.assertEqual(
             read_json(self.site / "releases.json")["previous"],
             [{"release": "202701.1", "date": "2026-12-14"}],

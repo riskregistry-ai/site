@@ -89,6 +89,7 @@ class TestCopy(unittest.TestCase):
             self.assertIn("Citation copied!", script)
             self.assertNotIn("/* site messages */", script)
             self.assertIn("Compare sources", (site / "index.html").read_text())
+            self.assertIn("Compare sources", (site / "index.md").read_text())
             for view in (site, site / "releases/202612.0"):
                 markup = (view / "frameworks/index.html").read_text()
                 self.assertIn('aria-current="page"', markup)
@@ -99,6 +100,7 @@ class TestCopy(unittest.TestCase):
                     (view / "spec.html").read_text(),
                 )
                 self.assertIn("Why it matters", (view / "R-1110.001.html").read_text())
+                self.assertIn("An **editorial** note.", (view / "spec.md").read_text())
                 self.assertIn(
                     "**Why it matters**", (view / "R-1110.001.md").read_text()
                 )

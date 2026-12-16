@@ -7,22 +7,20 @@
   {% endif %}
   {{ inline('frameworks.crosswalks') }}</p>
 {% if rr.editions %}
+{% set fits = coverage_types(rr.editions.values()) %}
 <div class="table" role="region" aria-label="{{ text('common.framework_coverage') }}" tabindex="0">
 <table class="counts">
   <thead><tr>
     <th>{{ text('frameworks.edition') }}</th>
     <th>{{ text('frameworks.nodes') }}</th>
-    <th>{{ text('frameworks.full_title') }}</th>
-    <th>{{ text('frameworks.partial_title') }}</th>
-    <th>{{ text('frameworks.none_title') }}</th>
-    <th>{{ text('frameworks.out_of_scope_title') }}</th>
+    {% for fit in fits %}<th>{{ text('frameworks.' ~ fit ~ '_title') }}</th>{% endfor %}
     <th>{{ text('frameworks.risks') }}</th>
   </tr></thead>
   <tbody>
     {% for key,edition in rr.editions.items() %}
     <tr><th scope="row"><a href="{{ prefix }}{{ epath(key) }}/">{{ edition.name }}</a></th>
       <td>{{ edition.nodes|length }}</td>
-      {% for fit in fit_types %}<td>{{ edition.counts[fit] }}</td>{% endfor %}
+      {% for fit in fits %}<td>{{ edition.counts[fit] }}</td>{% endfor %}
       <td>{{ edition.risk_count }}</td>
     </tr>
     {% endfor %}
@@ -33,10 +31,9 @@
   <h2>{{ text('frameworks.legend') }}</h2>
   <p>{{ inline('frameworks.coverage') }}</p>
   <dl class="legend">
-    <dt>{{ text('frameworks.full_title') }}</dt><dd>{{ inline('frameworks.full') }}</dd>
-    <dt>{{ text('frameworks.partial_title') }}</dt><dd>{{ inline('frameworks.partial') }}</dd>
-    <dt>{{ text('frameworks.none_title') }}</dt><dd>{{ inline('frameworks.none') }}</dd>
-    <dt>{{ text('frameworks.out_of_scope_title') }}</dt><dd>{{ inline('frameworks.out_of_scope') }}</dd>
+    {% for fit in fits %}
+    <dt>{{ text('frameworks.' ~ fit ~ '_title') }}</dt><dd>{{ inline('frameworks.' ~ fit) }}</dd>
+    {% endfor %}
   </dl>
   <p>{{ inline('frameworks.counts') }}</p>
   <a href="{{ prefix }}/methodology#links">{{ text('method.links_title') }}</a>

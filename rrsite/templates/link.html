@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% from "macros.html" import ref,sidebar,crumbs,tag,publisher_quote with context %}
+{% macro part_ref(number) -%}
+<a href="{{ prefix }}{{ npath(edition.id,node.id) }}/#claim-{{ number }}">{{ text('node.part', number=number) }}</a>
+{%- endmacro %}
 {% block content %}
+{% set parts = part_numbers(node) %}
 {{ crumbs(edition,node) }}
 <div class="split">
 <article>
@@ -9,7 +13,7 @@
   <div class="comparison">
     <div><span class="eyebrow">{{ text('link.risk') }}</span>{{ ref(item) }}</div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div><span class="eyebrow">{{ text('common.framework_node') }}</span><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node.name }}</a></div>
+    <div><span class="eyebrow">{{ text('common.framework_node') }}</span><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node_label(edition.id,node) }}</a></div>
   </div>
   {% if link.basis=="direct" %}
     <p class="lead">{{ inline('link.control' if node.axis=='control' else 'link.direct', relation=text('relation.' ~ link.relation)) }}</p>
@@ -26,7 +30,7 @@
     {% endif %}
     {% if link.get("companion") %}<p>{{ prose(link.companion.mechanism) }}</p>{% if link.companion.get("additional_condition") %}<p>{{ prose(link.companion.additional_condition) }}</p>{% endif %}{% endif %}
     {% if link.get("evidences") %}<p>{{ text('link.evidence') }} {% if (edition.id,link.evidences.parent) in rr.nodes %}<a class="mono" href="{{ prefix }}{{ npath(edition.id,link.evidences.parent) }}/">{{ link.evidences.parent }}</a>{% else %}{{ link.evidences.parent }}{% endif %}.</p>{% endif %}
-    {% if link.claims %}<p class="fine">{{ text('link.parts', node=node.id) }} · {% for claim in link.claims %}<span class="mono">{{ claim }}</span>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    {% if link.claims %}<p class="fine">{{ text('link.parts', node=node.id) }} · {% for claim, number in parts.items() if claim in link.claims %}{{ part_ref(number) }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
   </section>
   {% if link.basis=="direct" %}
   <section>
@@ -36,10 +40,16 @@
       <section class="region {{ key }}"><h3>{{ text('link.' ~ key) }}</h3>
         {% for case in link.regions[key] %}
         <div>
-          {% if case.get('situation') %}<div class="fine mono">{{ case.situation }}</div>{% endif %}
+          {% if case.get('situation') %}<div class="fine">{{ part_ref(parts[case.situation]) if case.situation in parts else case.situation }}</div>{% endif %}
           <p>{{ prose(case.text) }}</p>
-          {% if case.get("covered_by") %}<div class="fine">{{ text('link.covered_by') }}
-            {% for uid in case.covered_by %}{% if uid in rr.records %}<a class="mono" href="{{ prefix }}{{ rpath(uid) }}">{{ uid }}</a>{% else %}{{ uid }}{% endif %}{{ ', ' if not loop.last }}{% endfor %}
+          {% if case.get("covered_by") %}<div class="fine">
+            {% set covering = case.covered_by|select('in',rr.records)|list %}
+            {% if covering %}{{ text('link.covered_by') }}
+            {% for uid in covering %}<a class="mono" href="{{ prefix }}{{ rpath(uid) }}">{{ uid }}</a>{{ ', ' if not loop.last }}{% endfor %}
+            {% endif %}
+            {% for marker in case.covered_by if marker not in rr.records %}
+              {{ ' · ' if covering or not loop.first }}{% if marker=='uncovered' and covering %}{{ text('link.remainder') }}{% elif marker=='generic_uninstantiated' %}{{ text('link.generic_uninstantiated') }}{% else %}{{ marker|pretty|capitalize }}{% endif %}
+            {% endfor %}
           </div>{% endif %}
         </div>
         {% else %}<p class="muted">{{ inline('link.no_cases') }}</p>{% endfor %}

@@ -10,7 +10,7 @@ p{margin:5pt 0}code{font-size:9pt;color:#0b5cad}
 </style></head>
 <body>
 <h1>{{ text('site.title') }}</h1>
-<p>{{ manifest.date }} · {{ text('common.release', version=version) }}</p>
+<p>{{ text('common.release', version=version) }}</p>
 <p>{{ inline('print.intro', count=rr.core.risks|length, url=origin ~ archive ~ '/') }}</p>
 {% for cls in rr.core.classes %}
 <h2><code>{{ cls.id|identifier }}</code> {{ cls.name }}</h2><p>{{ cls.description }}</p>

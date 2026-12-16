@@ -3,7 +3,7 @@
 <div class="reading">
   <h1>{{ title }}</h1>
   {% if prefix %}
-    <p class="fine">{{ manifest.date }} · {{ text('common.core') }} <span class="mono">{{ manifest.core }}</span></p>
+    <p class="fine">{{ text('common.core') }} <span class="mono">{{ manifest.core }}</span></p>
     <p class="lead">{{ manifest.notes }}</p>
     <section><h2>{{ text('release.summary') }}</h2>
       <ul>
@@ -37,11 +37,11 @@
     <p class="lead">{{ inline('release.introduction') }}</p>
     <ul class="contents">
       <li><h2><a class="mono" href="{{ archive }}/">{{ version }}</a> <span class="chip active">{{ text('release.current') }}</span></h2>
-        <p class="fine">{{ manifest.date }}</p><p>{{ manifest.notes }}</p>
+        <p>{{ manifest.notes }}</p>
         <div class="actions"><a href="{{ archive }}/">{{ text('common.release_notes') }}</a><a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a></div>
       </li>
       {% for item in history %}
-        <li><h2><a class="mono" href="/releases/{{ item.release }}/">{{ item.release }}</a></h2><p class="fine">{{ item.date }}</p></li>
+        <li><h2><a class="mono" href="/releases/{{ item.release }}/">{{ item.release }}</a></h2></li>
       {% endfor %}
     </ul>
   {% endif %}

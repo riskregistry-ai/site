@@ -8,14 +8,12 @@
     <p class="lead">{{ inline('boundaries.introduction') }}</p>
     {% if content %}<section><h2>{{ text('boundaries.examples') }}</h2>{{ content }}</section>{% endif %}
     <section><h2>{{ text('boundaries.compare_title') }}</h2>
-      <p>{{ inline('boundaries.compare') }}</p>
-      {% for cls in rr.core.classes %}
+      <p>{{ inline('boundaries.compare', count=comparisons.values()|map('length')|sum, total=rr.core.patterns|length, browse=prefix ~ '/browse') }}</p>
+      {% for cls in rr.core.classes if comparisons[cls.id] %}
       <details class="disclosure"><summary>{{ cls.name }}</summary>
         <ul class="stack">
-        {% for domain in rr.children[cls.id] %}
-          {% for p in rr.children[domain.id] if rr.children[p.id]|length > 1 %}
-            <li>{{ ref(p) }} · {{ text('common.risk_count', count=rr.children[p.id]|length) }}</li>
-          {% endfor %}
+        {% for p in comparisons[cls.id] %}
+          <li>{{ ref(p) }} · {{ text('common.risk_count', count=rr.children[p.id]|length) }}</li>
         {% endfor %}
         </ul>
       </details>
@@ -26,6 +24,16 @@
     <div class="guide">{{ content }}</div>
   {% endif %}
   {% if guide_name=="methodology" %}
+    {% if rules %}
+    <section id="rules">
+      <h2>{{ text('method.rules_title') }}</h2>
+      <dl class="rule-index">
+        {% for number,rule in rules.items() %}
+        <dt>{{ rule_links(number) }}</dt><dd>{{ text('rule.summary_' ~ number) }}</dd>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
     <section id="links">
       <h2>{{ text('method.links_title') }}</h2>
       <p>{{ inline('method.links') }}</p>
@@ -49,7 +57,10 @@
       {% for heading in contents %}
         <li><a href="#{{ heading.id }}">{{ heading.name }}</a></li>
       {% endfor %}
-      {% if guide_name=='methodology' %}<li><a href="#links">{{ text('method.links_title') }}</a></li>{% endif %}
+      {% if guide_name=='methodology' %}
+        {% if rules %}<li><a href="#rules">{{ text('method.rules_title') }}</a></li>{% endif %}
+        <li><a href="#links">{{ text('method.links_title') }}</a></li>
+      {% endif %}
     </ul>
   </section>
   {% endif %}

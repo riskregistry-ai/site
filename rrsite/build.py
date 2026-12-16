@@ -12,18 +12,22 @@ from markupsafe import Markup, escape
 from weasyprint import HTML
 
 from .catalog import (
-    FIT,
     Catalog,
     canonical_id,
     copy_release,
     edition_path,
     history_items,
     link_path,
+    node_label,
     node_path,
     record_path,
     summary,
 )
 from .content import SiteCopy, external, guide, render_guide
+from .discovery import write_discovery
+from .documents import link as md_link
+from .documents import literal, md_path, write_documents
+from .frameworks import coverage_parts, coverage_types, ordered, part_numbers
 from .versions import FIRST, prerelease_url
 
 PACKAGE = Path(__file__).parent
@@ -55,26 +59,41 @@ def definition(item, text):
     return "\n\n".join([*lines, f"**{text('record.concern')}**", item["concern"]])
 
 
-def markdown_record(catalog, item, text):
+def relation_label(link, text):
+    key = link["relation"].removesuffix("_of")
+    secondary = ", " + text("download.secondary") if link["secondary"] else ""
+    return f"{text('method.' + key + '_title')}, {link['basis']}{secondary}"
+
+
+def markdown_record(catalog, item, text, base):
+    """Compact entries for the single-file download, linked to this release."""
     uid = item["id"]
     body = (
         definition(item, text) if catalog.types[uid] == "Risk" else item["description"]
     )
     lines = [
-        f"# {canonical_id(uid)} · {item['name']}",
+        f"# {canonical_id(uid)} · {literal(item['name'])}",
         text("common.release", version=catalog.version),
+        md_link(
+            f"riskregistry:{canonical_id(uid)}@{catalog.version}",
+            base + record_path(uid) + ".md",
+        ),
         body,
     ]
     for child in catalog.children[uid]:
-        lines.append(f"- {canonical_id(child['id'])} · {child['name']}")
+        label = f"{canonical_id(child['id'])} · {literal(child['name'])}"
+        lines.append("- " + md_link(label, base + record_path(child["id"]) + ".md"))
     for label, other, edge in catalog.edges[uid]:
+        name = md_link(other["id"], base + record_path(other["id"]) + ".md")
         lines.append(
-            f"**{text('edge.' + label)} {other['id']} · {other['name']}**\n\n{edge['note']}"
+            f"**{text('edge.' + label)} {name} · {literal(other['name'])}**\n\n{edge['note']}"
         )
     for key, node, link in catalog.mappings[uid]:
-        secondary = ", " + text("download.secondary") if link["secondary"] else ""
+        relation = relation_label(link, text)
+        source = md_link(literal(node), base + node_path(key, node) + ".md")
+        decision = md_link(relation, base + link_path(key, node, uid) + ".md")
         lines.append(
-            f"- {catalog.editions[key]['name']} · {node} ({link['relation']}, {link['basis']}{secondary})"
+            f"- {literal(catalog.editions[key]['name'])} · {source} ({decision})"
         )
     return "\n\n".join(lines) + "\n"
 
@@ -82,6 +101,7 @@ def markdown_record(catalog, item, text):
 def make_downloads(env, catalog, dest):
     """Generate readable exports from the same public records as the HTML views."""
     text = env.globals["text"]
+    base = env.globals["origin"] + env.globals["archive"]
     if "registry.md" not in catalog.manifest["files"]:
         with (dest / "registry.md").open("w", encoding="utf-8") as out:
             out.write(
@@ -89,7 +109,7 @@ def make_downloads(env, catalog, dest):
             )
             for group in catalog.core["classes"]:
                 for item in [group, *catalog.descendants[group["id"]]]:
-                    out.write(markdown_record(catalog, item, text) + "\n")
+                    out.write(markdown_record(catalog, item, text, base) + "\n")
     if "registry.pdf" not in catalog.manifest["files"]:
         source = env.get_template("print.html").render()
         HTML(string=source).write_pdf(dest / "registry.pdf")
@@ -117,7 +137,7 @@ def environment(catalog, args, history, copy):
     env.filters.update(
         md=guide,
         identifier=canonical_id,
-        pretty=lambda s: str(s).replace("_", " "),
+        pretty=lambda s: str(s).replace("_", " ").replace("-", " "),
     )
     env.globals.update(
         rr=catalog,
@@ -137,9 +157,13 @@ def environment(catalog, args, history, copy):
         rpath=record_path,
         epath=edition_path,
         npath=node_path,
+        node_label=node_label,
         lpath=link_path,
         labels=lambda item: labels(item, copy.text),
-        fit_types=FIT,
+        relation_label=lambda row: relation_label(row, copy.text),
+        ordered=ordered,
+        coverage_types=coverage_types,
+        part_numbers=part_numbers,
         sample=catalog.core["risks"][0],
     )
     return env
@@ -155,6 +179,32 @@ class Renderer:
         self.rr = rr
         self.prefix = prefix
         self.urls = set()
+        self.pages = {}
+        self.rules = {}
+        self.guides = {}
+        for name, source in rr.guides.items():
+            # Each page supplies its own heading. Use the renderer's actual anchors.
+            self.guides[name] = render_guide(
+                re.sub(r"^# [^\n]+\n", "", source, count=1)
+            )
+        for heading in self.guides["rules"][1]:
+            match = re.match(r"^Rule (\d+)\b", heading["name"])
+            if match:
+                self.rules[match[1]] = heading
+
+    def rule_links(self, value):
+        """Resolve the numbers in a structured crosswalk rule citation."""
+        links = []
+        for number in re.findall(r"\d+", value):
+            rule = self.rules.get(number)
+            if not rule:
+                return escape(value)
+            links.append(
+                Markup('<a href="{}/spec#{}">{}</a>').format(
+                    self.prefix, rule["id"], rule["name"]
+                )
+            )
+        return Markup(" · ").join(links) if links else escape(value)
 
     def prose(self, text):
         pieces = []
@@ -195,10 +245,13 @@ class Renderer:
             section=section,
             prefix=self.prefix,
             twin="/" + twin.relative_to(self.site).as_posix(),
+            markdown=md_path(route),
             prose=self.prose,
+            rule_links=self.rule_links,
             **context,
         )
         page.write_text(output, encoding="utf-8")
+        self.pages[route] = page
 
     def render(self):
         rr = self.rr
@@ -283,9 +336,6 @@ class Renderer:
                 parents=rr.parents[uid],
                 summaries=payload.get("child_links", []),
             )
-            (self.site / (self.prefix + path + ".md").lstrip("/")).write_text(
-                markdown_record(rr, item, self.text), encoding="utf-8"
-            )
 
     def frameworks(self):
         rr = self.rr
@@ -321,7 +371,7 @@ class Renderer:
                 node_id = node["id"]
                 self.page(
                     node_path(key, node_id),
-                    node["name"],
+                    node_label(key, node),
                     "node",
                     "frameworks",
                     {
@@ -332,6 +382,7 @@ class Renderer:
                     directory=True,
                     edition=edition,
                     node=node,
+                    parts=coverage_parts(key, node, rr.nodes),
                 )
                 for link in node["mappings"]:
                     rid = link["risk_id"]
@@ -354,6 +405,15 @@ class Renderer:
 
     def guide_pages(self):
         rr = self.rr
+        comparisons = {
+            cls["id"]: [
+                pattern
+                for domain in rr.children[cls["id"]]
+                for pattern in rr.children[domain["id"]]
+                if len(rr.children[pattern["id"]]) > 1
+            ]
+            for cls in rr.core["classes"]
+        }
         for path, title, key in (
             ("methodology", self.text("method.title"), "methodology"),
             ("spec", self.text("spec.title"), "rules"),
@@ -361,8 +421,7 @@ class Renderer:
             ("boundaries", self.text("boundaries.title"), "boundaries"),
         ):
             content = rr.guides[key]
-            # The page already has a title. Keep the source heading in the JSON twin.
-            body, contents = render_guide(re.sub(r"^# [^\n]+\n", "", content, count=1))
+            body, contents = self.guides[key]
             self.page(
                 "/" + path,
                 title,
@@ -374,6 +433,8 @@ class Renderer:
                     "text": content,
                 },
                 guide_name=key,
+                comparisons=comparisons,
+                rules=self.rules,
                 content=body,
                 contents=contents,
             )
@@ -422,7 +483,6 @@ def build(args):
         catalog = Catalog(release, manifest)
         version = catalog.version
         copy = SiteCopy((PACKAGE.parent / "content.md").read_text(encoding="utf-8"))
-        text = copy.text
         env = environment(catalog, args, history_items(args.history, version), copy)
         # Earlier distributions predate the grant. Read only the verified, staged files.
         licensing = {"LICENSE.txt", "ADDITIONAL-PERMISSIONS.md"}
@@ -439,15 +499,14 @@ def build(args):
             copy.javascript(script.read_text(encoding="utf-8")), encoding="utf-8"
         )
         make_downloads(env, catalog, release)
+        pages = {}
         for prefix in ("", "/releases/" + version):
-            Renderer(site, env, catalog, prefix).render()
-        (site / "llms.txt").write_text(
-            f"# {text('site.title')}\n\n{text('common.release', version=version)}\n\n"
-            f"- [{text('discovery.data')}]({args.origin}/data/)\n"
-            f"- [{text('discovery.manifest')}]({args.origin}/data/{version}/manifest.json)\n"
-            f"- [{text('discovery.openapi')}]({args.api_origin}/openapi.json)\n"
-            f"- [{text('data.mcp')}]({args.origin}/mcp)\n",
-            encoding="utf-8",
+            renderer = Renderer(site, env, catalog, prefix)
+            renderer.render()
+            pages.update(renderer.pages)
+        write_documents(
+            site, pages, args.origin, copy.text("common.release", version=version)
         )
+        write_discovery(site, env)
         site.replace(dest)
     return version

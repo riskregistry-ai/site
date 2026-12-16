@@ -32,7 +32,7 @@
 <aside class="panel" aria-label="{{ text('common.reference') }}">
   <h2 class="eyebrow">{{ text('common.reference') }}</h2>
   <section><h3>{{ text(preview_key ~ '.current' if preview else 'home.current') }}</h3>
-    <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
+    <a class="mono" href="{{ archive }}/">{{ version }}</a>
     <div class="actions"><a href="{{ archive }}/">{{ text(preview_key ~ '.notes' if preview else 'common.release_notes') }}</a><a href="/releases/">{{ text('home.releases') }}</a></div>
   </section>
   <section><h3>{{ text('common.cite') }}</h3>

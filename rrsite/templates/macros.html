@@ -41,10 +41,10 @@
   </section>
   {% if extra %}{{ extra }}{% endif %}
   <section><h3>{{ text('common.record') }}</h3>
-    <a class="mono" href="{{ archive }}/">{{ version }}</a> · {{ manifest.date }}
+    <a class="mono" href="{{ archive }}/">{{ version }}</a>
     <div class="actions">
       <a href="{{ twin }}">{{ text('common.json') }}</a>
-      {% if path.startswith('/R-') %}<a href="{{ route }}.md">{{ text('common.markdown') }}</a>{% endif %}
+      <a href="{{ markdown }}">{{ text('common.markdown') }}</a>
       <a href="{{ prefix }}/use/licensing#contribute">{{ text('common.correction') }}</a>
     </div>
   </section>
@@ -61,7 +61,7 @@
 {% endmacro %}
 
 {% macro relation(key,node,link) %}
-<a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}">{% if link.basis == 'companion' %}{{ text('relation.companion') }}{% elif link.basis == 'evidence' %}{{ text('relation.evidence') }}{% else %}{{ text('relation.' ~ link.relation)|capitalize }}{% endif %} <span aria-hidden="true">→</span></a>
+<a href="{{ prefix }}{{ lpath(key,node,link.risk_id) }}" data-relation="{{ relation_label(link) }}">{% if link.basis == 'companion' %}{{ text('relation.companion') }}{% elif link.basis == 'evidence' %}{{ text('relation.evidence') }}{% else %}{{ text('relation.' ~ link.relation)|capitalize }}{% endif %} <span aria-hidden="true">→</span></a>
 {% if link.secondary %}{{ tag('secondary') }}{% endif %}
 {% endmacro %}
 
@@ -71,7 +71,7 @@
 <tbody>
 {% for key,node,link in mappings %}
   <tr><td><a href="{{ prefix }}{{ epath(key) }}/">{{ rr.editions[key].name }}</a></td>
-    <td><a href="{{ prefix }}{{ npath(key,node) }}/"><span class="mono">{{ node }}</span> {{ rr.nodes[(key,node)].name }}</a></td>
+    <td><a href="{{ prefix }}{{ npath(key,node) }}/"><span class="mono">{{ node }}</span> {{ node_label(key,rr.nodes[(key,node)]) }}</a></td>
     <td>{{ relation(key,node,link) }}</td></tr>
 {% endfor %}
 </tbody></table></div>

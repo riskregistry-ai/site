@@ -3,7 +3,7 @@ name = "riskregistry-site"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "Jinja2>=3.1.6,<4", "Markdown>=3.8,<4", "weasyprint>=68,<71",
+    "Jinja2>=3.1.6,<4", "Markdown>=3.8,<4", "tinyhtml5>=2,<3", "weasyprint>=68,<71",
     "mcp==2.3.0", "starlette>=1.10,<2", "uvicorn>=0.40,<1", "pydantic>=2.12,<3"
 ]
 

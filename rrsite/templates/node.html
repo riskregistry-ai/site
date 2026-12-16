@@ -5,16 +5,17 @@
 <div class="split">
 <article>
   <div class="actions"><span class="mono record-id">{{ node.id }}</span>{{ tag(node.fit) }}<span class="eyebrow">{{ text('common.coverage') }}</span></div>
-  <h1>{{ node.name }}</h1>
-  <p class="fine">{{ node.axis|pretty|capitalize }} · {{ node.shape|pretty|capitalize }} · {{ text('node.link_count', count=node.mappings|length) }}</p>
+  <h1>{{ node_label(edition.id,node) }}</h1>
+  <p class="fine">{{ node.axis|pretty|capitalize }} · {{ text('node.one_link') if node.mappings|length == 1 else text('node.link_count', count=node.mappings|length) }}</p>
   <section>
     <h2>{{ text('node.contents') }}</h2>
     {% if node.claims %}
     <p class="muted small">{{ inline('node.parts') }}</p>
     <ul class="contents parts">
-      {% for claim in node.claims %}
-      <li id="claim-{{ loop.index }}">
-        <div class="actions"><span class="mono">{{ claim.id }}</span>{{ tag(claim.kind) }}</div>
+      {% for part in parts %}
+      {% set claim = part.claim %}
+      <li id="claim-{{ part.number }}">
+        <div class="actions"><strong>{{ text('node.part', number=part.number) }}</strong>{{ tag(part.status) }}</div>
         {{ publisher_quote(claim.get("display_quote")) }}
         {% if claim.get("control") %}<p><strong>{{ claim.control }}</strong></p>{% endif %}
         {% if claim.get("object") %}<p class="small"><strong>{{ text('node.object') }}</strong> · {{ claim.object }}</p>{% endif %}
@@ -22,7 +23,23 @@
         {% if claim.get("condition") %}<p><strong>{{ text('node.condition') }}</strong> · {{ claim.condition }}</p>{% endif %}
         {% if claim.get("inverted") %}<p><strong>{{ text('node.failure') }}</strong> · {{ claim.inverted }}</p>{% endif %}
         {% if claim.reason %}<p>{{ prose(claim.reason) }}</p>{% endif %}
-        {% if claim.get("rule") %}<p class="fine">{{ claim.rule }}</p>{% endif %}
+        {% if part.cited %}
+        <h3>{{ text('node.evidence') }}</h3>
+        {% for source in part.cited %}
+          <p><a href="{{ prefix }}{{ npath(edition.id,part.parent) }}/#claim-{{ source.number }}">{{ part.parent }} · {{ text('node.part', number=source.number) }}</a>
+          {{ tag(source.status) }} {{ source.claim.get('control') or source.claim.reason }}</p>
+        {% endfor %}
+        {% endif %}
+        {% if part.examples %}
+        <details class="disclosure">
+          <summary>{{ text('node.gaps') }}</summary>
+          <p class="muted small">{{ text('node.gap_note') }}</p>
+          {% for example,risk in part.examples.items() %}
+          <p>{{ prose(example) }} <a class="mono" href="{{ prefix }}{{ lpath(edition.id,node.id,risk) }}">{{ risk }}</a></p>
+          {% endfor %}
+        </details>
+        {% endif %}
+        {% if claim.get("rule") %}<p class="fine">{{ rule_links(claim.rule) }}</p>{% endif %}
       </li>
       {% endfor %}
     </ul>

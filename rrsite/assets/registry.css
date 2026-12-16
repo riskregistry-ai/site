@@ -800,7 +800,7 @@ tbody tr:hover {
 }
 .coverage {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
   margin-top: 20px;
   gap: 10px;
 }
@@ -818,6 +818,13 @@ tbody tr:hover {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 14px 24px;
+}
+.rule-index dt {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.rule-index dd {
+  margin: 0.25rem 0 0;
 }
 .regions {
   display: grid;
@@ -1063,9 +1070,6 @@ tbody tr:hover {
   }
   .comparison .arrow {
     display: none;
-  }
-  .coverage {
-    grid-template-columns: 1fr 1fr;
   }
   .edge-list li,
   .legend {
