@@ -34,6 +34,8 @@ class TestFrameworkViews(unittest.TestCase):
         )
         claim = node["claims"][0]
         node["claims"] = [
+            {**claim, "id": "description", "reason": "Opening description."},
+            {**claim, "id": "adversarial-suffix", "reason": "Suffix scenario."},
             {**claim, "id": "example.10", "reason": "Tenth example."},
             {
                 **claim,
@@ -44,9 +46,9 @@ class TestFrameworkViews(unittest.TestCase):
             },
         ]
         link = node["mappings"][0]
-        link["claims"] = ["example.10"]
-        link["regions"]["shared"][0]["situation"] = "example.10"
-        link["regions"]["upstream_only"][0]["situation"] = "example.2"
+        link["claims"] = ["adversarial-suffix"]
+        link["regions"]["shared"][0]["situation"] = "adversarial-suffix"
+        link["regions"]["upstream_only"][0]["situation"] = "example.10"
         edition["nodes"].insert(
             0,
             {
@@ -108,7 +110,7 @@ class TestFrameworkViews(unittest.TestCase):
             self.assertEqual(entry["name"], self.title)
             self.assertIn(self.name, entry["text"])
 
-    def test_parts_and_links_use_the_same_natural_order_in_both_views(self):
+    def test_nodes_sort_naturally_but_parts_and_links_follow_release_order(self):
         site = self.build_site()
         for prefix in ("", "/releases/202612.0"):
             view = site / prefix.lstrip("/")
@@ -126,17 +128,27 @@ class TestFrameworkViews(unittest.TestCase):
                 self.assertNotIn("Control · Control", body)
                 self.assertIn("Control failure", body)
                 self.assertNotIn("example.10", body)
-                self.assertLess(body.index("Part 1"), body.index("Second example."))
-                self.assertLess(body.index("Second example."), body.index("Part 2"))
-                self.assertLess(body.index("Part 2"), body.index("Tenth example."))
+                expected = [
+                    "Part 1",
+                    "Opening description.",
+                    "Part 2",
+                    "Suffix scenario.",
+                    "Part 3",
+                    "Tenth example.",
+                    "Part 4",
+                    "Second example.",
+                ]
+                positions = [body.index(label) for label in expected]
+                self.assertEqual(positions, sorted(positions), page)
             link = (node / "R-1110.001.html").read_text()
             self.assertNotIn("example.10", link)
             self.assertEqual(link.count(f'href="{route}#claim-2">Part 2</a>'), 2)
-            self.assertIn(f'href="{route}#claim-1">Part 1</a>', link)
-            self.assertIn(
-                f"[Part 2](https://rr.example{route}#claim-2)",
-                (node / "R-1110.001.md").read_text(),
+            self.assertIn(f'href="{route}#claim-3">Part 3</a>', link)
+            markdown = (node / "R-1110.001.md").read_text()
+            self.assertEqual(
+                markdown.count(f"[Part 2](https://rr.example{route}#claim-2)"), 2
             )
+            self.assertIn(f"[Part 3](https://rr.example{route}#claim-3)", markdown)
             self.assertIn('id="claim-2"', (node / "index.html").read_text())
             href = f"{prefix}/spec#rule-1"
             for page in (node / "index.html", view / "methodology.html"):
@@ -154,7 +166,7 @@ class TestFrameworkViews(unittest.TestCase):
             )
             self.assertEqual(
                 read_json(edition / "future-risks.2.json")["claims"][0]["id"],
-                "example.10",
+                "description",
             )
 
     def test_counts_legend_and_filters_only_use_present_categories(self):

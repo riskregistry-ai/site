@@ -16,7 +16,7 @@ The Releases page and its JSON counterpart show the first official release as pe
 
 ## Framework and rule labels
 
-Framework pages order node and part identifiers by their numeric components. Each node numbers its parts in that order. Mapping references use the same numbers and link to the corresponding parts. The coverage table shows categories present across the selected editions. Each edition shows its own categories. For editions that repeat an identifier in a title, `NODE_TITLES` in [the catalog](rrsite/catalog.py) describes the prefix to remove when the number matches. These display choices leave the source identifiers and names in the data intact.
+Framework pages sort node identifiers by their numeric components. Within a node, parts follow the order of the release’s `claims` array. Mapping references and evidence links use the same part numbers. The coverage table shows categories present across the selected editions. Each edition shows its own categories. For editions that repeat an identifier in a title, `NODE_TITLES` in [the catalog](rrsite/catalog.py) describes the prefix to remove when the number matches. These display choices leave the source identifiers and names in the data intact.
 
 The release's node coverage is authoritative. A claim with `kind: covered` can have an uncovered portion. On a partial node, the page shows that part as Partial and lists examples from primary mappings that explicitly mark an uncovered remainder. A difference with one risk alone says nothing about coverage by other risks. Evidence pages follow the claim's full list of parent requirements, including those that have no corresponding risk link. Only the cited requirements contribute to that part.
 

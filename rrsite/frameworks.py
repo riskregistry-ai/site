@@ -87,7 +87,7 @@ def link_summary(text, short_name, edition, node, link, item):
 
 
 def ordered(rows):
-    """Compare each numeric component as a number, leaving the release untouched."""
+    """Sort framework nodes by ID, comparing numeric components as numbers."""
 
     def key(row):
         return [
@@ -98,12 +98,14 @@ def ordered(rows):
     return sorted(rows, key=key)
 
 
+def numbered_claims(node):
+    """Number parts in release order. Claim IDs are labels, not positions."""
+    return enumerate(node["claims"], start=1)
+
+
 def part_numbers(node):
     """Match the numbered parts and anchors on this node's page."""
-    return {
-        claim["id"]: number
-        for number, claim in enumerate(ordered(node["claims"]), start=1)
-    }
+    return {claim["id"]: number for number, claim in numbered_claims(node)}
 
 
 def coverage_types(editions):
@@ -139,7 +141,7 @@ def coverage_parts(edition, node, nodes):
     parent_node = nodes.get((edition, parent))
     parents = coverage_parts(edition, parent_node, nodes) if parent_node else []
     parts = []
-    for number, claim in enumerate(ordered(node["claims"]), start=1):
+    for number, claim in numbered_claims(node):
         cited = [
             part
             for part in parents
