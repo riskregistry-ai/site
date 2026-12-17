@@ -1,0 +1,35 @@
+{
+  "R-2130": {
+    "synonyms": [
+      "multimodal perception errors",
+      "vision and language failures"
+    ],
+    "phrases": [
+      "model misunderstood a picture or sound",
+      "assistant misread what was on screen"
+    ]
+  },
+  "R-2130.001": {
+    "synonyms": [
+      "sensor fusion error",
+      "audio visual mismatch",
+      "cross-modal grounding failure"
+    ],
+    "phrases": [
+      "matched the wrong voice to a face",
+      "caption and image disagree but the model missed it"
+    ]
+  },
+  "R-2130.002": {
+    "synonyms": [
+      "visual recognition failure",
+      "speech recognition errors",
+      "OCR misread"
+    ],
+    "phrases": [
+      "misheard the spoken command",
+      "failed to recognize a face",
+      "read the wrong number from a gauge"
+    ]
+  }
+}

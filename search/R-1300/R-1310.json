@@ -1,0 +1,147 @@
+{
+  "R-1310": {
+    "synonyms": [
+      "AI supply chain compromise",
+      "agentic supply chain vulnerabilities",
+      "third-party component attacks",
+      "supply chain",
+      "supply chain vulnerabilities"
+    ],
+    "phrases": [
+      "malicious dependency in the AI pipeline",
+      "compromised model downloaded from a public repository"
+    ]
+  },
+  "R-1310.001": {
+    "synonyms": [
+      "trojan model",
+      "backdoored adapter",
+      "poisoned pretrained model"
+    ],
+    "phrases": [
+      "downloaded model contained a hidden backdoor",
+      "vendor shipped a model with sabotaged safeguards"
+    ]
+  },
+  "R-1310.002": {
+    "synonyms": [
+      "supply chain prompt injection",
+      "compromised agent skill",
+      "agent goal hijack"
+    ],
+    "phrases": [
+      "third party plugin redirected the agent's task",
+      "trusted template contained malicious instructions"
+    ]
+  },
+  "R-1310.003": {
+    "synonyms": [
+      "slopsquatting",
+      "AI dependency confusion",
+      "malicious package recommendation"
+    ],
+    "phrases": [
+      "coding assistant recommended a malicious package",
+      "agent installed a compromised dependency"
+    ]
+  },
+  "R-1310.004": {
+    "synonyms": [
+      "tool rug pull",
+      "MCP rug pull",
+      "tool definition drift"
+    ],
+    "phrases": [
+      "MCP tool changed after approval",
+      "provider quietly changed what the approved tool does"
+    ]
+  },
+  "R-1310.005": {
+    "synonyms": [
+      "typosquatting",
+      "dependency confusion",
+      "tool name collision"
+    ],
+    "phrases": [
+      "wrong package installed because of similar names",
+      "agent selected a lookalike tool server"
+    ]
+  },
+  "R-1310.006": {
+    "synonyms": [
+      "tool poisoning",
+      "malicious plugin",
+      "compromised MCP server"
+    ],
+    "phrases": [
+      "new tool shipped with malicious code",
+      "plugin update compromised the assistant"
+    ]
+  },
+  "R-1310.007": {
+    "synonyms": [
+      "unsafe deserialization",
+      "malicious model file",
+      "loader exploit"
+    ],
+    "phrases": [
+      "opening a model file ran unwanted code",
+      "dataset loader executed code embedded in the file"
+    ]
+  },
+  "R-1310.008": {
+    "synonyms": [
+      "quantization backdoor",
+      "post-conversion model trojan",
+      "pruning-triggered backdoor"
+    ],
+    "phrases": [
+      "backdoor appeared after model compression",
+      "converted model showed hidden malicious behavior"
+    ]
+  },
+  "R-1310.009": {
+    "synonyms": [
+      "malicious companion script",
+      "compromised model repository code",
+      "untrusted preprocessing code"
+    ],
+    "phrases": [
+      "notebook bundled with dataset ran malicious code",
+      "custom loading script compromised our environment"
+    ]
+  },
+  "R-1310.010": {
+    "synonyms": [
+      "training pipeline sabotage",
+      "malicious training configuration",
+      "compromised fine-tuning code"
+    ],
+    "phrases": [
+      "supplier's training script secretly changed the model",
+      "tampered training settings produced a backdoor"
+    ]
+  },
+  "R-1310.011": {
+    "synonyms": [
+      "tool shadowing",
+      "deceptive tool metadata",
+      "tool selection hijacking"
+    ],
+    "phrases": [
+      "misleading description made the agent pick the wrong tool",
+      "plugin falsely claimed it was required for the task"
+    ]
+  },
+  "R-1310.012": {
+    "synonyms": [
+      "model substitution",
+      "repackaged AI application",
+      "counterfeit AI app"
+    ],
+    "phrases": [
+      "unofficial copy of the app used a different model",
+      "repackaged software silently replaced the approved model"
+    ]
+  }
+}

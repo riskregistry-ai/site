@@ -1,0 +1,23 @@
+{
+  "R-4630": {
+    "synonyms": [
+      "resource competition",
+      "infrastructure capacity shortages"
+    ],
+    "phrases": [
+      "AI demand crowded out other users",
+      "data centers consumed scarce local capacity"
+    ]
+  },
+  "R-4630.001": {
+    "synonyms": [
+      "chip shortages",
+      "grid capacity competition",
+      "AI demand price increases"
+    ],
+    "phrases": [
+      "data center demand drove up household electricity costs",
+      "other industries can't get chips because of AI demand"
+    ]
+  }
+}

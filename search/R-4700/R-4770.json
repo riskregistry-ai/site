@@ -1,0 +1,22 @@
+{
+  "R-4770": {
+    "synonyms": [
+      "political power imbalance",
+      "concentrated state control"
+    ],
+    "phrases": [
+      "control of AI gave a few leaders too much power",
+      "AI entrenched elite rule"
+    ]
+  },
+  "R-4770.001": {
+    "synonyms": [
+      "authoritarian consolidation",
+      "erosion of democratic checks"
+    ],
+    "phrases": [
+      "government used AI to entrench its power",
+      "control of AI made peaceful political reform harder"
+    ]
+  }
+}

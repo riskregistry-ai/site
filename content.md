@@ -11,7 +11,7 @@ A classification of risks arising from AI systems. Each risk has an identifier, 
 
 ## home.counts
 
-{{ classes }} classes · {{ domains }} domains · {{ patterns }} patterns · {{ risks }} risks
+{{ classes }} classes · {{ domains }} populated domains · {{ patterns }} patterns · {{ risks }} risks
 
 ## home.browse
 
@@ -57,7 +57,7 @@ Downloads, API and MCP
 
 ## browse.intro
 
-Open a class to explore its domains, patterns and individual risks. Select an identifier to read its full definition.
+Open a class to explore its domains, patterns and individual risks. Search for a pattern by its full name to find the risks it contains. Select an identifier to read its full definition.
 
 ## browse.class
 
@@ -673,6 +673,10 @@ Rules in Markdown
 
 This will be the first official release of the AI Risk Registry.
 
+## release.notes_v202701_1_beta_02
+
+This beta revises crosswalk coverage and adds five causal links involving memorization, evaluation and safeguard fragility.
+
 ## beta.version
 
 Beta {{ version }}
@@ -696,6 +700,10 @@ Viewing beta
 ## beta.archive
 
 Signed beta on GitHub
+
+## beta.crosswalk_citation
+
+AI Risk Registry {{ version }}, {{ record }}
 
 ## beta.cite
 
@@ -727,7 +735,7 @@ In this release
 
 ## release.structure
 
-[{{ risk_total }}]({{ browse }}) in {{ class_count }} classes, {{ domain_count }} domains and {{ pattern_count }} patterns
+[{{ risk_total }}]({{ browse }}) in {{ class_count }} classes, {{ domain_count }} populated domains and {{ pattern_count }} patterns
 
 ## release.relationships
 
@@ -801,7 +809,7 @@ Query API
 
 ## data.parameters
 
-Use the [OpenAPI description]({{ openapi }}) for parameters and response shapes. Supply `release={{ version }}` for an exact lookup.
+Send requests to `{{ api }}`. Use the [OpenAPI description]({{ openapi }}) for parameters and response shapes. Supply `release={{ version }}` for an exact lookup.
 
 ## data.requests
 
@@ -1430,9 +1438,25 @@ Searching…
 
 No matching records. Try another phrase or clear the filters.
 
-## js.show_more
+## js.registry_results
 
-Show more results
+Registry ({{ count }})
+
+## js.framework_results
+
+Frameworks and nodes ({{ count }})
+
+## js.pattern
+
+Pattern
+
+## js.more_registry
+
+Show more registry results
+
+## js.more_frameworks
+
+Show more framework results
 
 ## js.search_error
 

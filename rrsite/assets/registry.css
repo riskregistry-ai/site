@@ -758,6 +758,12 @@ footer nav {
 .table table {
   min-width: 480px;
 }
+#api .table table {
+  min-width: 0;
+}
+#api td a {
+  overflow-wrap: anywhere;
+}
 .licensing-uses table {
   min-width: 0;
 }

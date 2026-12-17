@@ -1,0 +1,24 @@
+{
+  "R-2310": {
+    "synonyms": [
+      "adaptation drift",
+      "fine-tuning regression",
+      "model merge regression"
+    ],
+    "phrases": [
+      "behavior changed after adding an adapter",
+      "updated model lost a capability"
+    ]
+  },
+  "R-2310.001": {
+    "synonyms": [
+      "catastrophic forgetting",
+      "retraining regression",
+      "fine-tuning safety degradation"
+    ],
+    "phrases": [
+      "model forgot old tasks after further training",
+      "continuous learning made the assistant less safe"
+    ]
+  }
+}

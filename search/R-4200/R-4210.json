@@ -1,0 +1,23 @@
+{
+  "R-4210": {
+    "synonyms": [
+      "unsafe content harms",
+      "content related distress"
+    ],
+    "phrases": [
+      "people hurt by harmful AI material",
+      "child exposed to disturbing chatbot content"
+    ]
+  },
+  "R-4210.001": {
+    "synonyms": [
+      "exposure to dangerous material",
+      "age inappropriate content",
+      "abusive content injury"
+    ],
+    "phrases": [
+      "chatbot showed my child unsafe material",
+      "abusive generated messages caused distress"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "R-2540": {
+    "synonyms": [
+      "unbounded consumption",
+      "resource limits missing",
+      "uncontrolled workload"
+    ],
+    "phrases": [
+      "AI workload used all available capacity",
+      "agent kept going until resources ran out"
+    ]
+  },
+  "R-2540.001": {
+    "synonyms": [
+      "infinite loop",
+      "runaway execution",
+      "unlimited retries",
+      "recursive agent spawning"
+    ],
+    "phrases": [
+      "agent won’t stop",
+      "stuck retrying",
+      "endless tool calls",
+      "agent kept retrying the same tool with no limit",
+      "agent will not stop",
+      "agent stuck in a loop",
+      "agent ran forever",
+      "agent kept calling tools in a loop",
+      "agent repeated a tool call until it ran out of money"
+    ]
+  },
+  "R-2540.002": {
+    "synonyms": [
+      "unbounded consumption",
+      "missing rate limits",
+      "unthrottled inference",
+      "per user quota gap"
+    ],
+    "phrases": [
+      "one caller can use all the capacity",
+      "API accepts unlimited requests from the same user"
+    ]
+  },
+  "R-2540.003": {
+    "synonyms": [
+      "unbounded consumption",
+      "unlimited inference work",
+      "missing token limits"
+    ],
+    "phrases": [
+      "single request used all the compute",
+      "no cap on output tokens",
+      "one prompt can run indefinitely"
+    ]
+  },
+  "R-2540.004": {
+    "synonyms": [
+      "unbounded consumption",
+      "missing spend cap",
+      "unlimited inference budget"
+    ],
+    "phrases": [
+      "AI bill ran away",
+      "no monthly spending limit",
+      "requests kept running after the budget was exhausted"
+    ]
+  },
+  "R-2540.005": {
+    "synonyms": [
+      "context window exhaustion",
+      "context crowding",
+      "missing context budget"
+    ],
+    "phrases": [
+      "one document filled the whole context window",
+      "tool response pushed earlier messages out"
+    ]
+  },
+  "R-2540.006": {
+    "synonyms": [
+      "outbound throttling gap",
+      "unlimited tool call rate",
+      "tool request burst"
+    ],
+    "phrases": [
+      "agent flooded an external API",
+      "parallel runs overwhelmed a shared tool"
+    ]
+  }
+}

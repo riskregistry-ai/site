@@ -1,0 +1,73 @@
+{
+  "R-3340": {
+    "synonyms": [
+      "AI audit evidence",
+      "compliance documentation gaps",
+      "records management"
+    ],
+    "phrases": [
+      "we can't reconstruct how this version was approved",
+      "missing evidence during an audit"
+    ]
+  },
+  "R-3340.001": {
+    "synonyms": [
+      "missing release snapshot",
+      "unrecorded production configuration"
+    ],
+    "phrases": [
+      "can't tell what version went live",
+      "no record of settings at deployment"
+    ]
+  },
+  "R-3340.002": {
+    "synonyms": [
+      "missing training data provenance",
+      "model lineage gap"
+    ],
+    "phrases": [
+      "nobody knows where the training data came from",
+      "dataset preparation steps weren't documented"
+    ]
+  },
+  "R-3340.003": {
+    "synonyms": [
+      "missing evaluation archive",
+      "test evidence gap"
+    ],
+    "phrases": [
+      "can't find the test results for this release",
+      "benchmark records aren't tied to model versions"
+    ]
+  },
+  "R-3340.004": {
+    "synonyms": [
+      "undocumented governance decisions",
+      "missing incident records"
+    ],
+    "phrases": [
+      "no record of the risk committee decision",
+      "team didn't document how the incident was handled"
+    ]
+  },
+  "R-3340.005": {
+    "synonyms": [
+      "compute accounting gap",
+      "missing energy usage records"
+    ],
+    "phrases": [
+      "nobody tracked the power used for training",
+      "no record of compute consumed by this model"
+    ]
+  },
+  "R-3340.006": {
+    "synonyms": [
+      "regulatory record retention breach",
+      "premature evidence disposal"
+    ],
+    "phrases": [
+      "audit documents deleted too early",
+      "compliance records destroyed before the required deadline"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "R-4720": {
+    "synonyms": [
+      "human autonomy harms",
+      "loss of self determination",
+      "dignity harms"
+    ],
+    "phrases": [
+      "AI took away my ability to choose",
+      "automation made me feel powerless"
+    ]
+  },
+  "R-4720.001": {
+    "synonyms": [
+      "loss of individual agency",
+      "delegated decision dependence"
+    ],
+    "phrases": [
+      "the algorithm decides everything for me",
+      "no opportunity to exercise my own judgment"
+    ]
+  },
+  "R-4720.002": {
+    "synonyms": [
+      "filter bubble",
+      "algorithmic narrowing of choice",
+      "personalization bias"
+    ],
+    "phrases": [
+      "recommendations hide alternatives from me",
+      "profiling limits which opportunities I can see"
+    ]
+  },
+  "R-4720.003": {
+    "synonyms": [
+      "constrained personal growth",
+      "loss of life choices"
+    ],
+    "phrases": [
+      "algorithm steered me away from my ambitions",
+      "AI guidance limited my career aspirations"
+    ]
+  },
+  "R-4720.004": {
+    "synonyms": [
+      "loss of operational control",
+      "human out of the loop"
+    ],
+    "phrases": [
+      "agent acted too fast for anyone to stop it",
+      "operators couldn't follow the automated decisions in time"
+    ]
+  },
+  "R-4720.005": {
+    "synonyms": [
+      "weakened collective voice",
+      "loss of community self governance"
+    ],
+    "phrases": [
+      "AI displaced community deliberation",
+      "workers lost their say in shared decisions"
+    ]
+  },
+  "R-4720.006": {
+    "synonyms": [
+      "covert persuasion",
+      "loss of cognitive autonomy",
+      "hidden manipulation"
+    ],
+    "phrases": [
+      "AI changed my views without me realizing",
+      "recommendations quietly steered my decision"
+    ]
+  },
+  "R-4720.007": {
+    "synonyms": [
+      "diminished self esteem",
+      "loss of purpose through automation"
+    ],
+    "phrases": [
+      "AI made me feel useless at work",
+      "I lost confidence because a bot could do my job"
+    ]
+  }
+}

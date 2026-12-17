@@ -1,0 +1,42 @@
+{
+  "R-3350": {
+    "synonyms": [
+      "dataset governance",
+      "input quality assurance"
+    ],
+    "phrases": [
+      "no checks on data used by AI",
+      "team never assessed whether the data fits the task"
+    ]
+  },
+  "R-3350.001": {
+    "synonyms": [
+      "unvalidated synthetic data design",
+      "missing subject matter expertise"
+    ],
+    "phrases": [
+      "fake training examples designed without domain experts",
+      "no specialist helped define realistic synthetic cases"
+    ]
+  },
+  "R-3350.002": {
+    "synonyms": [
+      "training data quality governance",
+      "uncontrolled dataset preparation"
+    ],
+    "phrases": [
+      "training set built without documented selection criteria",
+      "test dataset never checked for fitness"
+    ]
+  },
+  "R-3350.003": {
+    "synonyms": [
+      "production data suitability",
+      "operational input validation gap"
+    ],
+    "phrases": [
+      "deployer never checked whether live data fits the model",
+      "irrelevant data approved for predictions"
+    ]
+  }
+}

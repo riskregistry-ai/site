@@ -1,0 +1,24 @@
+{
+  "R-1650": {
+    "synonyms": [
+      "weapons proliferation",
+      "mass casualty threats",
+      "hazardous material misuse"
+    ],
+    "phrases": [
+      "AI used to aid a mass casualty attack",
+      "someone sought weapons assistance from a chatbot"
+    ]
+  },
+  "R-1650.001": {
+    "synonyms": [
+      "CBRN misuse",
+      "malicious weapons assistance",
+      "hazardous substance abuse"
+    ],
+    "phrases": [
+      "AI helped an attacker acquire weapons",
+      "user sought help misusing dangerous materials"
+    ]
+  }
+}

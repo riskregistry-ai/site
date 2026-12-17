@@ -1,0 +1,24 @@
+{
+  "R-1230": {
+    "synonyms": [
+      "replay attacks",
+      "message reuse",
+      "stale authorization reuse"
+    ],
+    "phrases": [
+      "old message accepted as new",
+      "past approval worked again"
+    ]
+  },
+  "R-1230.001": {
+    "synonyms": [
+      "approval replay",
+      "request replay",
+      "tool response replay"
+    ],
+    "phrases": [
+      "bot reused a previous approval for a new action",
+      "agent accepted an old tool result in a different session"
+    ]
+  }
+}

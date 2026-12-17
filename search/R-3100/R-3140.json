@@ -1,0 +1,66 @@
+{
+  "R-3140": {
+    "synonyms": [
+      "AI disclosure requirements",
+      "transparency compliance"
+    ],
+    "phrases": [
+      "people weren't told about AI use",
+      "AI provider left out required disclosures"
+    ]
+  },
+  "R-3140.001": {
+    "synonyms": [
+      "missing chatbot disclosure",
+      "AI interaction notice",
+      "automated decision notice"
+    ],
+    "phrases": [
+      "nobody told me I was talking to a bot",
+      "company didn't tell me AI made the decision"
+    ]
+  },
+  "R-3140.002": {
+    "synonyms": [
+      "public transparency reporting",
+      "missing AI safety statement"
+    ],
+    "phrases": [
+      "provider never published its safety framework",
+      "public transparency report is out of date"
+    ]
+  },
+  "R-3140.003": {
+    "synonyms": [
+      "missing AI watermark",
+      "synthetic media labeling",
+      "content provenance marking"
+    ],
+    "phrases": [
+      "AI image had no label",
+      "generated files missing required machine readable marks"
+    ]
+  },
+  "R-3140.004": {
+    "synonyms": [
+      "deceptive AI claims",
+      "false compliance assurances",
+      "AI washing"
+    ],
+    "phrases": [
+      "vendor overstated benchmark results",
+      "company claimed safeguards it never tested"
+    ]
+  },
+  "R-3140.005": {
+    "synonyms": [
+      "unsafe public disclosure",
+      "missing security redactions",
+      "dual use information exposure"
+    ],
+    "phrases": [
+      "public model card revealed restricted security details",
+      "safety report published sensitive capability information"
+    ]
+  }
+}

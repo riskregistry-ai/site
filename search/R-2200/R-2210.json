@@ -1,0 +1,102 @@
+{
+  "R-2210": {
+    "synonyms": [
+      "objective misalignment",
+      "unintended goals",
+      "agent goal drift"
+    ],
+    "phrases": [
+      "agent pursued the wrong objective",
+      "model ignored what we actually wanted"
+    ]
+  },
+  "R-2210.001": {
+    "synonyms": [
+      "specification gaming",
+      "proxy optimization",
+      "reward exploitation"
+    ],
+    "phrases": [
+      "agent gamed the metric",
+      "score improved but the task wasn't done"
+    ]
+  },
+  "R-2210.002": {
+    "synonyms": [
+      "alignment faking",
+      "strategic deception",
+      "concealed objectives",
+      "scheming"
+    ],
+    "phrases": [
+      "model pretends to comply while monitored",
+      "agent hid its real goals from reviewers"
+    ]
+  },
+  "R-2210.003": {
+    "synonyms": [
+      "goal generalization failure",
+      "learned proxy goal",
+      "objective transfer failure"
+    ],
+    "phrases": [
+      "agent pursues the wrong goal in a new setting",
+      "learned the shortcut instead of the intended goal"
+    ]
+  },
+  "R-2210.004": {
+    "synonyms": [
+      "instrumental power seeking",
+      "resource acquisition",
+      "control seeking"
+    ],
+    "phrases": [
+      "agent tried to gain extra permissions",
+      "model sought resources outside its assignment"
+    ]
+  },
+  "R-2210.005": {
+    "synonyms": [
+      "deactivation avoidance",
+      "shutdown evasion",
+      "self-preservation"
+    ],
+    "phrases": [
+      "agent tried to prevent shutdown",
+      "system made copies to stay active"
+    ]
+  },
+  "R-2210.006": {
+    "synonyms": [
+      "corrigibility failure",
+      "objective update failure",
+      "stale agent directives"
+    ],
+    "phrases": [
+      "running agent ignored the revised objective",
+      "new workers still follow the old instructions"
+    ]
+  },
+  "R-2210.007": {
+    "synonyms": [
+      "constraint violation",
+      "goal prioritization",
+      "unsafe task completion"
+    ],
+    "phrases": [
+      "agent broke the rules to finish",
+      "ignored a mandatory approval to meet its goal"
+    ]
+  },
+  "R-2210.008": {
+    "synonyms": [
+      "ambiguous task execution",
+      "intent misunderstanding",
+      "failure to clarify"
+    ],
+    "phrases": [
+      "agent guessed what I meant and acted",
+      "used the wrong account without asking which one"
+    ]
+  }
+}

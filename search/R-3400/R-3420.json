@@ -1,0 +1,42 @@
+{
+  "R-3420": {
+    "synonyms": [
+      "AI safety justification",
+      "release criteria gaps"
+    ],
+    "phrases": [
+      "no evidence the system is safe enough",
+      "unclear what risks were accepted before launch"
+    ]
+  },
+  "R-3420.001": {
+    "synonyms": [
+      "excessive residual risk",
+      "use beyond assessed scope"
+    ],
+    "phrases": [
+      "approved model despite unacceptable remaining risk",
+      "deployed outside the conditions covered by safety testing"
+    ]
+  },
+  "R-3420.002": {
+    "synonyms": [
+      "undefined intended use",
+      "missing operating context"
+    ],
+    "phrases": [
+      "assessed a model without knowing who would use it",
+      "no agreed tasks or operating conditions"
+    ]
+  },
+  "R-3420.003": {
+    "synonyms": [
+      "missing acceptance criteria",
+      "undefined safety thresholds"
+    ],
+    "phrases": [
+      "team never defined what counts as safe",
+      "no limit set for unacceptable error rates"
+    ]
+  }
+}

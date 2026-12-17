@@ -1,0 +1,23 @@
+{
+  "R-4320": {
+    "synonyms": [
+      "mass surveillance",
+      "intrusive monitoring"
+    ],
+    "phrases": [
+      "AI tracks people everywhere",
+      "continuous monitoring destroyed privacy"
+    ]
+  },
+  "R-4320.001": {
+    "synonyms": [
+      "biometric surveillance",
+      "behavioral tracking",
+      "workplace surveillance"
+    ],
+    "phrases": [
+      "cameras follow my movements across town",
+      "AI watches everything employees do"
+    ]
+  }
+}

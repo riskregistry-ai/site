@@ -1,0 +1,123 @@
+{
+  "R-3410": {
+    "synonyms": [
+      "AI assurance failures",
+      "risk control deficiencies"
+    ],
+    "phrases": [
+      "model launched before testing finished",
+      "safety risks identified but never addressed"
+    ]
+  },
+  "R-3410.001": {
+    "synonyms": [
+      "schedule pressure",
+      "safety gate bypass"
+    ],
+    "phrases": [
+      "team skipped safety tests to meet a deadline",
+      "launch date took priority over evaluation"
+    ]
+  },
+  "R-3410.002": {
+    "synonyms": [
+      "assessor independence gap",
+      "unqualified evaluators"
+    ],
+    "phrases": [
+      "developers audited their own model without independent review",
+      "testers lacked the required expertise"
+    ]
+  },
+  "R-3410.003": {
+    "synonyms": [
+      "missing safety evaluation",
+      "skipped mandatory testing"
+    ],
+    "phrases": [
+      "model released without required tests",
+      "team missed a scheduled reassessment"
+    ]
+  },
+  "R-3410.004": {
+    "synonyms": [
+      "inadequate risk analysis",
+      "missing risk assessment methodology"
+    ],
+    "phrases": [
+      "no one assessed likelihood or severity",
+      "team had no repeatable way to identify hazards"
+    ]
+  },
+  "R-3410.005": {
+    "synonyms": [
+      "missing environmental impact assessment",
+      "unassessed carbon footprint"
+    ],
+    "phrases": [
+      "team never estimated training emissions",
+      "water use ignored in deployment planning"
+    ]
+  },
+  "R-3410.006": {
+    "synonyms": [
+      "missing system level evaluation",
+      "unassessed component interactions"
+    ],
+    "phrases": [
+      "tested each model but never the whole system",
+      "nobody examined how integrated tools interact"
+    ]
+  },
+  "R-3410.007": {
+    "synonyms": [
+      "missing red teaming",
+      "untested guardrail robustness",
+      "adversarial testing gap"
+    ],
+    "phrases": [
+      "team never tested for jailbreaks",
+      "no one tried to defeat the safety filters"
+    ]
+  },
+  "R-3410.008": {
+    "synonyms": [
+      "threat modeling gap",
+      "obsolete attack analysis"
+    ],
+    "phrases": [
+      "no threat model for the agent",
+      "threat assessment predates new tool access"
+    ]
+  },
+  "R-3410.009": {
+    "synonyms": [
+      "underfunded evaluation",
+      "restricted evaluator access"
+    ],
+    "phrases": [
+      "testers denied access to the model",
+      "insufficient compute for required safety tests"
+    ]
+  },
+  "R-3410.010": {
+    "synonyms": [
+      "unimplemented mitigations",
+      "untreated known risks"
+    ],
+    "phrases": [
+      "launched before agreed safeguards were in place",
+      "identified risks still unaddressed in production"
+    ]
+  },
+  "R-3410.011": {
+    "synonyms": [
+      "capability forecasting gap",
+      "unanticipated risk threshold crossing"
+    ],
+    "phrases": [
+      "no estimate of when training would cross safety thresholds",
+      "team scaled up without projecting new capabilities"
+    ]
+  }
+}

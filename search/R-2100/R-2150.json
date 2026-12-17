@@ -1,0 +1,37 @@
+{
+  "R-2150": {
+    "synonyms": [
+      "algorithmic bias",
+      "unequal model performance",
+      "fairness failures"
+    ],
+    "phrases": [
+      "model works worse for certain groups",
+      "some language communities get poorer results"
+    ]
+  },
+  "R-2150.001": {
+    "synonyms": [
+      "demographic bias",
+      "stereotyping",
+      "disparate error rates",
+      "biased predictions"
+    ],
+    "phrases": [
+      "more false positives for one group",
+      "bot refuses more requests in one dialect",
+      "model reinforces gender stereotypes"
+    ]
+  },
+  "R-2150.002": {
+    "synonyms": [
+      "tokenization disparity",
+      "language token inflation",
+      "context window inequity"
+    ],
+    "phrases": [
+      "same text takes more tokens in another language",
+      "one script hits the context limit sooner"
+    ]
+  }
+}

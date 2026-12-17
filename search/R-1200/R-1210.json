@@ -1,0 +1,65 @@
+{
+  "R-1210": {
+    "synonyms": [
+      "identity spoofing",
+      "identity fraud",
+      "impersonation attack"
+    ],
+    "phrases": [
+      "bot accepted a fake identity",
+      "someone pretended to be a trusted user or service"
+    ]
+  },
+  "R-1210.001": {
+    "synonyms": [
+      "agent impersonation",
+      "tool service spoofing",
+      "fake agent response"
+    ],
+    "phrases": [
+      "fake tool sent results the agent trusted",
+      "rogue bot posed as a trusted assistant"
+    ]
+  },
+  "R-1210.002": {
+    "synonyms": [
+      "biometric spoofing",
+      "biometric impersonation",
+      "presentation attack",
+      "face spoofing",
+      "facial recognition",
+      "face unlock bypass"
+    ],
+    "phrases": [
+      "face login accepted a photo of someone else",
+      "face verification accepted a picture",
+      "voice authentication accepted a recording",
+      "face unlock fooled by a photo"
+    ]
+  },
+  "R-1210.003": {
+    "synonyms": [
+      "user spoofing",
+      "false identity claim",
+      "conversational impersonation",
+      "identity theft",
+      "ID theft"
+    ],
+    "phrases": [
+      "chatbot believed someone pretending to be me",
+      "assistant shared another customer's records based on a name",
+      "someone stole my identity"
+    ]
+  },
+  "R-1210.004": {
+    "synonyms": [
+      "AI account takeover",
+      "stolen inference access",
+      "LLMjacking"
+    ],
+    "phrases": [
+      "someone used our stolen API key to run models",
+      "unauthorized requests billed to our AI account"
+    ]
+  }
+}

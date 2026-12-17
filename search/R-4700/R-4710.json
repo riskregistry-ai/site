@@ -1,0 +1,69 @@
+{
+  "R-4710": {
+    "synonyms": [
+      "inappropriate AI reliance",
+      "human dependence on automation"
+    ],
+    "phrases": [
+      "people trusted AI when they shouldn't have",
+      "relying on the assistant made decisions worse"
+    ]
+  },
+  "R-4710.001": {
+    "synonyms": [
+      "automation complacency",
+      "blind trust in AI",
+      "uncritical acceptance",
+      "overreliance",
+      "over-reliance"
+    ],
+    "phrases": [
+      "people always follow the algorithm even when wrong",
+      "staff stopped questioning AI recommendations"
+    ]
+  },
+  "R-4710.002": {
+    "synonyms": [
+      "deskilling",
+      "cognitive offloading",
+      "skill erosion"
+    ],
+    "phrases": [
+      "students stopped learning to solve problems",
+      "I lost the ability to write without AI"
+    ]
+  },
+  "R-4710.003": {
+    "synonyms": [
+      "misplaced confidence in AI",
+      "overestimating model ability",
+      "algorithm aversion",
+      "overreliance"
+    ],
+    "phrases": [
+      "assumed the model was better at this task than it was",
+      "ignored good advice because it came from AI"
+    ]
+  },
+  "R-4710.004": {
+    "synonyms": [
+      "misplaced trust in motives",
+      "misjudged AI incentives"
+    ],
+    "phrases": [
+      "I thought the assistant was acting in my interests",
+      "trusted biased advice that favored the seller"
+    ]
+  },
+  "R-4710.005": {
+    "synonyms": [
+      "unsafe reliance on automated advice",
+      "unsupervised professional guidance"
+    ],
+    "phrases": [
+      "lost money following chatbot investment advice",
+      "trusted wrong legal advice from AI",
+      "followed unsafe medical advice without checking with a doctor"
+    ]
+  }
+}

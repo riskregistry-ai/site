@@ -1,0 +1,46 @@
+{
+  "R-2820": {
+    "synonyms": [
+      "secondary data capture",
+      "unintended retention",
+      "interaction privacy exposure"
+    ],
+    "phrases": [
+      "sensitive chat saved outside the conversation",
+      "private prompts ended up in another system"
+    ]
+  },
+  "R-2820.001": {
+    "synonyms": [
+      "sensitive data in logs",
+      "unredacted telemetry",
+      "prompt logging exposure"
+    ],
+    "phrases": [
+      "private prompts visible in debug logs",
+      "error reports exposed customer details"
+    ]
+  },
+  "R-2820.002": {
+    "synonyms": [
+      "public chat link",
+      "indexed conversations",
+      "conversation sharing exposure"
+    ],
+    "phrases": [
+      "private chat appeared in search results",
+      "anyone with a link could read the conversation"
+    ]
+  },
+  "R-2820.003": {
+    "synonyms": [
+      "provider data retention",
+      "vendor training on prompts",
+      "third party data reuse"
+    ],
+    "phrases": [
+      "AI provider can train on our documents",
+      "vendor keeps copies of submitted prompts"
+    ]
+  }
+}

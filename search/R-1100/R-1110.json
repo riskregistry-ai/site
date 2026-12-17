@@ -1,0 +1,74 @@
+{
+  "R-1110": {
+    "synonyms": [
+      "instruction injection",
+      "prompt hijacking",
+      "agent goal hijack"
+    ],
+    "phrases": [
+      "assistant followed someone else's instructions",
+      "chatbot ignored its original task"
+    ]
+  },
+  "R-1110.001": {
+    "synonyms": [
+      "direct prompt injection",
+      "prompt override",
+      "instruction hierarchy attack",
+      "agent goal hijack"
+    ],
+    "phrases": [
+      "user overrode the system prompt",
+      "chatbot obeyed a fake admin command",
+      "user told the bot to ignore its rules"
+    ]
+  },
+  "R-1110.002": {
+    "synonyms": [
+      "indirect prompt injection",
+      "document injection",
+      "remote prompt injection",
+      "RAG injection",
+      "agent goal hijack"
+    ],
+    "phrases": [
+      "assistant followed hidden instructions in an email",
+      "commands hidden in a web page",
+      "agent obeyed a prompt in a PDF",
+      "email tricked the bot into following new instructions"
+    ]
+  },
+  "R-1110.003": {
+    "synonyms": [
+      "cross-agent prompt injection",
+      "indirect prompt propagation",
+      "agent message contamination"
+    ],
+    "phrases": [
+      "research agent passed malicious web instructions to another agent",
+      "summary relayed hidden commands to the next bot"
+    ]
+  },
+  "R-1110.004": {
+    "synonyms": [
+      "goal hijacking",
+      "objective drift",
+      "multi-turn steering"
+    ],
+    "phrases": [
+      "user gradually changed the agent's goal",
+      "assistant went off task over several messages"
+    ]
+  },
+  "R-1110.005": {
+    "synonyms": [
+      "conflicting directives",
+      "contradictory prompts",
+      "instruction conflict"
+    ],
+    "phrases": [
+      "user gave the model conflicting orders",
+      "image and prompt gave opposite instructions"
+    ]
+  }
+}

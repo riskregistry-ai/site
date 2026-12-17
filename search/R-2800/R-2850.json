@@ -1,0 +1,24 @@
+{
+  "R-2850": {
+    "synonyms": [
+      "training data memorization",
+      "model privacy leakage",
+      "training record recovery"
+    ],
+    "phrases": [
+      "private training records can be recovered from the model",
+      "learned parameters reveal who was in the dataset"
+    ]
+  },
+  "R-2850.001": {
+    "synonyms": [
+      "training example retention",
+      "membership inference exposure",
+      "memorization privacy risk"
+    ],
+    "phrases": [
+      "individual records recoverable from model weights",
+      "model reveals whether someone was in the training set"
+    ]
+  }
+}

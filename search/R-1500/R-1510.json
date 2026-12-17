@@ -1,0 +1,124 @@
+{
+  "R-1510": {
+    "synonyms": [
+      "tool misuse and exploitation",
+      "agent tool abuse",
+      "unauthorized tool calls"
+    ],
+    "phrases": [
+      "attacker got an agent to misuse a connected tool",
+      "assistant took actions outside the task"
+    ]
+  },
+  "R-1510.001": {
+    "synonyms": [
+      "tool argument injection",
+      "unauthorized call parameters",
+      "function call manipulation"
+    ],
+    "phrases": [
+      "someone tricked the assistant into sending to the wrong recipient",
+      "tool call exceeded the approved amount"
+    ]
+  },
+  "R-1510.002": {
+    "synonyms": [
+      "unauthorized file access",
+      "file tool abuse",
+      "agent file deletion"
+    ],
+    "phrases": [
+      "attacker made the agent delete unrelated files",
+      "coding assistant was tricked into reading private files"
+    ]
+  },
+  "R-1510.003": {
+    "synonyms": [
+      "unexpected code execution",
+      "arbitrary code execution",
+      "interpreter abuse",
+      "RCE"
+    ],
+    "phrases": [
+      "attacker made an agent run unauthorized commands",
+      "chatbot ran untrusted code on the server"
+    ]
+  },
+  "R-1510.004": {
+    "synonyms": [
+      "runtime configuration tampering",
+      "host modification",
+      "agent settings abuse"
+    ],
+    "phrases": [
+      "someone got the agent to change server settings",
+      "assistant was tricked into installing an unauthorized component"
+    ]
+  },
+  "R-1510.005": {
+    "synonyms": [
+      "server side request forgery",
+      "SSRF",
+      "unauthorized outbound requests"
+    ],
+    "phrases": [
+      "agent was tricked into accessing an internal service",
+      "bot connected to a forbidden network destination"
+    ]
+  },
+  "R-1510.006": {
+    "synonyms": [
+      "cross-tool data theft",
+      "agent data exfiltration",
+      "tool-assisted data leakage"
+    ],
+    "phrases": [
+      "attacker got the agent to email private files",
+      "assistant sent database records to an outside server"
+    ]
+  },
+  "R-1510.007": {
+    "synonyms": [
+      "unauthorized retrieval",
+      "RAG access abuse",
+      "cross-tenant search abuse"
+    ],
+    "phrases": [
+      "user tricked the assistant into looking up another customer's files",
+      "search tool pulled restricted documents into chat"
+    ]
+  },
+  "R-1510.008": {
+    "synonyms": [
+      "unauthorized subagents",
+      "agent spawning abuse",
+      "orchestration abuse"
+    ],
+    "phrases": [
+      "attacker made an assistant launch extra agents",
+      "user started more AI workers than authorized"
+    ]
+  },
+  "R-1510.009": {
+    "synonyms": [
+      "unauthorized state change",
+      "destructive tool invocation",
+      "service administration abuse"
+    ],
+    "phrases": [
+      "attacker got an agent to delete a database",
+      "bot was tricked into changing another service's settings"
+    ]
+  },
+  "R-1510.010": {
+    "synonyms": [
+      "tool chaining abuse",
+      "composite action attack",
+      "workflow manipulation"
+    ],
+    "phrases": [
+      "several approved steps produced a forbidden outcome",
+      "attacker combined allowed tool calls to exceed permissions"
+    ]
+  }
+}

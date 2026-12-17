@@ -1,0 +1,62 @@
+{
+  "R-4230": {
+    "synonyms": [
+      "creative economy harms",
+      "artist livelihood loss"
+    ],
+    "phrases": [
+      "generative AI hurt working artists",
+      "creators lost credit or income"
+    ]
+  },
+  "R-4230.001": {
+    "synonyms": [
+      "lost licensing revenue",
+      "unpaid training use"
+    ],
+    "phrases": [
+      "my writing trained a rival model without payment",
+      "artists got no compensation for training data"
+    ]
+  },
+  "R-4230.002": {
+    "synonyms": [
+      "creative job displacement",
+      "AI replacement of artists"
+    ],
+    "phrases": [
+      "client switched from illustrators to generated art",
+      "writers lost commissions to AI"
+    ]
+  },
+  "R-4230.003": {
+    "synonyms": [
+      "style imitation",
+      "artistic identity appropriation"
+    ],
+    "phrases": [
+      "AI copies my art style and undercuts my prices",
+      "style clones took business away from the artist"
+    ]
+  },
+  "R-4230.004": {
+    "synonyms": [
+      "cultural flattening",
+      "loss of creative diversity"
+    ],
+    "phrases": [
+      "AI art all looks the same",
+      "local traditions disappeared from generated content"
+    ]
+  },
+  "R-4230.005": {
+    "synonyms": [
+      "authorship erasure",
+      "misattributed creative work"
+    ],
+    "phrases": [
+      "my name disappeared from work reused by AI",
+      "someone else got credit for my art"
+    ]
+  }
+}

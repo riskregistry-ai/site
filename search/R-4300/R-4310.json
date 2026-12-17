@@ -1,0 +1,45 @@
+{
+  "R-4310": {
+    "synonyms": [
+      "personal privacy invasion",
+      "identity misuse"
+    ],
+    "phrases": [
+      "AI exposed private information",
+      "someone used my identity without permission"
+    ]
+  },
+  "R-4310.001": {
+    "synonyms": [
+      "PII disclosure",
+      "personal data leak",
+      "loss of informational privacy"
+    ],
+    "phrases": [
+      "chatbot showed someone else's medical records",
+      "AI revealed my private details"
+    ]
+  },
+  "R-4310.002": {
+    "synonyms": [
+      "loss of publicity rights",
+      "voice cloning",
+      "commercial identity appropriation"
+    ],
+    "phrases": [
+      "my cloned voice was used in an ad without permission",
+      "company profited from a fake version of me"
+    ]
+  },
+  "R-4310.003": {
+    "synonyms": [
+      "intimate image abuse",
+      "nonconsensual deepfake",
+      "sexual privacy violation"
+    ],
+    "phrases": [
+      "someone shared a fake intimate image of me",
+      "my face was put in an explicit video without consent"
+    ]
+  }
+}

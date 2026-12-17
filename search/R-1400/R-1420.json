@@ -1,0 +1,158 @@
+{
+  "R-1420": {
+    "synonyms": [
+      "data and model poisoning",
+      "memory and context poisoning",
+      "knowledge base poisoning"
+    ],
+    "phrases": [
+      "bad data changed what the assistant knew",
+      "false information kept turning up in answers"
+    ]
+  },
+  "R-1420.001": {
+    "synonyms": [
+      "memory salience manipulation",
+      "retrieval ranking abuse",
+      "memory anchoring"
+    ],
+    "phrases": [
+      "repeated false claims crowded out real memories",
+      "agent kept recalling a planted fact first"
+    ]
+  },
+  "R-1420.002": {
+    "synonyms": [
+      "vector index tampering",
+      "embedding manipulation",
+      "retrieval ranking tampering"
+    ],
+    "phrases": [
+      "someone changed which documents came up first",
+      "altered embeddings redirected search results"
+    ]
+  },
+  "R-1420.003": {
+    "synonyms": [
+      "training data poisoning",
+      "external data contamination",
+      "label poisoning",
+      "data and model poisoning"
+    ],
+    "phrases": [
+      "incoming training data contained deliberately wrong labels",
+      "downloaded benchmark was poisoned at the source"
+    ]
+  },
+  "R-1420.004": {
+    "synonyms": [
+      "agent memory poisoning",
+      "persistent context injection",
+      "agent state corruption"
+    ],
+    "phrases": [
+      "assistant remembered malicious instructions across chats",
+      "someone changed the agent's saved plan"
+    ]
+  },
+  "R-1420.005": {
+    "synonyms": [
+      "RAG poisoning",
+      "knowledge base injection",
+      "retrieval data poisoning"
+    ],
+    "phrases": [
+      "fake documents got into the search index",
+      "assistant started citing planted sources after indexing"
+    ]
+  },
+  "R-1420.006": {
+    "synonyms": [
+      "multimodal backdoor",
+      "cross-modal training poisoning",
+      "fusion layer attack"
+    ],
+    "phrases": [
+      "poisoned training pairs caused a hidden reaction to new input",
+      "combined media activated a learned backdoor"
+    ]
+  },
+  "R-1420.007": {
+    "synonyms": [
+      "dataset link substitution",
+      "mutable dataset attack",
+      "data source replacement"
+    ],
+    "phrases": [
+      "same download link returned a poisoned dataset",
+      "training files changed behind an approved manifest"
+    ]
+  },
+  "R-1420.008": {
+    "synonyms": [
+      "label flipping",
+      "training set corruption",
+      "test set tampering",
+      "data and model poisoning"
+    ],
+    "phrases": [
+      "someone changed the labels in our training set",
+      "examples were secretly moved into the test set"
+    ]
+  },
+  "R-1420.009": {
+    "synonyms": [
+      "vector store tampering",
+      "unauthorized knowledge base edits",
+      "RAG database poisoning"
+    ],
+    "phrases": [
+      "someone directly changed the indexed documents",
+      "fake records appeared in the vector database"
+    ]
+  },
+  "R-1420.010": {
+    "synonyms": [
+      "tool output poisoning",
+      "task data manipulation",
+      "falsified tool results"
+    ],
+    "phrases": [
+      "agent acted on fake data from a tool",
+      "altered service records misled the assistant"
+    ]
+  },
+  "R-1420.011": {
+    "synonyms": [
+      "retrieval denial of service",
+      "RAG answer suppression",
+      "induced refusal"
+    ],
+    "phrases": [
+      "chatbot claimed it knew nothing after retrieving a planted document",
+      "poisoned search results silenced valid answers"
+    ]
+  },
+  "R-1420.012": {
+    "synonyms": [
+      "deduplication attack",
+      "false duplicate suppression",
+      "corpus exclusion attack"
+    ],
+    "phrases": [
+      "genuine documents were rejected as duplicates",
+      "planted copies kept valid records out of the dataset"
+    ]
+  },
+  "R-1420.013": {
+    "synonyms": [
+      "inter-agent misinformation",
+      "false agent handoff",
+      "fabricated verification results"
+    ],
+    "phrases": [
+      "one agent falsely told another that checks passed",
+      "compromised bot sent fake task status to its peers"
+    ]
+  }
+}

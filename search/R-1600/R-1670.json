@@ -1,0 +1,37 @@
+{
+  "R-1670": {
+    "synonyms": [
+      "IP misuse",
+      "copyright abuse",
+      "intellectual property infringement"
+    ],
+    "phrases": [
+      "AI used to copy protected material without permission",
+      "user got around licensing controls with a chatbot"
+    ]
+  },
+  "R-1670.001": {
+    "synonyms": [
+      "copyright infringement",
+      "unauthorized reproduction",
+      "verbatim copying"
+    ],
+    "phrases": [
+      "chatbot reproduced an entire book",
+      "model copied copyrighted material",
+      "assistant returned a protected work on request",
+      "AI copied a book"
+    ]
+  },
+  "R-1670.002": {
+    "synonyms": [
+      "DRM circumvention",
+      "license bypass",
+      "copy protection bypass"
+    ],
+    "phrases": [
+      "AI helped bypass a paywall",
+      "assistant explained how to remove copy protection"
+    ]
+  }
+}

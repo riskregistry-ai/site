@@ -1,0 +1,23 @@
+{
+  "R-3520": {
+    "synonyms": [
+      "rubber stamping",
+      "confirmation overload"
+    ],
+    "phrases": [
+      "people click approve without checking",
+      "too many AI requests to review properly"
+    ]
+  },
+  "R-3520.001": {
+    "synonyms": [
+      "alert fatigue",
+      "approval overload",
+      "perfunctory human review"
+    ],
+    "phrases": [
+      "reviewer blindly accepted repeated tool requests",
+      "staff waved through AI decisions after too many prompts"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "R-4430": {
+    "synonyms": [
+      "third party harm",
+      "agent spillover effects"
+    ],
+    "phrases": [
+      "another company's bot disrupted our business",
+      "AI affected a company outside the deployment"
+    ]
+  },
+  "R-4430.001": {
+    "synonyms": [
+      "unsolicited agent activity",
+      "external agent disruption"
+    ],
+    "phrases": [
+      "someone else's AI agent overwhelmed our site",
+      "another company's agent exposed our data"
+    ]
+  }
+}

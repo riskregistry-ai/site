@@ -1,0 +1,57 @@
+{
+  "R-2560": {
+    "synonyms": [
+      "prompt injection defenses",
+      "instruction screening gaps",
+      "missing injection filters"
+    ],
+    "phrases": [
+      "instructions reach the model without inspection",
+      "guardrails miss attempts to override the task"
+    ]
+  },
+  "R-2560.001": {
+    "synonyms": [
+      "unscreened direct prompts",
+      "missing prompt injection detection",
+      "user input guardrail gap"
+    ],
+    "phrases": [
+      "user messages go straight to the model",
+      "no check for attempts to override system instructions"
+    ]
+  },
+  "R-2560.002": {
+    "synonyms": [
+      "indirect prompt injection exposure",
+      "missing document screening",
+      "unscreened tool content"
+    ],
+    "phrases": [
+      "hidden instructions in emails go unchecked",
+      "assistant reads web pages without scanning for commands"
+    ]
+  },
+  "R-2560.003": {
+    "synonyms": [
+      "outbound prompt injection risk",
+      "unchecked agent messages",
+      "missing output instruction screening"
+    ],
+    "phrases": [
+      "agent passes hidden commands to other services",
+      "generated summaries sent to other models without screening"
+    ]
+  },
+  "R-2560.004": {
+    "synonyms": [
+      "fragmented prompt screening",
+      "context assembly gap",
+      "split prompt injection risk"
+    ],
+    "phrases": [
+      "separate messages passed checks but combined into a command",
+      "no scan of the final assembled prompt"
+    ]
+  }
+}

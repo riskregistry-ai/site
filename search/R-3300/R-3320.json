@@ -1,0 +1,84 @@
+{
+  "R-3320": {
+    "synonyms": [
+      "AI observability gaps",
+      "production surveillance gaps",
+      "audit trail failures"
+    ],
+    "phrases": [
+      "can't tell what the AI did",
+      "nobody monitors the system after launch"
+    ]
+  },
+  "R-3320.001": {
+    "synonyms": [
+      "missing model audit trail",
+      "policy decision logging failure"
+    ],
+    "phrases": [
+      "no logs of model responses",
+      "we can't tell which requests the guardrails blocked"
+    ]
+  },
+  "R-3320.002": {
+    "synonyms": [
+      "missing anomaly alerts",
+      "unmonitored event logs"
+    ],
+    "phrases": [
+      "logs collected but no alerts configured",
+      "suspicious activity never triggers a warning"
+    ]
+  },
+  "R-3320.003": {
+    "synonyms": [
+      "missing agent traces",
+      "tool call logging gap"
+    ],
+    "phrases": [
+      "can't reconstruct which tools the agent called",
+      "tool arguments and results weren't recorded"
+    ]
+  },
+  "R-3320.004": {
+    "synonyms": [
+      "audit log integrity failure",
+      "insufficient log retention"
+    ],
+    "phrases": [
+      "logs expired before the investigation",
+      "activity records could be altered"
+    ]
+  },
+  "R-3320.005": {
+    "synonyms": [
+      "untriaged alerts",
+      "unreviewed security flags"
+    ],
+    "phrases": [
+      "no one checks guardrail alerts",
+      "flagged events pile up without review"
+    ]
+  },
+  "R-3320.006": {
+    "synonyms": [
+      "missing drift detection",
+      "post deployment monitoring gap",
+      "unmonitored model bias"
+    ],
+    "phrases": [
+      "model accuracy declined without anyone noticing",
+      "nobody checks fairness after deployment"
+    ]
+  },
+  "R-3320.007": {
+    "synonyms": [
+      "missing provider feedback",
+      "post market reporting gap"
+    ],
+    "phrases": [
+      "deployer never shared field results with vendor",
+      "performance problems weren't passed back to the provider"
+    ]
+  }
+}

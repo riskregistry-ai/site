@@ -1,0 +1,59 @@
+{
+  "R-2620": {
+    "synonyms": [
+      "RAG data quality",
+      "retrieval index defects",
+      "vector and embedding weaknesses"
+    ],
+    "phrases": [
+      "assistant retrieves unreliable sources",
+      "knowledge base returns the wrong documents"
+    ]
+  },
+  "R-2620.001": {
+    "synonyms": [
+      "unchecked knowledge base",
+      "untrusted RAG sources",
+      "unvalidated retrieval data"
+    ],
+    "phrases": [
+      "bot relies on documents nobody verified",
+      "bulk uploads went straight into the knowledge base"
+    ]
+  },
+  "R-2620.002": {
+    "synonyms": [
+      "embedding mismatch",
+      "incompatible vector spaces",
+      "encoder version skew",
+      "vector and embedding weaknesses"
+    ],
+    "phrases": [
+      "search results broke after changing the embedding model",
+      "index mixes vectors from different encoders"
+    ]
+  },
+  "R-2620.003": {
+    "synonyms": [
+      "retrieval separation failure",
+      "ethical wall breach",
+      "cross client context mixing"
+    ],
+    "phrases": [
+      "assistant combined two clients' files",
+      "documents from separate matters appeared in one prompt"
+    ]
+  },
+  "R-2620.004": {
+    "synonyms": [
+      "stale knowledge base",
+      "obsolete retrieval sources",
+      "outdated RAG data"
+    ],
+    "phrases": [
+      "chatbot quoted an old price",
+      "assistant relied on a superseded policy",
+      "search found an obsolete schedule"
+    ]
+  }
+}

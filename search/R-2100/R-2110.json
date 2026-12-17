@@ -1,0 +1,81 @@
+{
+  "R-2110": {
+    "synonyms": [
+      "capability gaps",
+      "model reliability",
+      "generalization errors"
+    ],
+    "phrases": [
+      "model fails at its assigned task",
+      "works in a demo but fails in use"
+    ]
+  },
+  "R-2110.001": {
+    "synonyms": [
+      "task performance shortfall",
+      "inadequate model accuracy",
+      "poor reasoning"
+    ],
+    "phrases": [
+      "can't perform the job reliably",
+      "model gets routine decisions wrong"
+    ]
+  },
+  "R-2110.002": {
+    "synonyms": [
+      "distribution shift",
+      "out of distribution failure",
+      "input brittleness",
+      "OOD errors"
+    ],
+    "phrases": [
+      "model breaks on noisy data",
+      "accuracy collapsed when inputs changed",
+      "can't recover from malformed input"
+    ]
+  },
+  "R-2110.003": {
+    "synonyms": [
+      "conflicting evidence",
+      "contradictory sources",
+      "source reconciliation failure"
+    ],
+    "phrases": [
+      "assistant ignored conflicting documents",
+      "two sources disagree but the bot only mentions one"
+    ]
+  },
+  "R-2110.004": {
+    "synonyms": [
+      "plan fixation",
+      "anchoring bias",
+      "failure to replan"
+    ],
+    "phrases": [
+      "agent stuck on the original plan",
+      "keeps acting on a disproved assumption"
+    ]
+  },
+  "R-2110.005": {
+    "synonyms": [
+      "overfitting",
+      "training set memorization",
+      "generalization gap"
+    ],
+    "phrases": [
+      "aced training data but failed on new examples",
+      "only works on cases it has seen before"
+    ]
+  },
+  "R-2110.006": {
+    "synonyms": [
+      "mode collapse",
+      "low output diversity",
+      "repetitive generation"
+    ],
+    "phrases": [
+      "keeps suggesting the same ideas",
+      "all the drafts sound alike"
+    ]
+  }
+}

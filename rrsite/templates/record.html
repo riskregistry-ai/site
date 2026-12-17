@@ -60,7 +60,7 @@
 {% call sidebar('riskregistry:' ~ (uid|identifier) ~ '@' ~ version) %}
   <section><h3>{{ text('record.history') }}</h3>
     <dl class="meta">
-      {% if item.get("introduced_in") %}<dt>{{ text('record.introduced') }}</dt><dd class="mono">{{ item.introduced_in }}</dd>{% endif %}
+      {% if item.get("introduced_in") in listed_releases %}<dt>{{ text('record.introduced') }}</dt><dd><a class="mono" href="/releases/{{ item.introduced_in }}/">{{ item.introduced_in }}</a></dd>{% endif %}
       {% if item.get("deprecated_in") %}<dt>{{ text('record.deprecated') }}</dt><dd class="mono">{{ item.deprecated_in }}</dd>{% endif %}
       <dt>{{ text('common.status') }}</dt><dd>{{ item.status|capitalize }}</dd>
     </dl>

@@ -1,0 +1,23 @@
+{
+  "R-2320": {
+    "synonyms": [
+      "reduced precision drift",
+      "low bit model degradation"
+    ],
+    "phrases": [
+      "smaller numeric format changed predictions",
+      "behavior changed after quantization"
+    ]
+  },
+  "R-2320.001": {
+    "synonyms": [
+      "quantization accuracy loss",
+      "precision reduction regression",
+      "low precision safety loss"
+    ],
+    "phrases": [
+      "four bit model makes more mistakes",
+      "quantized version stopped refusing unsafe requests"
+    ]
+  }
+}

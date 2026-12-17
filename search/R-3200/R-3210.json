@@ -1,0 +1,198 @@
+{
+  "R-3210": {
+    "synonyms": [
+      "AI governance failures",
+      "oversight breakdown",
+      "accountability gaps"
+    ],
+    "phrases": [
+      "who is responsible for the AI",
+      "nobody is in charge of AI safety"
+    ]
+  },
+  "R-3210.001": {
+    "synonyms": [
+      "regulatory information withholding",
+      "failure to produce audit evidence"
+    ],
+    "phrases": [
+      "regulator never received requested AI records",
+      "provider withheld details of a training run"
+    ]
+  },
+  "R-3210.002": {
+    "synonyms": [
+      "unclear risk ownership",
+      "unassigned AI responsibilities"
+    ],
+    "phrases": [
+      "nobody owns agent decisions",
+      "no one assigned to manage model risk"
+    ]
+  },
+  "R-3210.003": {
+    "synonyms": [
+      "missing deployment sign-off",
+      "unapproved model release",
+      "training authorization failure"
+    ],
+    "phrases": [
+      "model went live without approval",
+      "no one signed off on the training run"
+    ]
+  },
+  "R-3210.004": {
+    "synonyms": [
+      "nonparticipatory design",
+      "missing stakeholder input"
+    ],
+    "phrases": [
+      "team designed the system without asking affected people",
+      "community concerns ignored during development"
+    ]
+  },
+  "R-3210.005": {
+    "synonyms": [
+      "untested oversight effectiveness",
+      "governance effectiveness review gap"
+    ],
+    "phrases": [
+      "nobody checked whether oversight works",
+      "accountability process never assessed"
+    ]
+  },
+  "R-3210.006": {
+    "synonyms": [
+      "component knowledge gap",
+      "uninformed component adoption"
+    ],
+    "phrases": [
+      "owner didn't understand what the plugin does",
+      "team added a tool without understanding its effects"
+    ]
+  },
+  "R-3210.007": {
+    "synonyms": [
+      "missing owner consent",
+      "unapproved component risk"
+    ],
+    "phrases": [
+      "owner never accepted the integration risks",
+      "new agent tool added without informed approval"
+    ]
+  },
+  "R-3210.008": {
+    "synonyms": [
+      "missing acceptable use policy",
+      "absent usage restrictions",
+      "AUP gap"
+    ],
+    "phrases": [
+      "users never told what they cannot upload",
+      "no rules about prohibited uses"
+    ]
+  },
+  "R-3210.009": {
+    "synonyms": [
+      "operator competency gap",
+      "unqualified human reviewers"
+    ],
+    "phrases": [
+      "staff operating the model without training",
+      "reviewers can't interpret AI outputs"
+    ]
+  },
+  "R-3210.010": {
+    "synonyms": [
+      "missing external reporting channel",
+      "unanswered AI complaints"
+    ],
+    "phrases": [
+      "no way to report unsafe AI behavior",
+      "company ignored outside security reports"
+    ]
+  },
+  "R-3210.011": {
+    "synonyms": [
+      "AI quality management failure",
+      "inadequate risk management framework",
+      "QMS gap"
+    ],
+    "phrases": [
+      "no documented AI quality program",
+      "provider never set up a risk management process"
+    ]
+  },
+  "R-3210.012": {
+    "synonyms": [
+      "whistleblower suppression",
+      "blocked safety escalation",
+      "interference with testing"
+    ],
+    "phrases": [
+      "management silenced safety concerns",
+      "staff prevented from reporting failed tests"
+    ]
+  },
+  "R-3210.013": {
+    "synonyms": [
+      "regulatory obstruction",
+      "audit noncooperation"
+    ],
+    "phrases": [
+      "provider refused to help the regulator",
+      "certifier could not get assistance during inspection"
+    ]
+  },
+  "R-3210.014": {
+    "synonyms": [
+      "underfunded oversight",
+      "powerless safety team"
+    ],
+    "phrases": [
+      "reviewers lack authority to stop deployment",
+      "safety team has no budget or staff"
+    ]
+  },
+  "R-3210.015": {
+    "synonyms": [
+      "AI literacy program gap",
+      "inadequate AI education"
+    ],
+    "phrases": [
+      "company offers no AI literacy training",
+      "managers given no guidance on responsible AI use"
+    ]
+  },
+  "R-3210.016": {
+    "synonyms": [
+      "restricted model access without vetting",
+      "dual use recipient screening gap"
+    ],
+    "phrases": [
+      "provider released powerful model weights to unknown recipients",
+      "access granted without checking the applicant"
+    ]
+  },
+  "R-3210.017": {
+    "synonyms": [
+      "conflict of interest",
+      "self-approval of safety exceptions",
+      "lack of separation of duties"
+    ],
+    "phrases": [
+      "delivery team signed off its own risks",
+      "only sales leadership could approve the safety exception"
+    ]
+  },
+  "R-3210.018": {
+    "synonyms": [
+      "missing external audit",
+      "independent assurance gap"
+    ],
+    "phrases": [
+      "provider skipped required third party audit",
+      "no independent compliance review this year"
+    ]
+  }
+}

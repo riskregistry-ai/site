@@ -1,0 +1,56 @@
+{
+  "R-4610": {
+    "synonyms": [
+      "AI access inequality",
+      "uneven market participation",
+      "market entry barriers"
+    ],
+    "phrases": [
+      "only big companies can build models",
+      "AI benefits leave some communities behind"
+    ]
+  },
+  "R-4610.001": {
+    "synonyms": [
+      "AI oligopoly",
+      "provider market dominance",
+      "compute concentration"
+    ],
+    "phrases": [
+      "a few companies control the model market",
+      "small firms priced out of training large models"
+    ]
+  },
+  "R-4610.002": {
+    "synonyms": [
+      "digital divide",
+      "unequal AI access",
+      "accessibility barriers"
+    ],
+    "phrases": [
+      "tools unavailable in my language",
+      "people without expensive devices miss out"
+    ]
+  },
+  "R-4610.003": {
+    "synonyms": [
+      "global research inequality",
+      "technological dependence",
+      "AI development disparity"
+    ],
+    "phrases": [
+      "poorer countries depend on foreign AI",
+      "local researchers lack resources to develop models"
+    ]
+  },
+  "R-4610.004": {
+    "synonyms": [
+      "regulatory barriers to innovation",
+      "disproportionate compliance costs"
+    ],
+    "phrases": [
+      "small developers abandoned useful products over compliance costs",
+      "excessive rules blocked a beneficial AI rollout"
+    ]
+  }
+}

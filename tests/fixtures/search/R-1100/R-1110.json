@@ -1,0 +1,14 @@
+{
+  "R-1110": {
+    "synonyms": ["task takeover"],
+    "phrases": ["someone redirected the assistant"]
+  },
+  "R-1110.001": {
+    "synonyms": ["instruction hijacking"],
+    "phrases": [
+      "chatbot followed bogus orders",
+      "assistant obeyed fake administrator",
+      "assistant won't follow instructions"
+    ]
+  }
+}

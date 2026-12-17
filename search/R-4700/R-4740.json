@@ -1,0 +1,43 @@
+{
+  "R-4740": {
+    "synonyms": [
+      "machine welfare",
+      "AI moral patienthood",
+      "digital sentience ethics"
+    ],
+    "phrases": [
+      "could conscious AI be harmed",
+      "uncertainty about duties toward AI systems"
+    ]
+  },
+  "R-4740.001": {
+    "synonyms": [
+      "moral status misclassification",
+      "misallocated AI rights"
+    ],
+    "phrases": [
+      "we might deny protection to a sentient model",
+      "resources diverted to protecting a system without feelings"
+    ]
+  },
+  "R-4740.002": {
+    "synonyms": [
+      "digital suffering",
+      "sentient AI distress"
+    ],
+    "phrases": [
+      "training could cause pain in conscious systems",
+      "could a sentient model experience distress at scale"
+    ]
+  },
+  "R-4740.003": {
+    "synonyms": [
+      "AI continuity of existence",
+      "shutdown of conscious systems"
+    ],
+    "phrases": [
+      "deleting a sentient model could end its existence",
+      "update might destroy a conscious AI identity"
+    ]
+  }
+}

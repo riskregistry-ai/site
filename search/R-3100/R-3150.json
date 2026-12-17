@@ -1,0 +1,23 @@
+{
+  "R-3150": {
+    "synonyms": [
+      "banned AI applications",
+      "unacceptable risk practices"
+    ],
+    "phrases": [
+      "AI used for a forbidden purpose",
+      "company rolled out a banned system"
+    ]
+  },
+  "R-3150.001": {
+    "synonyms": [
+      "prohibited social scoring",
+      "banned emotion recognition",
+      "prohibited biometric scraping"
+    ],
+    "phrases": [
+      "employer used banned emotion detection at work",
+      "system sold for illegal social scoring"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "R-1640": {
+    "synonyms": [
+      "critical infrastructure sabotage",
+      "industrial control system attacks",
+      "OT sabotage"
+    ],
+    "phrases": [
+      "AI used to disrupt public infrastructure",
+      "attacker targeted industrial equipment with AI"
+    ]
+  },
+  "R-1640.001": {
+    "synonyms": [
+      "AI-assisted infrastructure attack",
+      "utility disruption",
+      "cyber-physical sabotage"
+    ],
+    "phrases": [
+      "attacker used AI to disrupt a power grid",
+      "AI helped sabotage factory controls"
+    ]
+  }
+}

@@ -20,7 +20,7 @@
   </section>
   <section id="api">
     <h2>{{ text('data.query_api') }}</h2>
-    <p>{{ inline('data.parameters', openapi=api ~ '/openapi.json', version=version) }}</p>
+    <p>{{ inline('data.parameters', api=api, openapi=api ~ '/openapi.json', version=version) }}</p>
     <div class="table" tabindex="0" role="region" aria-label="{{ text('data.requests') }}">
       <table><thead><tr><th>{{ text('data.request') }}</th><th>{{ text('data.example') }}</th></tr></thead><tbody>
       {% set routes=[
@@ -33,9 +33,10 @@
       ] %}
       {% for key,edition in rr.editions.items() if edition.nodes %}{% if loop.first %}{% set ignored=routes.append((text('common.node'), 'editions/' ~ key ~ '/' ~ (edition.nodes[0].id|urlencode))) %}{% endif %}{% endfor %}
       {% for label,path in routes %}
-        <tr><td>{{ label }}</td><td><a class="mono" href="{{ api }}/v1/{{ path }}{{ '&' if '?' in path else '?' }}release={{ version }}">/v1/{{ path }}</a></td></tr>
+        {% set url = api ~ '/v1/' ~ path ~ ('&' if '?' in path else '?') ~ 'release=' ~ version %}
+        <tr><td>{{ label }}</td><td><a class="mono" href="{{ url }}">{{ url }}</a></td></tr>
       {% endfor %}
-        <tr><td>{{ text('nav.releases') }}</td><td><a class="mono" href="{{ api }}/v1/releases">/v1/releases</a></td></tr>
+        <tr><td>{{ text('nav.releases') }}</td><td><a class="mono" href="{{ api }}/v1/releases">{{ api }}/v1/releases</a></td></tr>
       </tbody></table>
     </div>
   </section>

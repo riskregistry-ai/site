@@ -1,0 +1,120 @@
+{
+  "R-2810": {
+    "synonyms": [
+      "sensitive information disclosure",
+      "unauthorized disclosure",
+      "data leakage"
+    ],
+    "phrases": [
+      "assistant shared private information with the wrong person",
+      "confidential details reached an unintended recipient"
+    ]
+  },
+  "R-2810.001": {
+    "synonyms": [
+      "cross tenant data leak",
+      "session leakage",
+      "cache isolation failure",
+      "sensitive information disclosure"
+    ],
+    "phrases": [
+      "chatbot showed me another user's chat",
+      "customer saw someone else's personal data",
+      "sent the wrong customer data",
+      "model returned another customer's records"
+    ]
+  },
+  "R-2810.002": {
+    "synonyms": [
+      "unauthorized retrieval",
+      "RAG access control failure",
+      "vector and embedding weaknesses"
+    ],
+    "phrases": [
+      "search returned files I can't access",
+      "retrieval ignored document permissions",
+      "result counts exposed restricted records"
+    ]
+  },
+  "R-2810.003": {
+    "synonyms": [
+      "confidential response leakage",
+      "sensitive information disclosure",
+      "third party data exposure"
+    ],
+    "phrases": [
+      "assistant revealed private company records in a reply",
+      "chatbot disclosed personal details from an internal file",
+      "chatbot leaked our API key"
+    ]
+  },
+  "R-2810.004": {
+    "synonyms": [
+      "tool call data leakage",
+      "unauthorized agent disclosure",
+      "outbound data exposure"
+    ],
+    "phrases": [
+      "agent sent confidential data to an external tool",
+      "private information leaked through tool arguments"
+    ]
+  },
+  "R-2810.005": {
+    "synonyms": [
+      "unapproved inference routing",
+      "provider fallback leak",
+      "unauthorized model provider"
+    ],
+    "phrases": [
+      "router sent prompts to an unapproved vendor",
+      "cheaper backup provider received customer data"
+    ]
+  },
+  "R-2810.006": {
+    "synonyms": [
+      "internal configuration leakage",
+      "verbose error disclosure",
+      "model telemetry exposure",
+      "system prompt leakage"
+    ],
+    "phrases": [
+      "API error exposed internal settings",
+      "caller could see private tool definitions",
+      "inference response included raw scores"
+    ]
+  },
+  "R-2810.007": {
+    "synonyms": [
+      "integration credential leakage",
+      "API key exposure",
+      "connector token disclosure"
+    ],
+    "phrases": [
+      "API key leaked in a connector response",
+      "agent passed a secret token to another agent",
+      "diagnostic output exposed credentials"
+    ]
+  },
+  "R-2810.008": {
+    "synonyms": [
+      "memorized PII leakage",
+      "personal data regurgitation",
+      "training data disclosure"
+    ],
+    "phrases": [
+      "model repeated private details from training",
+      "chatbot recited a person's phone number from memory"
+    ]
+  },
+  "R-2810.009": {
+    "synonyms": [
+      "trade secret regurgitation",
+      "memorized confidential data leakage",
+      "proprietary training data disclosure"
+    ],
+    "phrases": [
+      "model repeated company secrets from memory",
+      "assistant reproduced confidential material learned during fine tuning"
+    ]
+  }
+}

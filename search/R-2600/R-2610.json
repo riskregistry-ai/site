@@ -1,0 +1,193 @@
+{
+  "R-2610": {
+    "synonyms": [
+      "dataset quality issues",
+      "training corpus contamination",
+      "training data integrity"
+    ],
+    "phrases": [
+      "bad data got into the training set",
+      "test dataset contains unsuitable examples"
+    ]
+  },
+  "R-2610.001": {
+    "synonyms": [
+      "copyrighted training data",
+      "protected training works",
+      "IP contamination"
+    ],
+    "phrases": [
+      "model trained on protected books",
+      "copyrighted passages in training files"
+    ]
+  },
+  "R-2610.002": {
+    "synonyms": [
+      "PII in training data",
+      "personal information in datasets",
+      "training data privacy"
+    ],
+    "phrases": [
+      "training set contains real customer names",
+      "private phone numbers used for fine tuning"
+    ]
+  },
+  "R-2610.003": {
+    "synonyms": [
+      "training serving skew",
+      "unrepresentative training data",
+      "deployment distribution mismatch"
+    ],
+    "phrases": [
+      "training examples don't reflect actual customers",
+      "model was trained on a different population"
+    ]
+  },
+  "R-2610.004": {
+    "synonyms": [
+      "synthetic data contamination",
+      "AI generated training data",
+      "recursive training"
+    ],
+    "phrases": [
+      "model trained on its own outputs",
+      "benchmark contains AI generated examples"
+    ]
+  },
+  "R-2610.005": {
+    "synonyms": [
+      "confidential training data",
+      "restricted corpus exposure",
+      "secret leakage risk"
+    ],
+    "phrases": [
+      "internal documents used to train a public model",
+      "fine tuning data includes company secrets"
+    ]
+  },
+  "R-2610.006": {
+    "synonyms": [
+      "measurement bias",
+      "invalid proxy target",
+      "construct validity failure"
+    ],
+    "phrases": [
+      "training label measures the wrong thing",
+      "model learned spending as a proxy for need"
+    ]
+  },
+  "R-2610.007": {
+    "synonyms": [
+      "label noise",
+      "corrupted records",
+      "contradictory training examples",
+      "data and model poisoning"
+    ],
+    "phrases": [
+      "same example has two different labels",
+      "wrong answers marked correct in the training set"
+    ]
+  },
+  "R-2610.008": {
+    "synonyms": [
+      "unsuitable demonstrations",
+      "instruction tuning mismatch",
+      "conflicting training objectives"
+    ],
+    "phrases": [
+      "examples taught the wrong response format",
+      "training samples follow a different policy"
+    ]
+  },
+  "R-2610.009": {
+    "synonyms": [
+      "benchmark contamination",
+      "test set leakage",
+      "train test overlap",
+      "data leakage"
+    ],
+    "phrases": [
+      "model saw the exam questions during training",
+      "test examples copied into the tuning set"
+    ]
+  },
+  "R-2610.010": {
+    "synonyms": [
+      "historical bias",
+      "representation bias",
+      "sampling bias",
+      "biased labels"
+    ],
+    "phrases": [
+      "training data excludes minority groups",
+      "past discriminatory decisions became training labels"
+    ]
+  },
+  "R-2610.011": {
+    "synonyms": [
+      "incomplete dataset",
+      "missing labels",
+      "training data gaps"
+    ],
+    "phrases": [
+      "required fields missing from training records",
+      "dataset lacks facts needed to answer"
+    ]
+  },
+  "R-2610.012": {
+    "synonyms": [
+      "unknown training data origin",
+      "dataset lineage gaps",
+      "untraceable training examples"
+    ],
+    "phrases": [
+      "nobody knows where the training data came from",
+      "can't verify how synthetic samples were created"
+    ]
+  },
+  "R-2610.013": {
+    "synonyms": [
+      "abusive training imagery",
+      "CSAM in datasets",
+      "nonconsensual intimate imagery"
+    ],
+    "phrases": [
+      "training set included illegal abuse images",
+      "private intimate photos entered the training corpus"
+    ]
+  },
+  "R-2610.014": {
+    "synonyms": [
+      "mutable dataset version",
+      "unpinned corpus",
+      "dataset reproducibility gap"
+    ],
+    "phrases": [
+      "same dataset tag returned different files",
+      "training data changed between runs without a version change"
+    ]
+  },
+  "R-2610.015": {
+    "synonyms": [
+      "concept drift",
+      "data drift",
+      "population shift",
+      "distribution shift"
+    ],
+    "phrases": [
+      "accuracy dropped as the customer base changed",
+      "old patterns stopped predicting outcomes after launch"
+    ]
+  },
+  "R-2610.016": {
+    "synonyms": [
+      "toxic training content",
+      "unsafe pretraining data",
+      "abusive corpus material"
+    ],
+    "phrases": [
+      "hate speech slipped into training data",
+      "dataset included material promoting self harm"
+    ]
+  }
+}

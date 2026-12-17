@@ -1,0 +1,35 @@
+{
+  "R-2630": {
+    "synonyms": [
+      "online learning data quality",
+      "feedback loop defects",
+      "continual learning risks"
+    ],
+    "phrases": [
+      "live interactions made later predictions worse",
+      "model keeps learning from flawed feedback"
+    ]
+  },
+  "R-2630.001": {
+    "synonyms": [
+      "unchecked feedback ingestion",
+      "unfiltered online learning",
+      "unvalidated conversation data"
+    ],
+    "phrases": [
+      "model learns from every user message",
+      "chat logs go straight into retraining"
+    ]
+  },
+  "R-2630.002": {
+    "synonyms": [
+      "self-reinforcing feedback loop",
+      "selective labels",
+      "prediction feedback bias"
+    ],
+    "phrases": [
+      "system only learns from cases it approved",
+      "earlier decisions reinforce the same bias"
+    ]
+  }
+}

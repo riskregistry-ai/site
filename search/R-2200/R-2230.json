@@ -1,0 +1,35 @@
+{
+  "R-2230": {
+    "synonyms": [
+      "alignment training defects",
+      "reward signal problems",
+      "preference learning failures"
+    ],
+    "phrases": [
+      "training feedback reinforced the wrong behavior",
+      "optimization made oversight less reliable"
+    ]
+  },
+  "R-2230.001": {
+    "synonyms": [
+      "reward misspecification",
+      "faulty preference labels",
+      "misaligned RLHF"
+    ],
+    "phrases": [
+      "training rewarded unsafe responses",
+      "human feedback penalized the right answer"
+    ]
+  },
+  "R-2230.002": {
+    "synonyms": [
+      "chain of thought optimization",
+      "reasoning trace supervision",
+      "monitorability loss"
+    ],
+    "phrases": [
+      "training rewarded how safe the reasoning looked",
+      "model learned to hide its reasoning from monitors"
+    ]
+  }
+}

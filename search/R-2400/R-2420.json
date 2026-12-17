@@ -1,0 +1,70 @@
+{
+  "R-2420": {
+    "synonyms": [
+      "inadequate evaluation coverage",
+      "testing blind spots",
+      "unreliable assessment"
+    ],
+    "phrases": [
+      "tests missed important failures",
+      "can't trust reported performance"
+    ]
+  },
+  "R-2420.001": {
+    "synonyms": [
+      "functional test gaps",
+      "unrepresentative evaluation",
+      "deployment mismatch"
+    ],
+    "phrases": [
+      "never tested on actual users",
+      "tests missed multi turn conversations",
+      "test environment lacked production tools"
+    ]
+  },
+  "R-2420.002": {
+    "synonyms": [
+      "invalid evaluation metrics",
+      "unreliable benchmarks",
+      "poor scoring criteria"
+    ],
+    "phrases": [
+      "score can't distinguish regression from random noise",
+      "outdated baseline hides worse performance"
+    ]
+  },
+  "R-2420.003": {
+    "synonyms": [
+      "irreproducible evaluation",
+      "unrepeatable test environment",
+      "dependency drift"
+    ],
+    "phrases": [
+      "can't reproduce the benchmark result",
+      "tested model version is no longer available"
+    ]
+  },
+  "R-2420.004": {
+    "synonyms": [
+      "red teaming gaps",
+      "incomplete misuse testing",
+      "insufficient jailbreak testing"
+    ],
+    "phrases": [
+      "red team tested the wrong model",
+      "tests skipped repeated bypass attempts",
+      "no testing for evasion of oversight"
+    ]
+  },
+  "R-2420.005": {
+    "synonyms": [
+      "inconsistent monitoring metrics",
+      "measurement drift",
+      "incompatible baselines"
+    ],
+    "phrases": [
+      "production scores use a different scale",
+      "sampling changed so trends no longer compare"
+    ]
+  }
+}

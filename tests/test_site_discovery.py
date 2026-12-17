@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from test_site import CLAIM_QUOTE, LINK_QUOTE, make_release
+from test_site import CLAIM_QUOTE, LINK_QUOTE, SEARCH, make_release
 
 from rrsite.build import build
 
@@ -20,6 +20,7 @@ class TestDiscovery(unittest.TestCase):
         build(
             SimpleNamespace(
                 release=release,
+                search_dir=SEARCH,
                 manifest_sha256=make_release(release, version, **options),
                 output=site,
                 history=None,

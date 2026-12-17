@@ -52,6 +52,11 @@ def main():
         type=Path,
         help="Previously deployed document root, for release links",
     )
+    parser.add_argument(
+        "--search-dir",
+        type=Path,
+        help="Search vocabulary for this catalog (default: search/)",
+    )
     args = parser.parse_args()
     try:
         release = build(args)

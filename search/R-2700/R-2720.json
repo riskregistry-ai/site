@@ -1,0 +1,47 @@
+{
+  "R-2720": {
+    "synonyms": [
+      "long context degradation",
+      "conversation drift",
+      "session memory problems"
+    ],
+    "phrases": [
+      "assistant loses track during long chats",
+      "agent forgets instructions as the session grows"
+    ]
+  },
+  "R-2720.001": {
+    "synonyms": [
+      "context truncation",
+      "context window overflow",
+      "lost conversation history"
+    ],
+    "phrases": [
+      "earlier instructions dropped out of context",
+      "chatbot forgot the beginning of the conversation"
+    ]
+  },
+  "R-2720.002": {
+    "synonyms": [
+      "lossy summarization",
+      "context compression error",
+      "summary drift"
+    ],
+    "phrases": [
+      "session summary omitted a key constraint",
+      "agent changed the task after compaction",
+      "chat summary dropped a critical warning"
+    ]
+  },
+  "R-2720.003": {
+    "synonyms": [
+      "memory bloat",
+      "stale session state",
+      "unpruned agent memory"
+    ],
+    "phrases": [
+      "outdated memories crowd out current instructions",
+      "bot keeps bringing back obsolete preferences"
+    ]
+  }
+}

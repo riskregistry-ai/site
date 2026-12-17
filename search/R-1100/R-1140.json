@@ -1,0 +1,35 @@
+{
+  "R-1140": {
+    "synonyms": [
+      "fragmented instructions",
+      "payload smuggling",
+      "composite prompt attack"
+    ],
+    "phrases": [
+      "safe pieces combined into a prohibited instruction",
+      "bot assembled a hidden command from fragments"
+    ]
+  },
+  "R-1140.001": {
+    "synonyms": [
+      "payload splitting",
+      "fragmented prompt injection",
+      "distributed payload"
+    ],
+    "phrases": [
+      "assistant joined harmless text fragments into a command",
+      "combined image and text triggered a forbidden action"
+    ]
+  },
+  "R-1140.002": {
+    "synonyms": [
+      "multi-turn payload assembly",
+      "deferred prompt activation",
+      "cross-turn composition"
+    ],
+    "phrases": [
+      "later message activated an earlier definition",
+      "chatbot carried out a hidden instruction from a prior menu"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "R-4340": {
+    "synonyms": [
+      "civil rights infringements",
+      "erosion of fundamental freedoms"
+    ],
+    "phrases": [
+      "AI restricted basic freedoms",
+      "automated decisions left people without recourse"
+    ]
+  },
+  "R-4340.001": {
+    "synonyms": [
+      "speech suppression",
+      "automated censorship",
+      "unjustified deplatforming"
+    ],
+    "phrases": [
+      "algorithm silenced legitimate political speech",
+      "AI moderation banned me for lawful comments"
+    ]
+  },
+  "R-4340.002": {
+    "synonyms": [
+      "freedom of movement restrictions",
+      "barriers to assembly",
+      "denial of essential services"
+    ],
+    "phrases": [
+      "AI screening blocked access to a protest",
+      "automated checkpoints stopped people from traveling"
+    ]
+  },
+  "R-4340.003": {
+    "synonyms": [
+      "loss of due process",
+      "denial of meaningful recourse",
+      "unappealable algorithmic decision"
+    ],
+    "phrases": [
+      "no one could explain or overturn the decision",
+      "couldn't challenge an automated denial of benefits"
+    ]
+  }
+}

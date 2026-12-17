@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from test_site import digest, make_release
+from test_site import SEARCH, digest, make_index, make_release
 
 from rrquery.lookup import Lookup, Missing
 from rrsite.catalog import read_json
@@ -99,7 +99,10 @@ class Publication(unittest.TestCase):
         from rrsite.release import package
 
         self.output = self.root / f"out-{version}"
-        with patch("subprocess.run", self.commands):
+        with (
+            patch("subprocess.run", self.commands),
+            patch("rrsite.build.SEARCH_DIR", SEARCH),
+        ):
             package("v" + version, "a" * 40, self.output)
         archive = self.output / f"site-{version}.tar.gz"
         with tarfile.open(archive) as tar:
@@ -128,6 +131,8 @@ class Publication(unittest.TestCase):
                 "build",
                 "--release",
                 self.root / BETA,
+                "--search-dir",
+                SEARCH,
                 "--output",
                 site,
                 "--manifest-sha256",
@@ -142,9 +147,32 @@ class Publication(unittest.TestCase):
         )
         self.assertEqual(
             read_json(site / "releases.json"),
-            {"current": None, "previous": [], "pending": "202701.1"},
+            {"current": BETA, "previous": [], "pending": "202701.1"},
         )
-        self.assertIn("202701.1", (site / "releases/index.html").read_text())
+        listing = (site / "releases/index.html").read_text()
+        self.assertIn(f'href="/releases/{BETA}/"', listing)
+        self.assertIn("Current beta", listing)
+        self.assertIn("202701.1", listing)
+        self.assertIn("(pending)", listing)
+        self.assertIn(f"/releases/{BETA}/", (site / "releases.md").read_text())
+        self.assertNotIn("202601.0", (site / "R-1110.001.html").read_text())
+        self.assertEqual(
+            read_json(site / "R-1110.001.json")["introduced_in"], "202601.0"
+        )
+        for view in (site, site / "releases" / BETA):
+            node = view / "frameworks/owasp_llm_2025/LLM01"
+            for page, ref in (
+                (node / "index.html", "owasp_llm_2025 / LLM01"),
+                (node / "R-1110.001.html", "owasp_llm_2025 / LLM01 / R-1110.001"),
+            ):
+                self.assertIn(
+                    f'data-copy="AI Risk Registry {BETA}, {ref} {GITHUB}"',
+                    page.read_text(),
+                )
+            self.assertIn(
+                f'data-copy="riskregistry:R-1110.001@{BETA} {GITHUB}"',
+                (view / "R-1110.001.html").read_text(),
+            )
         self.assertIn("Beta " + BETA, (site / "index.html").read_text())
         self.assertIn(GITHUB, (site / "R-1110.001.html").read_text())
         self.assertIn(GITHUB, (site / "use/index.html").read_text())
@@ -337,6 +365,7 @@ class Publication(unittest.TestCase):
         root = self.root / "data" / "202612.0"
         root.parent.mkdir()
         make_release(root)
+        make_index(root)
         lookup = Lookup(self.root, "202612.0", "https://registry.test")
         largest = check_lookup_sizes(lookup)
         self.assertGreater(largest, 0)

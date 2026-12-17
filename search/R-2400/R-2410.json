@@ -1,0 +1,101 @@
+{
+  "R-2410": {
+    "synonyms": [
+      "lack of transparency",
+      "black box AI",
+      "limited auditability",
+      "explainability gaps"
+    ],
+    "phrases": [
+      "can't tell how the AI works",
+      "hard to reconstruct what the agent did"
+    ]
+  },
+  "R-2410.001": {
+    "synonyms": [
+      "inaccessible rationale",
+      "hidden decision reasons",
+      "explanation access gap"
+    ],
+    "phrases": [
+      "reviewer can't see why the AI declined a request",
+      "system generated reasons but hid them from auditors"
+    ]
+  },
+  "R-2410.002": {
+    "synonyms": [
+      "black box model",
+      "mechanistic interpretability gap",
+      "opaque internals"
+    ],
+    "phrases": [
+      "engineers cannot inspect how the model works",
+      "internal computations are impossible to interpret"
+    ]
+  },
+  "R-2410.003": {
+    "synonyms": [
+      "explainability failure",
+      "unfaithful explanations",
+      "XAI limitations"
+    ],
+    "phrases": [
+      "AI can't explain its decision",
+      "stated reasons don't match the evidence used"
+    ]
+  },
+  "R-2410.004": {
+    "synonyms": [
+      "inaccessible training corpus",
+      "training data visibility gap"
+    ],
+    "phrases": [
+      "auditor can't check the training examples",
+      "source material needed to assess the output is unavailable"
+    ]
+  },
+  "R-2410.005": {
+    "synonyms": [
+      "uninterpretable results",
+      "unclear score meaning",
+      "incomprehensible explanations"
+    ],
+    "phrases": [
+      "nobody knows what the score means",
+      "report omitted units and reference ranges"
+    ]
+  },
+  "R-2410.006": {
+    "synonyms": [
+      "unclear user controls",
+      "operator confusion",
+      "ambiguous control state"
+    ],
+    "phrases": [
+      "operator can't tell which tools are enabled",
+      "team couldn't tell who had control at handoff"
+    ]
+  },
+  "R-2410.007": {
+    "synonyms": [
+      "agent observability gap",
+      "untraceable execution",
+      "opaque delegation"
+    ],
+    "phrases": [
+      "can't see what the agent is doing",
+      "logs don't show which subagent performed the action"
+    ]
+  },
+  "R-2410.008": {
+    "synonyms": [
+      "missing automatic logging",
+      "event capture gap",
+      "audit trail capability gap"
+    ],
+    "phrases": [
+      "system cannot log human approvals",
+      "even full logging misses model changes"
+    ]
+  }
+}

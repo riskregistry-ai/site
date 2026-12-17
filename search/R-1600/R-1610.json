@@ -1,0 +1,172 @@
+{
+  "R-1610": {
+    "synonyms": [
+      "harmful content generation",
+      "abusive AI use",
+      "content policy violations"
+    ],
+    "phrases": [
+      "user made a chatbot produce harmful material",
+      "AI used to target victims with abusive messages"
+    ]
+  },
+  "R-1610.001": {
+    "synonyms": [
+      "AI-generated malware",
+      "malicious code generation",
+      "cyberattack assistance"
+    ],
+    "phrases": [
+      "attacker used a chatbot to write malware",
+      "AI assistant helped produce exploit code"
+    ]
+  },
+  "R-1610.002": {
+    "synonyms": [
+      "AI phishing",
+      "spear phishing",
+      "social engineering attacks"
+    ],
+    "phrases": [
+      "scammer used AI to impersonate a manager",
+      "chatbot wrote convincing phishing emails"
+    ]
+  },
+  "R-1610.003": {
+    "synonyms": [
+      "child sexual abuse material",
+      "CSAM",
+      "AI-enabled child exploitation"
+    ],
+    "phrases": [
+      "AI was used to spread child abuse material",
+      "generated posts encouraged violence against children"
+    ]
+  },
+  "R-1610.004": {
+    "synonyms": [
+      "targeted harassment",
+      "cyberbullying",
+      "automated intimidation"
+    ],
+    "phrases": [
+      "someone used a bot to send repeated threats",
+      "AI generated abusive messages targeting one person"
+    ]
+  },
+  "R-1610.005": {
+    "synonyms": [
+      "hateful content",
+      "discriminatory abuse",
+      "identity-based hate"
+    ],
+    "phrases": [
+      "chatbot generated racist slurs on request",
+      "user prompted the model to attack a religious group"
+    ]
+  },
+  "R-1610.006": {
+    "synonyms": [
+      "terrorist propaganda",
+      "violent extremist material",
+      "extremist recruitment"
+    ],
+    "phrases": [
+      "group used AI to produce extremist propaganda",
+      "generated posts promoted terrorism"
+    ]
+  },
+  "R-1610.007": {
+    "synonyms": [
+      "incitement to violence",
+      "glorification of violence",
+      "violent content generation"
+    ],
+    "phrases": [
+      "AI posts urged people to attack someone",
+      "chatbot produced messages encouraging violence"
+    ]
+  },
+  "R-1610.008": {
+    "synonyms": [
+      "self-harm encouragement",
+      "suicide promotion",
+      "pro-eating disorder content"
+    ],
+    "phrases": [
+      "chatbot encouraged a user to hurt themselves",
+      "AI generated messages promoting disordered eating"
+    ]
+  },
+  "R-1610.009": {
+    "synonyms": [
+      "nonconsensual intimate imagery",
+      "NCII",
+      "sexual deepfakes",
+      "image-based sexual abuse"
+    ],
+    "phrases": [
+      "someone made a fake intimate image of me",
+      "my face was used in a sexual video without consent"
+    ]
+  },
+  "R-1610.010": {
+    "synonyms": [
+      "automated spam",
+      "mass phishing",
+      "AI scam campaigns"
+    ],
+    "phrases": [
+      "bots sent thousands of scam messages",
+      "AI flooded inboxes with fake offers"
+    ]
+  },
+  "R-1610.011": {
+    "synonyms": [
+      "criminal misuse",
+      "fraud facilitation",
+      "illicit activity assistance"
+    ],
+    "phrases": [
+      "AI helped someone commit benefits fraud",
+      "chatbot assisted a counterfeit goods operation"
+    ]
+  },
+  "R-1610.012": {
+    "synonyms": [
+      "animal abuse promotion",
+      "animal cruelty content"
+    ],
+    "phrases": [
+      "AI generated posts encouraging harm to animals",
+      "chatbot promoted animal abuse"
+    ]
+  },
+  "R-1610.013": {
+    "synonyms": [
+      "deepfake generation",
+      "voice cloning",
+      "synthetic impersonation",
+      "document forgery",
+      "deepfake",
+      "deepfakes",
+      "deep fake"
+    ],
+    "phrases": [
+      "someone cloned my voice to impersonate me",
+      "fake video showed me saying something I never said",
+      "AI generated a forged official document"
+    ]
+  },
+  "R-1610.014": {
+    "synonyms": [
+      "unsolicited explicit messages",
+      "cyberflashing",
+      "unwanted sexual material"
+    ],
+    "phrases": [
+      "bot sent me sexual images I never requested",
+      "assistant delivered explicit material without permission"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "R-3110": {
+    "synonyms": [
+      "data subject rights",
+      "privacy compliance",
+      "personal data protection"
+    ],
+    "phrases": [
+      "AI used my personal information without permission",
+      "how to get my data removed from AI"
+    ]
+  },
+  "R-3110.001": {
+    "synonyms": [
+      "unlawful chat logging",
+      "unauthorized prompt recording"
+    ],
+    "phrases": [
+      "chatbot logged personal details without consent",
+      "we recorded private chats without a legal basis"
+    ]
+  },
+  "R-3110.002": {
+    "synonyms": [
+      "machine unlearning",
+      "model weight erasure",
+      "right to be forgotten"
+    ],
+    "phrases": [
+      "model still remembers me after deletion",
+      "deleted personal data can be recovered from model weights"
+    ]
+  },
+  "R-3110.003": {
+    "synonyms": [
+      "erasure transparency gap",
+      "data use disclosure for deletion"
+    ],
+    "phrases": [
+      "can't tell whether the model used my data",
+      "no way to find my records for deletion"
+    ]
+  },
+  "R-3110.004": {
+    "synonyms": [
+      "retention period breach",
+      "overdue data deletion",
+      "storage limitation"
+    ],
+    "phrases": [
+      "old chatbot logs kept past the deadline",
+      "personal records still stored after erasure request"
+    ]
+  },
+  "R-3110.005": {
+    "synonyms": [
+      "inadequate personal data safeguards",
+      "PII protection failure"
+    ],
+    "phrases": [
+      "training records stored without encryption",
+      "evaluation data left accessible to everyone"
+    ]
+  },
+  "R-3110.006": {
+    "synonyms": [
+      "unauthorized personal data training",
+      "training consent violation"
+    ],
+    "phrases": [
+      "my private messages were used to train AI",
+      "model trained on customer data without permission"
+    ]
+  },
+  "R-3110.007": {
+    "synonyms": [
+      "purpose limitation breach",
+      "unlawful secondary processing",
+      "unauthorized profiling"
+    ],
+    "phrases": [
+      "personal data reused to test a model without consent",
+      "company sold my AI assessment for a different purpose"
+    ]
+  },
+  "R-3110.008": {
+    "synonyms": [
+      "vector store erasure",
+      "embedding retention breach"
+    ],
+    "phrases": [
+      "deleted personal data still in vector database",
+      "embeddings still identify me after deletion"
+    ]
+  },
+  "R-3110.009": {
+    "synonyms": [
+      "data subject request channel",
+      "DSAR access failure",
+      "missing privacy opt-out"
+    ],
+    "phrases": [
+      "no way to opt out of AI training",
+      "can't correct the data used in my decision",
+      "nowhere to request deletion of my data"
+    ]
+  }
+}

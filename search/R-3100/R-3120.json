@@ -1,0 +1,24 @@
+{
+  "R-3120": {
+    "synonyms": [
+      "data sovereignty",
+      "international data transfer rules",
+      "data residency"
+    ],
+    "phrases": [
+      "AI processing outside approved territory",
+      "our data left the country"
+    ]
+  },
+  "R-3120.001": {
+    "synonyms": [
+      "unauthorized international transfer",
+      "data localization violation",
+      "missing transfer safeguards"
+    ],
+    "phrases": [
+      "chat logs sent overseas without approval",
+      "AI provider moved personal data outside the permitted region"
+    ]
+  }
+}

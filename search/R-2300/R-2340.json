@@ -1,0 +1,23 @@
+{
+  "R-2340": {
+    "synonyms": [
+      "context augmentation drift",
+      "RAG behavior regression"
+    ],
+    "phrases": [
+      "answers changed when retrieval was enabled",
+      "adding context changed the model's behavior"
+    ]
+  },
+  "R-2340.001": {
+    "synonyms": [
+      "retrieval side effects",
+      "RAG tone shift",
+      "context induced miscalibration"
+    ],
+    "phrases": [
+      "chatbot became less empathetic with retrieved documents",
+      "retrieval made answers sound overly certain"
+    ]
+  }
+}

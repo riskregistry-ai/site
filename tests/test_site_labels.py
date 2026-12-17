@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from test_site import digest, make_release
+from test_site import SEARCH, digest, make_release
 
 from rrsite.build import build
 from rrsite.catalog import node_label, read_json
@@ -70,6 +70,7 @@ class TestFrameworkViews(unittest.TestCase):
         build(
             SimpleNamespace(
                 release=release,
+                search_dir=SEARCH,
                 manifest_sha256=digest(manifest),
                 output=site,
                 history=None,

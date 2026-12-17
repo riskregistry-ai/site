@@ -1,0 +1,55 @@
+{
+  "R-3130": {
+    "synonyms": [
+      "AI market access",
+      "regulatory conformity",
+      "prelaunch compliance"
+    ],
+    "phrases": [
+      "product released without regulatory clearance",
+      "missing paperwork before trial"
+    ]
+  },
+  "R-3130.001": {
+    "synonyms": [
+      "conformity assessment failure",
+      "unregistered AI system",
+      "missing CE marking"
+    ],
+    "phrases": [
+      "we launched without classifying the system",
+      "the model registration expired",
+      "technical file never updated after a major change"
+    ]
+  },
+  "R-3130.002": {
+    "synonyms": [
+      "supplier conformity verification",
+      "importer due diligence"
+    ],
+    "phrases": [
+      "distributor skipped certificate checks",
+      "we never verified the supplier's declaration of conformity"
+    ]
+  },
+  "R-3130.003": {
+    "synonyms": [
+      "authorized representative mandate",
+      "local regulatory agent"
+    ],
+    "phrases": [
+      "no local representative for foreign AI provider",
+      "representative lacked authority to act"
+    ]
+  },
+  "R-3130.004": {
+    "synonyms": [
+      "unauthorized field trial",
+      "real-world testing permit breach"
+    ],
+    "phrases": [
+      "trial continued after approval expired",
+      "real users tested the system without regulator approval"
+    ]
+  }
+}

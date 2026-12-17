@@ -1,0 +1,23 @@
+{
+  "R-3360": {
+    "synonyms": [
+      "model recovery planning",
+      "rollback readiness"
+    ],
+    "phrases": [
+      "we can't restore the AI system",
+      "no way back after a bad model update"
+    ]
+  },
+  "R-3360.001": {
+    "synonyms": [
+      "failed model rollback",
+      "missing recovery checkpoint",
+      "unrecoverable model state"
+    ],
+    "phrases": [
+      "no clean checkpoint to restore",
+      "can't roll back to the last working configuration"
+    ]
+  }
+}

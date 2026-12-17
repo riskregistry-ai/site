@@ -1,0 +1,25 @@
+{
+  "R-2830": {
+    "synonyms": [
+      "insecure communications",
+      "channel confidentiality failure",
+      "insecure inter-agent communication"
+    ],
+    "phrases": [
+      "outsiders can read messages between agents",
+      "private content travels over an exposed connection"
+    ]
+  },
+  "R-2830.001": {
+    "synonyms": [
+      "unencrypted model traffic",
+      "cleartext inference requests",
+      "insecure inter-agent communication"
+    ],
+    "phrases": [
+      "prompts sent over plain HTTP",
+      "network traffic revealed tool calls",
+      "agent messages readable in transit"
+    ]
+  }
+}

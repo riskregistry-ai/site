@@ -1,0 +1,56 @@
+{
+  "R-3190": {
+    "synonyms": [
+      "stakeholder participation rights",
+      "procedural fairness",
+      "affected person safeguards"
+    ],
+    "phrases": [
+      "AI introduced without consulting us",
+      "no say in automated decisions"
+    ]
+  },
+  "R-3190.001": {
+    "synonyms": [
+      "worker consultation failure",
+      "missing advance notice",
+      "works council consultation"
+    ],
+    "phrases": [
+      "staff learned about AI monitoring after rollout",
+      "union was never consulted about the new system"
+    ]
+  },
+  "R-3190.002": {
+    "synonyms": [
+      "algorithmic recourse",
+      "right to contest automated decisions",
+      "missing appeals process"
+    ],
+    "phrases": [
+      "can't appeal the AI decision",
+      "nobody will review my automated rejection"
+    ]
+  },
+  "R-3190.003": {
+    "synonyms": [
+      "right to explanation",
+      "missing adverse decision reasons"
+    ],
+    "phrases": [
+      "no one explained why AI rejected me",
+      "can't find out what data led to the decision"
+    ]
+  },
+  "R-3190.004": {
+    "synonyms": [
+      "missing informed consent",
+      "trial participant protections",
+      "withdrawal rights"
+    ],
+    "phrases": [
+      "enrolled in an AI trial without consent",
+      "participants penalized for leaving the study"
+    ]
+  }
+}

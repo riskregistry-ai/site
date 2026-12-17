@@ -1,0 +1,58 @@
+{
+  "R-2570": {
+    "synonyms": [
+      "unsafe recovery",
+      "intervention failure",
+      "missing operator safeguards"
+    ],
+    "phrases": [
+      "operator can't regain control",
+      "system becomes unsafe when a safeguard fails"
+    ]
+  },
+  "R-2570.001": {
+    "synonyms": [
+      "fail open behavior",
+      "unsafe default state",
+      "monitor outage exposure"
+    ],
+    "phrases": [
+      "system approved requests when the guardrail timed out",
+      "training continued after the monitor went offline"
+    ]
+  },
+  "R-2570.002": {
+    "synonyms": [
+      "missing kill switch",
+      "ineffective emergency stop",
+      "no independent pause"
+    ],
+    "phrases": [
+      "operator couldn't stop the agent",
+      "pause button left background tasks running",
+      "we shut down the agent but it kept working"
+    ]
+  },
+  "R-2570.003": {
+    "synonyms": [
+      "missing privilege revocation",
+      "failed containment after anomaly",
+      "continued trust after alert"
+    ],
+    "phrases": [
+      "agent still had access after a security alert",
+      "system continued accepting output flagged as suspicious"
+    ]
+  },
+  "R-2570.004": {
+    "synonyms": [
+      "missing rollback",
+      "irreversible agent actions",
+      "ineffective undo"
+    ],
+    "phrases": [
+      "can't undo changes the agent made",
+      "reversal left some completed actions in effect"
+    ]
+  }
+}

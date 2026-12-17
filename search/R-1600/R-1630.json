@@ -1,0 +1,24 @@
+{
+  "R-1630": {
+    "synonyms": [
+      "AI-enabled surveillance",
+      "intrusive monitoring",
+      "unauthorized tracking"
+    ],
+    "phrases": [
+      "AI used to spy on people without permission",
+      "automated monitoring of a crowd"
+    ]
+  },
+  "R-1630.001": {
+    "synonyms": [
+      "mass surveillance",
+      "biometric tracking",
+      "unauthorized profiling"
+    ],
+    "phrases": [
+      "facial recognition tracked protesters without authorization",
+      "someone used AI to follow my movements without consent"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "R-4750": {
+    "synonyms": [
+      "global catastrophic risk",
+      "AI extinction risk"
+    ],
+    "phrases": [
+      "advanced AI could threaten humanity",
+      "people lose control of civilization to AI"
+    ]
+  },
+  "R-4750.001": {
+    "synonyms": [
+      "existential risk",
+      "AGI misalignment",
+      "catastrophic loss of control"
+    ],
+    "phrases": [
+      "misaligned superintelligence could cause human extinction",
+      "advanced AI could permanently take control from humanity"
+    ]
+  }
+}

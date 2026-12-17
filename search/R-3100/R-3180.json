@@ -1,0 +1,95 @@
+{
+  "R-3180": {
+    "synonyms": [
+      "AI licensing compliance",
+      "intellectual property obligations",
+      "contract restrictions"
+    ],
+    "phrases": [
+      "we used AI material without rights",
+      "vendor breached terms for customer content"
+    ]
+  },
+  "R-3180.001": {
+    "synonyms": [
+      "training data copyright infringement",
+      "unlicensed training corpus"
+    ],
+    "phrases": [
+      "model trained on copyrighted books without permission",
+      "fine tuning used unlicensed images"
+    ]
+  },
+  "R-3180.002": {
+    "synonyms": [
+      "unlicensed retrieval content",
+      "RAG copyright infringement"
+    ],
+    "phrases": [
+      "assistant pulled articles into its context without a license",
+      "retrieval system used protected content without permission"
+    ]
+  },
+  "R-3180.003": {
+    "synonyms": [
+      "output license breach",
+      "restricted generated content reuse"
+    ],
+    "phrases": [
+      "we resold outputs against the terms",
+      "generated content redistributed without permission"
+    ]
+  },
+  "R-3180.004": {
+    "synonyms": [
+      "model license violation",
+      "acceptable use policy breach",
+      "model redistribution restrictions"
+    ],
+    "phrases": [
+      "noncommercial model used in a paid service",
+      "weights shared without required attribution"
+    ]
+  },
+  "R-3180.005": {
+    "synonyms": [
+      "customer confidentiality breach",
+      "unauthorized evaluator data reuse"
+    ],
+    "phrases": [
+      "vendor trained on customer prompts against contract",
+      "evaluation results shared with unauthorized parties"
+    ]
+  },
+  "R-3180.006": {
+    "synonyms": [
+      "zero data retention breach",
+      "contractual deletion failure"
+    ],
+    "phrases": [
+      "vendor kept prompts despite a no storage promise",
+      "test logs remained in backups past contract deadline"
+    ]
+  },
+  "R-3180.007": {
+    "synonyms": [
+      "training crawler noncompliance",
+      "text and data mining opt-out violation"
+    ],
+    "phrases": [
+      "crawler ignored copyright reservations",
+      "training data collected from known piracy sites"
+    ]
+  },
+  "R-3180.008": {
+    "synonyms": [
+      "right of publicity infringement",
+      "unlicensed digital replica",
+      "unauthorized endorsement"
+    ],
+    "phrases": [
+      "someone cloned my voice for an ad",
+      "company used my likeness in a fake endorsement without permission"
+    ]
+  }
+}

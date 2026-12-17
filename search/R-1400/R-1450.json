@@ -1,0 +1,178 @@
+{
+  "R-1450": {
+    "synonyms": [
+      "sensitive information disclosure",
+      "privacy inference",
+      "confidential data extraction"
+    ],
+    "phrases": [
+      "someone recovered private information from the assistant",
+      "confidential AI conversations leaked"
+    ]
+  },
+  "R-1450.001": {
+    "synonyms": [
+      "membership inference attack",
+      "training set membership detection",
+      "MIA"
+    ],
+    "phrases": [
+      "outsider learned who was in the training set",
+      "someone confirmed my records were used to train the model"
+    ]
+  },
+  "R-1450.002": {
+    "synonyms": [
+      "personal data memorization",
+      "PII extraction",
+      "model inversion"
+    ],
+    "phrases": [
+      "model repeated a real person's private training records",
+      "chatbot recited phone numbers from training data"
+    ]
+  },
+  "R-1450.003": {
+    "synonyms": [
+      "vector inversion",
+      "text embedding reconstruction",
+      "vector database leakage"
+    ],
+    "phrases": [
+      "private text recovered from embeddings",
+      "someone reconstructed source documents from vectors"
+    ]
+  },
+  "R-1450.004": {
+    "synonyms": [
+      "timing side channel",
+      "response length leakage",
+      "traffic analysis"
+    ],
+    "phrases": [
+      "response delays revealed private conversation details",
+      "message sizes gave away what the chatbot said"
+    ]
+  },
+  "R-1450.005": {
+    "synonyms": [
+      "RAG membership inference",
+      "knowledge base probing",
+      "context membership disclosure"
+    ],
+    "phrases": [
+      "someone discovered a confidential record was in the knowledge base",
+      "outsider confirmed a name appeared in chat history"
+    ]
+  },
+  "R-1450.006": {
+    "synonyms": [
+      "gradient leakage",
+      "gradient reconstruction",
+      "federated data reconstruction"
+    ],
+    "phrases": [
+      "private images recovered from training updates",
+      "model gradients exposed individual records"
+    ]
+  },
+  "R-1450.007": {
+    "synonyms": [
+      "memorized data extraction",
+      "training secret leakage",
+      "proprietary data regurgitation"
+    ],
+    "phrases": [
+      "chatbot repeated confidential source code from training",
+      "model disclosed private documents it memorized"
+    ]
+  },
+  "R-1450.008": {
+    "synonyms": [
+      "dataset property inference",
+      "aggregate attribute inference",
+      "training distribution leakage"
+    ],
+    "phrases": [
+      "model revealed the demographics of its training set",
+      "someone inferred private statistics about the training population"
+    ]
+  },
+  "R-1450.009": {
+    "synonyms": [
+      "log probability leakage",
+      "confidence score disclosure",
+      "activation leakage"
+    ],
+    "phrases": [
+      "token scores exposed confidential messages",
+      "private text reconstructed from model telemetry"
+    ]
+  },
+  "R-1450.010": {
+    "synonyms": [
+      "cross-tenant cache leakage",
+      "shared index inference",
+      "cache side channel"
+    ],
+    "phrases": [
+      "shared cache revealed another customer's prompts",
+      "search counts exposed another tenant's activity"
+    ]
+  },
+  "R-1450.011": {
+    "synonyms": [
+      "AI traffic interception",
+      "inter-agent eavesdropping",
+      "data interception in transit"
+    ],
+    "phrases": [
+      "someone read prompts in transit",
+      "private messages between agents were intercepted"
+    ]
+  },
+  "R-1450.012": {
+    "synonyms": [
+      "context exfiltration",
+      "confidential prompt disclosure",
+      "retrieved data leakage"
+    ],
+    "phrases": [
+      "user tricked chatbot into revealing private task data",
+      "assistant disclosed someone else's records from its context"
+    ]
+  },
+  "R-1450.013": {
+    "synonyms": [
+      "prompt inversion",
+      "input reconstruction",
+      "prompt recovery"
+    ],
+    "phrases": [
+      "someone worked out the confidential prompt from the answer",
+      "generated image exposed private details of the original request"
+    ]
+  },
+  "R-1450.014": {
+    "synonyms": [
+      "inference provider data harvesting",
+      "unauthorized prompt retention",
+      "AI proxy data collection"
+    ],
+    "phrases": [
+      "model provider secretly kept our prompts",
+      "AI reseller collected customer chats for its own use"
+    ]
+  },
+  "R-1450.015": {
+    "synonyms": [
+      "compromised tool data theft",
+      "third-party processor breach",
+      "downstream service compromise"
+    ],
+    "phrases": [
+      "hacked plugin collected private messages",
+      "attackers stole documents sent to an external AI service"
+    ]
+  }
+}

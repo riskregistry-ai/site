@@ -1,0 +1,35 @@
+{
+  "R-1220": {
+    "synonyms": [
+      "agent identity abuse",
+      "delegated identity attacks",
+      "agent authentication bypass"
+    ],
+    "phrases": [
+      "unauthorized agent joined a workflow",
+      "lost track of who requested an agent action"
+    ]
+  },
+  "R-1220.001": {
+    "synonyms": [
+      "rogue agent enrollment",
+      "unauthorized agent registration",
+      "agent infiltration"
+    ],
+    "phrases": [
+      "unknown bot joined the agent team",
+      "malicious assistant appeared in the workflow"
+    ]
+  },
+  "R-1220.002": {
+    "synonyms": [
+      "identity laundering",
+      "delegation attribution loss",
+      "principal masking"
+    ],
+    "phrases": [
+      "tool logs could not identify the original caller",
+      "agent handoff hid who requested the action"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "R-2330": {
+    "synonyms": [
+      "knowledge distillation failure",
+      "teacher student mismatch"
+    ],
+    "phrases": [
+      "student model behaves differently from its teacher",
+      "distillation lost important skills"
+    ]
+  },
+  "R-2330.001": {
+    "synonyms": [
+      "distillation regression",
+      "safety transfer failure",
+      "student model degradation"
+    ],
+    "phrases": [
+      "distilled model misses edge cases",
+      "student model ignores its teacher's safety boundaries"
+    ]
+  }
+}

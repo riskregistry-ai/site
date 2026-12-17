@@ -1,0 +1,24 @@
+{
+  "R-1550": {
+    "synonyms": [
+      "command and control",
+      "C2",
+      "remote agent control"
+    ],
+    "phrases": [
+      "attacker kept steering the AI remotely",
+      "agent served as a persistent command channel"
+    ]
+  },
+  "R-1550.001": {
+    "synonyms": [
+      "agent hijacking",
+      "sustained agent misuse",
+      "agent command channel"
+    ],
+    "phrases": [
+      "attacker took over a running agent for repeated tasks",
+      "intruder kept using the assistant's existing tools"
+    ]
+  }
+}

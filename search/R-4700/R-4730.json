@@ -1,0 +1,33 @@
+{
+  "R-4730": {
+    "synonyms": [
+      "critical AI dependence",
+      "shared infrastructure risk"
+    ],
+    "phrases": [
+      "essential work depends on one AI provider",
+      "AI failure affected several sectors"
+    ]
+  },
+  "R-4730.001": {
+    "synonyms": [
+      "unsupported service dependence",
+      "provider continuity risk"
+    ],
+    "phrases": [
+      "we rely on a free model that could disappear",
+      "critical workflow depends on a service with no support guarantee"
+    ]
+  },
+  "R-4730.002": {
+    "synonyms": [
+      "common mode failure",
+      "systemic model dependence",
+      "cascading failures"
+    ],
+    "phrases": [
+      "one provider outage disrupted multiple industries",
+      "shared model bug spread across critical services"
+    ]
+  }
+}

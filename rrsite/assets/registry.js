@@ -146,67 +146,75 @@
     return el;
   }
 
+  function reference(id, name, url) {
+    const link = node("a", null, "ref");
+    link.href = base + url;
+    link.append(node("span", id, "mono"), " " + name);
+    return link;
+  }
+
+  function showGroup(items, title, moreLabel) {
+    if (!items.length) return;
+    const section = node("section");
+    if (results.childElementCount) section.className = "space";
+    const label = message(title, { count: items.length });
+    const list = node("ol", null, "contents");
+    const more = node("button", moreLabel, "button");
+    more.type = "button";
+    section.append(node("h2", label), list, more);
+    results.append(section);
+    let cursor = 0;
+    function show() {
+      for (const item of items.slice(cursor, cursor + 30)) {
+        const li = node("li");
+        const heading = node("h3");
+        const link = reference(item.id, item.name, item.url);
+        heading.append(link, " ", node("span", item.kind, "chip"));
+        li.append(heading);
+        if (item.description) li.append(node("p", item.description));
+        if (item.pattern_id) {
+          const context = node("p", messages.pattern, "fine");
+          const id = item.pattern_id;
+          context.append(" ", reference(id, item.pattern, "/" + id));
+          li.append(context);
+        }
+        list.append(li);
+        cursor++;
+      }
+      more.hidden = cursor >= items.length;
+    }
+    more.addEventListener("click", show);
+    show();
+  }
+
+  async function loadIndex() {
+    const response = await fetch(base + "/search-index.json");
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (data.release !== version) throw Error();
+    return data;
+  }
+
   let index;
   let revision = 0;
   async function search(text, allowed, request) {
     count.textContent = messages.searching;
     results.replaceChildren();
     try {
-      index ||= fetch(base + "/search-index.json").then(async (response) => {
-        if (!response.ok) throw Error();
-        const data = await response.json();
-        if (data.release !== version) throw Error();
-        return data.records;
-      });
-      const records = await index;
+      index ||= Promise.all([import("./search.js"), loadIndex()]);
+      const [engine, data] = await index;
       if (request !== revision) return;
-      const words = text.split(/\s+/);
-      const hits = [];
-      for (const item of records) {
-        if (allowed && (item.kind !== "Risk" || !allowed.has(item.id)))
-          continue;
-        const name = item.name.toLowerCase();
-        const id = item.id.toLowerCase();
-        const haystack = [id, name, item.description, item.text]
-          .join(" ")
-          .toLowerCase();
-        if (!words.every((word) => haystack.includes(word))) continue;
-        const score =
-          (id === text ? 12 : id.startsWith(text) ? 8 : 0) +
-          (name === text ? 10 : name.includes(text) ? 6 : 0) +
-          (item.kind === "Risk" ? 2 : 0);
-        hits.push({ item, score });
-      }
-      hits.sort((a, b) => b.score - a.score);
-      count.textContent = message(hits.length === 1 ? "result" : "results", {
-        count: hits.length,
+      const { registry, frameworks } = engine.search(data, text, allowed);
+      const total = registry.length + frameworks.length;
+      count.textContent = message(total === 1 ? "result" : "results", {
+        count: total,
       });
-      if (!hits.length) {
+      if (!total) {
         results.append(node("p", messages.no_results, "notice"));
         return;
       }
-      const list = node("ol", null, "contents");
-      const more = node("button", messages.show_more, "button");
-      more.type = "button";
-      results.append(list, more);
-      let cursor = 0;
-      function show() {
-        for (const { item } of hits.slice(cursor, cursor + 30)) {
-          const li = node("li");
-          const heading = node("h3");
-          const link = node("a", null, "ref");
-          link.href = base + item.url;
-          link.append(node("span", item.id, "mono"), " " + item.name);
-          heading.append(link, " ", node("span", item.kind, "chip"));
-          li.append(heading);
-          if (item.description) li.append(node("p", item.description));
-          list.append(li);
-          cursor++;
-        }
-        more.hidden = cursor >= hits.length;
-      }
-      more.addEventListener("click", show);
-      show();
+      showGroup(registry, "registry_results", messages.more_registry);
+      showGroup(frameworks, "framework_results", messages.more_frameworks);
     } catch {
       index = null;
       if (request !== revision) return;

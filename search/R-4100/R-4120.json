@@ -1,0 +1,23 @@
+{
+  "R-4120": {
+    "synonyms": [
+      "reputation loss",
+      "loss of public confidence"
+    ],
+    "phrases": [
+      "AI ruined someone's reputation",
+      "customers lost trust after an AI incident"
+    ]
+  },
+  "R-4120.001": {
+    "synonyms": [
+      "AI defamation",
+      "brand damage",
+      "reputational injury"
+    ],
+    "phrases": [
+      "chatbot falsely accused me of a crime",
+      "fake AI story damaged our company's good name"
+    ]
+  }
+}

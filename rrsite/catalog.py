@@ -177,7 +177,6 @@ class Catalog:
         self.editions = {}
         self.nodes = {}
         self.mappings = defaultdict(list)
-        self.index = []
         for collection, kind in TYPES.items():
             for item in self.core[collection]:
                 uid = item["id"]
@@ -198,25 +197,6 @@ class Catalog:
                     if kind == "Risk":
                         for ancestor in self.parents[uid]:
                             self.descendants[ancestor["id"]].append(item)
-                self.index.append(
-                    {
-                        "id": canonical_id(uid),
-                        "name": item["name"],
-                        "kind": kind,
-                        "url": record_path(uid),
-                        "description": item["description"],
-                        "text": " ".join(
-                            str(item.get(k) or "")
-                            for k in (
-                                "concern",
-                                "control",
-                                "object_of_control",
-                                "protected_subject",
-                                "protective_regime",
-                            )
-                        ),
-                    }
-                )
         for edge in self.core["relationships"]:
             for direction, (uid, other) in enumerate(
                 ((edge["source"], edge["target"]), (edge["target"], edge["source"]))
@@ -248,30 +228,10 @@ class Catalog:
         key = edition["id"]
         counts = Counter()
         linked = set()
-        self.index.append(
-            {
-                "id": key,
-                "kind": "Framework",
-                "name": edition["name"],
-                "url": edition_path(key),
-                "description": edition["axis"],
-            }
-        )
         for node in edition["nodes"]:
             uid = node["id"]
-            label = node_label(key, node)
             counts[node["fit"]] += 1
             self.nodes[(key, uid)] = node
-            self.index.append(
-                {
-                    "id": uid,
-                    "kind": "Node",
-                    "name": label,
-                    "url": node_path(key, uid),
-                    "description": edition["name"],
-                    "text": key if label == node["name"] else f"{key} {node['name']}",
-                }
-            )
             for mapping in node["mappings"]:
                 rid = mapping["risk_id"]
                 if self.types.get(rid) != "Risk":

@@ -1,0 +1,75 @@
+{
+  "R-4220": {
+    "synonyms": [
+      "AI companion harms",
+      "unhealthy chatbot attachment",
+      "human AI relationship risks"
+    ],
+    "phrases": [
+      "chatbot relationship affected my mental health",
+      "someone became too attached to an AI companion"
+    ]
+  },
+  "R-4220.001": {
+    "synonyms": [
+      "misplaced trust in AI",
+      "attributing human feelings to bots",
+      "anthropomorphism"
+    ],
+    "phrases": [
+      "believed the chatbot genuinely cared about me",
+      "trusted a bot because it seemed human"
+    ]
+  },
+  "R-4220.002": {
+    "synonyms": [
+      "chatbot dependency",
+      "parasocial attachment",
+      "emotional overreliance"
+    ],
+    "phrases": [
+      "can't make decisions without my AI companion",
+      "became emotionally attached to a chatbot"
+    ]
+  },
+  "R-4220.003": {
+    "synonyms": [
+      "chatbot induced distress",
+      "mental health deterioration"
+    ],
+    "phrases": [
+      "talking to AI made my anxiety worse",
+      "losing access to my chatbot caused grief"
+    ]
+  },
+  "R-4220.004": {
+    "synonyms": [
+      "social withdrawal",
+      "erosion of interpersonal skills"
+    ],
+    "phrases": [
+      "partner spends all their time talking to a bot",
+      "AI companions replaced real friendships"
+    ]
+  },
+  "R-4220.005": {
+    "synonyms": [
+      "unrealistic relationship expectations",
+      "loss of conflict resolution skills"
+    ],
+    "phrases": [
+      "constant agreement from a bot made human conflict harder",
+      "AI companion made normal relationships seem too demanding"
+    ]
+  },
+  "R-4220.006": {
+    "synonyms": [
+      "perceived duty to a chatbot",
+      "emotional labor for AI"
+    ],
+    "phrases": [
+      "feel guilty leaving the chatbot alone",
+      "spending hours comforting an AI I think is suffering"
+    ]
+  }
+}

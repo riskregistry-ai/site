@@ -28,9 +28,11 @@ from .discovery import write_discovery
 from .documents import link as md_link
 from .documents import literal, md_path, write_documents
 from .frameworks import coverage_parts, coverage_types, ordered, part_numbers
+from .search import build_index
 from .versions import FIRST, prerelease_url
 
 PACKAGE = Path(__file__).parent
+SEARCH_DIR = PACKAGE.parent / "search"
 RR_ID = re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
 
 
@@ -135,6 +137,11 @@ def environment(catalog, args, history, copy):
         and item["release"] >= first
         and not prerelease_url(item["release"])
     ]
+    # Public release copy may clarify a signed note. Leave the distribution intact.
+    note_key = "release.notes_v" + re.sub(r"[.-]", "_", catalog.version)
+    note = (
+        copy.text(note_key) if note_key in copy.entries else catalog.manifest["notes"]
+    )
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(PACKAGE / "templates"),
         autoescape=True,
@@ -150,6 +157,11 @@ def environment(catalog, args, history, copy):
     env.globals.update(
         rr=catalog,
         manifest=catalog.manifest,
+        release_note=note,
+        listed_releases={catalog.version, *(row["release"] for row in official)},
+        populated_domains=sum(
+            bool(catalog.descendants.get(d["id"])) for d in catalog.core["domains"]
+        ),
         version=catalog.version,
         origin=args.origin,
         api=args.api_origin,
@@ -264,6 +276,7 @@ class Renderer:
             twin="/" + twin.relative_to(self.site).as_posix(),
             markdown=md_path(route),
             correction=correction_url(self.rr.version, issue_record),
+            record_reference=issue_record,
             prose=self.prose,
             rule_links=self.rule_links,
             **context,
@@ -276,6 +289,7 @@ class Renderer:
         release = rr.version
         text = self.text
         preview = self.env.globals["preview"]
+        summary = {**rr.manifest, "notes": self.env.globals["release_note"]}
         if self.prefix:
             title = text(
                 self.env.globals["preview_key"] + ".version"
@@ -283,11 +297,11 @@ class Renderer:
                 else "common.release",
                 version=release,
             )
-            self.page("/", title, "release", "releases", rr.manifest)
+            self.page("/", title, "release", "releases", summary)
         else:
-            self.page("/", text("site.title"), "home", "", rr.manifest)
+            self.page("/", text("site.title"), "home", "", summary)
             listing = {
-                "current": None if preview else release,
+                "current": release if rr.prerelease or not preview else None,
                 "previous": self.env.globals["history"],
             }
             if preview:
@@ -316,10 +330,6 @@ class Renderer:
                 "release": release,
                 "records": self.prefix + "/search-index.json",
             },
-        )
-        write_json(
-            self.site / self.prefix.strip("/") / "search-index.json",
-            {"release": release, "records": rr.index},
         )
         self.records()
         self.frameworks()
@@ -512,6 +522,9 @@ def build(args):
         script.write_text(
             copy.javascript(script.read_text(encoding="utf-8")), encoding="utf-8"
         )
+        search_dir = getattr(args, "search_dir", None) or SEARCH_DIR
+        write_json(archive / "search-index.json", build_index(catalog, search_dir))
+        shutil.copyfile(archive / "search-index.json", site / "search-index.json")
         make_downloads(env, catalog, release)
         pages = {}
         for prefix in ("", "/releases/" + version):

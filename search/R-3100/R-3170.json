@@ -1,0 +1,23 @@
+{
+  "R-3170": {
+    "synonyms": [
+      "AI negligence exposure",
+      "standard of care"
+    ],
+    "phrases": [
+      "provider failed to take reasonable precautions",
+      "company fell short of its legal duty"
+    ]
+  },
+  "R-3170.001": {
+    "synonyms": [
+      "breach of duty",
+      "negligent deployment",
+      "failure of reasonable care"
+    ],
+    "phrases": [
+      "developer skipped required precautions for downstream use",
+      "operator ignored the applicable safety standard"
+    ]
+  }
+}

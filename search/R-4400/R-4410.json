@@ -1,0 +1,44 @@
+{
+  "R-4410": {
+    "synonyms": [
+      "real world safety incidents",
+      "physical AI hazards"
+    ],
+    "phrases": [
+      "AI caused an accident",
+      "automated equipment put people in danger"
+    ]
+  },
+  "R-4410.001": {
+    "synonyms": [
+      "autonomous weapons harm",
+      "loss of human control over lethal force"
+    ],
+    "phrases": [
+      "AI chose a target without human judgment",
+      "automated targeting harmed civilians"
+    ]
+  },
+  "R-4410.002": {
+    "synonyms": [
+      "physical injury",
+      "patient safety incident",
+      "bodily harm"
+    ],
+    "phrases": [
+      "robot injured a worker",
+      "faulty AI recommendation harmed a patient"
+    ]
+  },
+  "R-4410.003": {
+    "synonyms": [
+      "equipment damage",
+      "infrastructure destruction",
+      "physical asset loss"
+    ],
+    "phrases": [
+      "AI controller damaged factory machinery",
+      "automated vehicle crashed into a building"
+    ]
+  }
+}

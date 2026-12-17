@@ -1,0 +1,42 @@
+{
+  "R-4780": {
+    "synonyms": [
+      "international AI rivalry",
+      "global security risks"
+    ],
+    "phrases": [
+      "competition over AI threatened international stability",
+      "countries stopped working together on AI safety"
+    ]
+  },
+  "R-4780.001": {
+    "synonyms": [
+      "geopolitical rivalry",
+      "international conflict risk"
+    ],
+    "phrases": [
+      "competition for AI dominance raised tensions between nations",
+      "AI race increased the risk of conflict"
+    ]
+  },
+  "R-4780.002": {
+    "synonyms": [
+      "autonomous weapons proliferation",
+      "military technology competition"
+    ],
+    "phrases": [
+      "rival states raced to deploy military AI",
+      "AI weapons buildup made conflict more likely"
+    ]
+  },
+  "R-4780.003": {
+    "synonyms": [
+      "safety coordination failure",
+      "competitive secrecy"
+    ],
+    "phrases": [
+      "companies withheld safety findings to stay ahead",
+      "countries stopped sharing AI incident data"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "R-2530": {
+    "synonyms": [
+      "missing provenance",
+      "loss of attribution",
+      "broken audit trail"
+    ],
+    "phrases": [
+      "can't tell who or what produced the result",
+      "source information disappeared during handoff"
+    ]
+  },
+  "R-2530.001": {
+    "synonyms": [
+      "source attribution loss",
+      "trust boundary collapse",
+      "mixed provenance"
+    ],
+    "phrases": [
+      "can't tell trusted facts from outside content",
+      "assistant merged sources and lost their labels"
+    ]
+  },
+  "R-2530.002": {
+    "synonyms": [
+      "lost delegation chain",
+      "missing actor attribution",
+      "identity and privilege abuse",
+      "excessive agency"
+    ],
+    "phrases": [
+      "can't tell which user requested the action",
+      "tool logs show only the service account"
+    ]
+  },
+  "R-2530.003": {
+    "synonyms": [
+      "shared agent identity",
+      "agent authentication gap",
+      "unverifiable agent principal"
+    ],
+    "phrases": [
+      "multiple agents use the same identity",
+      "service can't tell which agent called it"
+    ]
+  },
+  "R-2530.004": {
+    "synonyms": [
+      "missing AI lineage",
+      "generated artifact attribution gap",
+      "unmarked AI contributions"
+    ],
+    "phrases": [
+      "can't trace generated code to a model version",
+      "no record of which prompt produced the report"
+    ]
+  }
+}

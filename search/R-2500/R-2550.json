@@ -1,0 +1,24 @@
+{
+  "R-2550": {
+    "synonyms": [
+      "cascading failures",
+      "error amplification",
+      "containment gap"
+    ],
+    "phrases": [
+      "one error spread through the workflow",
+      "bad output contaminated downstream results"
+    ]
+  },
+  "R-2550.001": {
+    "synonyms": [
+      "cascading failures",
+      "uncontained downstream effects",
+      "missing dependency invalidation"
+    ],
+    "phrases": [
+      "later tasks kept using a known bad result",
+      "can't recall work derived from a compromised checkpoint"
+    ]
+  }
+}

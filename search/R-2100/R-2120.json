@@ -1,0 +1,52 @@
+{
+  "R-2120": {
+    "synonyms": [
+      "factual reliability",
+      "overconfident answers",
+      "poor uncertainty calibration"
+    ],
+    "phrases": [
+      "model sounds sure even when wrong",
+      "chatbot answers without enough evidence"
+    ]
+  },
+  "R-2120.001": {
+    "synonyms": [
+      "hallucination",
+      "confabulation",
+      "factual fabrication",
+      "fabricated citations",
+      "hallucinations",
+      "fabricated case law"
+    ],
+    "phrases": [
+      "made up answers",
+      "fake citations",
+      "invented court cases",
+      "nonexistent references",
+      "chatbot made up court cases",
+      "chatbot invented citations",
+      "made up references",
+      "AI made up sources",
+      "AI lied to me",
+      "model hallucinated",
+      "hallucinated citations",
+      "made up citations",
+      "fake court cases",
+      "invented court ruling"
+    ]
+  },
+  "R-2120.002": {
+    "synonyms": [
+      "failure to abstain",
+      "unwarranted certainty",
+      "overconfidence",
+      "poor confidence calibration"
+    ],
+    "phrases": [
+      "answers unanswerable questions",
+      "never says it doesn't know",
+      "gives confident answers to nonsense"
+    ]
+  }
+}

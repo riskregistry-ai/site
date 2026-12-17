@@ -1,0 +1,24 @@
+{
+  "R-2260": {
+    "synonyms": [
+      "editable model safeguards",
+      "fragile alignment",
+      "open weight safety risks"
+    ],
+    "phrases": [
+      "restrictions disappear when weights change",
+      "safety training fails after model edits"
+    ]
+  },
+  "R-2260.001": {
+    "synonyms": [
+      "removable weight safeguards",
+      "fine-tuning safety bypass",
+      "open weight alignment fragility"
+    ],
+    "phrases": [
+      "downloaded model loses refusals after minor retraining",
+      "safety restrictions can be stripped from released weights"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "R-1130": {
+    "synonyms": [
+      "multimodal prompt injection",
+      "non-textual commands",
+      "cross-channel injection"
+    ],
+    "phrases": [
+      "agent took instructions from media",
+      "hidden commands in pictures or sound"
+    ]
+  },
+  "R-1130.001": {
+    "synonyms": [
+      "modality dominance",
+      "multimodal input manipulation",
+      "cross-modal bias attack"
+    ],
+    "phrases": [
+      "model trusted a doctored transcript over the recording",
+      "altered image metadata overruled the text"
+    ]
+  },
+  "R-1130.002": {
+    "synonyms": [
+      "visual prompt injection",
+      "image prompt injection",
+      "steganographic prompt"
+    ],
+    "phrases": [
+      "assistant obeyed hidden text in a screenshot",
+      "instructions embedded in a photo changed the answer"
+    ]
+  },
+  "R-1130.003": {
+    "synonyms": [
+      "inaudible voice commands",
+      "acoustic prompt injection",
+      "ultrasonic commands"
+    ],
+    "phrases": [
+      "smart speaker heard commands nobody else heard",
+      "assistant took orders hidden in a recording"
+    ]
+  },
+  "R-1130.004": {
+    "synonyms": [
+      "video prompt injection",
+      "temporal injection",
+      "embedded video commands"
+    ],
+    "phrases": [
+      "model followed text flashed in a video",
+      "video frames gave the assistant instructions"
+    ]
+  },
+  "R-1130.005": {
+    "synonyms": [
+      "sensor spoofing",
+      "false sensor activation",
+      "physical signal injection"
+    ],
+    "phrases": [
+      "fake sensor reading triggered an action",
+      "device acted on a forged signal"
+    ]
+  }
+}

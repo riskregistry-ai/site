@@ -1,0 +1,95 @@
+{
+  "R-4760": {
+    "synonyms": [
+      "institutional erosion",
+      "legal accountability failures",
+      "weakening rule of law"
+    ],
+    "phrases": [
+      "existing institutions failed to protect people from AI",
+      "unclear legal responsibility for AI damage"
+    ]
+  },
+  "R-4760.001": {
+    "synonyms": [
+      "liability gap",
+      "uncertain civil responsibility"
+    ],
+    "phrases": [
+      "nobody knows who is legally liable for AI harm",
+      "victim can't get compensation because responsibility is unclear"
+    ]
+  },
+  "R-4760.002": {
+    "synonyms": [
+      "regulatory vacuum",
+      "obsolete legal protections"
+    ],
+    "phrases": [
+      "AI advanced faster than the law",
+      "no enforceable remedy for a new AI practice"
+    ]
+  },
+  "R-4760.003": {
+    "synonyms": [
+      "international enforcement gap",
+      "treaty erosion"
+    ],
+    "phrases": [
+      "countries can't enforce existing treaties against AI activity",
+      "cross border AI use undermines international protections"
+    ]
+  },
+  "R-4760.004": {
+    "synonyms": [
+      "fragmented regulatory jurisdiction",
+      "cross sector supervision gap"
+    ],
+    "phrases": [
+      "AI deployment fell between regulators",
+      "no agency had authority over the whole service"
+    ]
+  },
+  "R-4760.005": {
+    "synonyms": [
+      "supply chain accountability gap",
+      "diffusion of responsibility"
+    ],
+    "phrases": [
+      "provider and deployer keep blaming each other",
+      "no company takes responsibility for fixing ongoing harm"
+    ]
+  },
+  "R-4760.006": {
+    "synonyms": [
+      "erosion of democratic legitimacy",
+      "election interference",
+      "institutional capture"
+    ],
+    "phrases": [
+      "AI campaigns undermined election integrity",
+      "automated submissions overwhelmed public consultation"
+    ]
+  },
+  "R-4760.007": {
+    "synonyms": [
+      "AI copyright uncertainty",
+      "inventorship dispute",
+      "ownership of generated works"
+    ],
+    "phrases": [
+      "who owns the artwork made by AI",
+      "can't patent an invention attributed to a model"
+    ]
+  },
+  "R-4760.008": {
+    "synonyms": [
+      "investigative resource diversion",
+      "synthetic evidence overload"
+    ],
+    "phrases": [
+      "fake AI images wasted investigators' time",
+      "police struggled to find real victims among synthetic reports"
+    ]
+  }
+}

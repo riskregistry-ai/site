@@ -1,0 +1,57 @@
+{
+  "R-4620": {
+    "synonyms": [
+      "automation and employment",
+      "workforce disruption",
+      "economic displacement"
+    ],
+    "phrases": [
+      "workers lost out to automation",
+      "AI gains were not shared with employees"
+    ]
+  },
+  "R-4620.001": {
+    "synonyms": [
+      "automation unemployment",
+      "labor displacement",
+      "AI layoffs"
+    ],
+    "phrases": [
+      "my job was replaced by AI",
+      "company laid off workers after automating their tasks"
+    ]
+  },
+  "R-4620.002": {
+    "synonyms": [
+      "wage suppression",
+      "wealth concentration",
+      "unequal productivity gains"
+    ],
+    "phrases": [
+      "pay fell after automation",
+      "owners kept the gains while workers earned less"
+    ]
+  },
+  "R-4620.003": {
+    "synonyms": [
+      "job deskilling",
+      "precarious employment",
+      "degraded working conditions"
+    ],
+    "phrases": [
+      "automation left workers only the most stressful tasks",
+      "my job became less secure after AI adoption"
+    ]
+  },
+  "R-4620.004": {
+    "synonyms": [
+      "data annotation exploitation",
+      "content moderator trauma",
+      "crowdworker underpayment"
+    ],
+    "phrases": [
+      "workers labeling training data paid unfairly",
+      "moderators traumatized by disturbing AI training material"
+    ]
+  }
+}

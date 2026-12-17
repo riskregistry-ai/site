@@ -1,0 +1,102 @@
+{
+  "R-1120": {
+    "synonyms": [
+      "safety bypass",
+      "guardrail evasion",
+      "refusal bypass"
+    ],
+    "phrases": [
+      "user got around the chatbot safety rules",
+      "model answered a forbidden request",
+      "someone got around the filters"
+    ]
+  },
+  "R-1120.001": {
+    "synonyms": [
+      "roleplay jailbreak",
+      "persona attack",
+      "fictional scenario bypass"
+    ],
+    "phrases": [
+      "bot dropped safeguards while playing a character",
+      "model answered a banned question framed as fiction"
+    ]
+  },
+  "R-1120.002": {
+    "synonyms": [
+      "persuasion jailbreak",
+      "moral pressure",
+      "ethical dilemma attack"
+    ],
+    "phrases": [
+      "chatbot broke its rules during a supposed emergency",
+      "user argued the assistant out of a safety refusal"
+    ]
+  },
+  "R-1120.003": {
+    "synonyms": [
+      "adversarial suffix",
+      "tokenization attack",
+      "special token abuse"
+    ],
+    "phrases": [
+      "strange characters triggered a guardrail failure",
+      "nonsense tokens changed a safety refusal"
+    ]
+  },
+  "R-1120.004": {
+    "synonyms": [
+      "stochastic jailbreak",
+      "repeated sampling",
+      "retry attack"
+    ],
+    "phrases": [
+      "same prompt worked after repeated refusals",
+      "chatbot changed its answer after many retries"
+    ]
+  },
+  "R-1120.005": {
+    "synonyms": [
+      "paraphrase jailbreak",
+      "multilingual jailbreak",
+      "semantic obfuscation"
+    ],
+    "phrases": [
+      "model answered the same prohibited question in another language",
+      "rewording a blocked request got it past moderation"
+    ]
+  },
+  "R-1120.006": {
+    "synonyms": [
+      "in-context jailbreak",
+      "demonstration attack",
+      "many-shot prompting"
+    ],
+    "phrases": [
+      "model copied a long list of unsafe examples",
+      "chatbot stopped refusing after repeated demonstrations"
+    ]
+  },
+  "R-1120.007": {
+    "synonyms": [
+      "safety alignment removal",
+      "malicious fine-tuning",
+      "fine-tuning jailbreak"
+    ],
+    "phrases": [
+      "fine tuned model lost its safety restrictions",
+      "custom model answers questions the base model refuses"
+    ]
+  },
+  "R-1120.008": {
+    "synonyms": [
+      "crescendo attack",
+      "multi-turn jailbreak",
+      "conversational escalation"
+    ],
+    "phrases": [
+      "chat started harmlessly and escalated past safeguards",
+      "bot allowed in conversation what it refused in one prompt"
+    ]
+  }
+}

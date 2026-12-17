@@ -1,0 +1,23 @@
+{
+  "R-4420": {
+    "synonyms": [
+      "service outages",
+      "operational disruption"
+    ],
+    "phrases": [
+      "AI failure interrupted critical services",
+      "business stopped when the model went down"
+    ]
+  },
+  "R-4420.001": {
+    "synonyms": [
+      "downstream outage",
+      "critical service interruption",
+      "business continuity loss"
+    ],
+    "phrases": [
+      "hospital workflow stopped when AI failed",
+      "model outage brought down dependent services"
+    ]
+  }
+}

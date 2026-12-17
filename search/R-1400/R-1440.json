@@ -1,0 +1,118 @@
+{
+  "R-1440": {
+    "synonyms": [
+      "model reverse engineering",
+      "AI secret extraction",
+      "black box probing"
+    ],
+    "phrases": [
+      "someone recovered private details from model responses",
+      "chatbot revealed how the system works"
+    ]
+  },
+  "R-1440.001": {
+    "synonyms": [
+      "model cloning",
+      "model stealing",
+      "surrogate model training",
+      "black box extraction"
+    ],
+    "phrases": [
+      "competitor copied our model's behavior through API calls",
+      "someone trained a clone from our chatbot responses"
+    ]
+  },
+  "R-1440.002": {
+    "synonyms": [
+      "parameter extraction",
+      "weight recovery",
+      "architecture reconstruction"
+    ],
+    "phrases": [
+      "model weights were inferred from API responses",
+      "prediction outputs exposed the model architecture"
+    ]
+  },
+  "R-1440.003": {
+    "synonyms": [
+      "system prompt leakage",
+      "hidden prompt disclosure",
+      "hidden context exposure"
+    ],
+    "phrases": [
+      "chatbot revealed its system prompt",
+      "assistant printed its private instructions"
+    ]
+  },
+  "R-1440.004": {
+    "synonyms": [
+      "configuration disclosure",
+      "tool schema leakage",
+      "system enumeration",
+      "hidden context exposure"
+    ],
+    "phrases": [
+      "chatbot exposed its internal tool list",
+      "error message disclosed details of the AI infrastructure"
+    ]
+  },
+  "R-1440.005": {
+    "synonyms": [
+      "LLM fingerprinting",
+      "model identification",
+      "black box model detection"
+    ],
+    "phrases": [
+      "outsider identified the hidden model version",
+      "response patterns gave away which model we use"
+    ]
+  },
+  "R-1440.006": {
+    "synonyms": [
+      "credential extraction",
+      "API key disclosure",
+      "secret leakage",
+      "password leak"
+    ],
+    "phrases": [
+      "attacker tricked the chatbot into printing our API key",
+      "assistant revealed a password in its reply",
+      "agent returned an access token",
+      "chatbot printed the API key",
+      "chatbot leaked our API key"
+    ]
+  },
+  "R-1440.007": {
+    "synonyms": [
+      "integration credential leakage",
+      "connector secret exposure",
+      "authentication token disclosure"
+    ],
+    "phrases": [
+      "tool connection settings exposed an API key",
+      "agent integration leaked an access token"
+    ]
+  },
+  "R-1440.008": {
+    "synonyms": [
+      "fine-tuning signal leakage",
+      "evaluation score leakage",
+      "training loss oracle"
+    ],
+    "phrases": [
+      "fine tuning scores gave away model details",
+      "outsiders exploited per-example evaluation results"
+    ]
+  },
+  "R-1440.009": {
+    "synonyms": [
+      "hardware side-channel attack",
+      "model parameter leakage",
+      "physical model extraction"
+    ],
+    "phrases": [
+      "power measurements revealed model weights",
+      "hardware timing patterns exposed model architecture"
+    ]
+  }
+}

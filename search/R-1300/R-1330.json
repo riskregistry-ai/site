@@ -1,0 +1,47 @@
+{
+  "R-1330": {
+    "synonyms": [
+      "AI asset theft",
+      "model repository data theft",
+      "unauthorized artifact copying"
+    ],
+    "phrases": [
+      "private AI files copied from storage",
+      "insider stole artifacts from our model registry"
+    ]
+  },
+  "R-1330.001": {
+    "synonyms": [
+      "model theft",
+      "stolen weights",
+      "checkpoint theft",
+      "adapter theft"
+    ],
+    "phrases": [
+      "someone downloaded our private model weights",
+      "fine-tuned checkpoint leaked from a backup"
+    ]
+  },
+  "R-1330.002": {
+    "synonyms": [
+      "training data theft",
+      "dataset leak",
+      "fine-tuning data breach"
+    ],
+    "phrases": [
+      "training records were copied from private storage",
+      "insider took our fine tuning dataset"
+    ]
+  },
+  "R-1330.003": {
+    "synonyms": [
+      "agent configuration theft",
+      "system prompt file leak",
+      "AI configuration breach"
+    ],
+    "phrases": [
+      "private agent settings were copied from the repository",
+      "someone stole our stored prompts and tool definitions"
+    ]
+  }
+}

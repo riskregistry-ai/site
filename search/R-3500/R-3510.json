@@ -1,0 +1,53 @@
+{
+  "R-3510": {
+    "synonyms": [
+      "human oversight workflow",
+      "human in the loop failure"
+    ],
+    "phrases": [
+      "AI decisions bypassed human checks",
+      "review process failed to catch a high stakes decision"
+    ]
+  },
+  "R-3510.001": {
+    "synonyms": [
+      "missing override authority",
+      "unassigned human review"
+    ],
+    "phrases": [
+      "no one responsible for reviewing AI recommendations",
+      "reviewer had no way to overrule the system"
+    ]
+  },
+  "R-3510.002": {
+    "synonyms": [
+      "missing human escalation",
+      "consequential decision routing gap"
+    ],
+    "phrases": [
+      "high stakes cases never reached a human",
+      "no rules for when a person must review AI output"
+    ]
+  },
+  "R-3510.003": {
+    "synonyms": [
+      "missing independent confirmation",
+      "four eyes principle breach",
+      "dual approval failure"
+    ],
+    "phrases": [
+      "one person approved a decision requiring two",
+      "system acted before the second reviewer confirmed"
+    ]
+  },
+  "R-3510.004": {
+    "synonyms": [
+      "solely automated adverse decision",
+      "uncorroborated AI evidence"
+    ],
+    "phrases": [
+      "benefits denied on the algorithm's word alone",
+      "disciplinary action based only on an AI score"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "R-2840": {
+    "synonyms": [
+      "model artifact leakage",
+      "unauthorized model export",
+      "restricted artifact access"
+    ],
+    "phrases": [
+      "protected model files are publicly readable",
+      "outsiders can download sensitive model artifacts"
+    ]
+  },
+  "R-2840.001": {
+    "synonyms": [
+      "model weight exposure",
+      "checkpoint leakage",
+      "unprotected model parameters"
+    ],
+    "phrases": [
+      "private weights available for download",
+      "agent can export its own weights"
+    ]
+  },
+  "R-2840.002": {
+    "synonyms": [
+      "embedding leakage",
+      "vector database exposure",
+      "embedding inversion risk"
+    ],
+    "phrases": [
+      "unauthorized users can download sensitive vectors",
+      "exposed embeddings reveal private source text"
+    ]
+  }
+}

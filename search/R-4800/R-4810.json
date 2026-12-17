@@ -1,0 +1,87 @@
+{
+  "R-4810": {
+    "synonyms": [
+      "ecological impact of AI",
+      "environmental footprint",
+      "animal welfare risks"
+    ],
+    "phrases": [
+      "AI infrastructure damaged the environment",
+      "animals harmed by AI systems"
+    ]
+  },
+  "R-4810.001": {
+    "synonyms": [
+      "carbon footprint",
+      "greenhouse gas emissions",
+      "climate change"
+    ],
+    "phrases": [
+      "training large models increased carbon emissions",
+      "powering AI data centers contributed to global warming"
+    ]
+  },
+  "R-4810.002": {
+    "synonyms": [
+      "water scarcity",
+      "data center water footprint",
+      "cooling water demand"
+    ],
+    "phrases": [
+      "data center cooling depleted local water supplies",
+      "AI servers used water needed by the community"
+    ]
+  },
+  "R-4810.003": {
+    "synonyms": [
+      "electronic waste",
+      "discarded accelerator pollution"
+    ],
+    "phrases": [
+      "obsolete GPUs ended up in landfill",
+      "discarded AI servers polluted the area"
+    ]
+  },
+  "R-4810.004": {
+    "synonyms": [
+      "critical mineral depletion",
+      "rare earth extraction impacts"
+    ],
+    "phrases": [
+      "mining for AI chips damaged local land",
+      "hardware demand depleted scarce minerals"
+    ]
+  },
+  "R-4810.005": {
+    "synonyms": [
+      "habitat loss",
+      "ecosystem disruption",
+      "biodiversity decline"
+    ],
+    "phrases": [
+      "data center construction destroyed wildlife habitat",
+      "AI supply chains reduced species diversity"
+    ]
+  },
+  "R-4810.006": {
+    "synonyms": [
+      "animal welfare",
+      "animal injury",
+      "animal distress"
+    ],
+    "phrases": [
+      "automated equipment injured livestock",
+      "noise from AI infrastructure distressed wildlife"
+    ]
+  },
+  "R-4810.007": {
+    "synonyms": [
+      "AI enabled ecological damage",
+      "environmentally harmful AI use"
+    ],
+    "phrases": [
+      "AI recommendations accelerated deforestation",
+      "automated resource extraction damaged ecosystems"
+    ]
+  }
+}

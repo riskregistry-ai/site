@@ -11,6 +11,8 @@ from pydantic import Field
 
 from rrsite.catalog import Catalog, canonical_id, node_path, read_json, record_path
 
+from .search import ranked_risks
+
 Limit = Annotated[int, Field(ge=1, le=100)]
 Offset = Annotated[int, Field(ge=0, le=100000)]
 Depth = Annotated[int, Field(ge=1, le=3)]
@@ -48,25 +50,19 @@ def page(items, limit, offset):
 class Lookup:
     def __init__(self, root: Path, active: str, origin: str):
         self.catalogs = {}
+        self.search_index = {}
         self.origin = origin.rstrip("/")
         for path in sorted((root / "data").glob("*/manifest.json")):
             manifest = read_json(path)
             if manifest["release"] != path.parent.name:
                 raise ValueError("Mismatched release directory")
-            self.catalogs[manifest["release"]] = Catalog(path.parent, manifest)
+            version = manifest["release"]
+            self.catalogs[version] = Catalog(path.parent, manifest)
+            index = read_json(root / "releases" / version / "search-index.json")
+            if index["release"] != version:
+                raise ValueError("Mismatched search index release")
+            self.search_index[version] = index
         self.current = self.catalogs[active]
-        self.search_index = {
-            version: [
-                (
-                    e["id"],
-                    e["name"].casefold(),
-                    f"{e['id']} {e['name']} {e['description']} {e['text']}".casefold(),
-                )
-                for e in catalog.index
-                if e["kind"] == "Risk"
-            ]
-            for version, catalog in self.catalogs.items()
-        }
 
     def version(self, release):
         if release is None:
@@ -137,34 +133,23 @@ class Lookup:
         offset: Offset = 0,
         release: Release | None = None,
     ) -> dict:
-        """Search risks by words or identifier, combining class, crosswalk and status filters."""
+        """Search risks by ID, name, pattern, keywords or incident description. Filter by class, crosswalk or status."""
         c = self.version(release)
         if edition and edition not in c.editions:
             raise Missing(f"Unavailable edition {edition}")
-        term = q.casefold().strip().removeprefix("riskregistry:")
-        words = term.split()
         results = []
-        for uid, title, content in self.search_index[c.version]:
-            if (
-                class_id
-                and uid[2] != class_id
-                or status
-                and c.records[uid]["status"] != status
-            ):
+        for item in ranked_risks(self.search_index[c.version], q):
+            uid = item["id"]
+            if class_id and uid[2] != class_id:
+                continue
+            if status and c.records[uid]["status"] != status:
                 continue
             if edition and edition not in c.edition_ids(uid):
                 continue
-            if not all(word in content for word in words):
-                continue
-            rank = 0 if uid.casefold() == term else (1 if term in title else 2)
-            results.append((rank, uid))
-        data = [
-            {**overview(c.records[uid]), "url": self.url(c, record_path(uid))}
-            for _, uid in sorted(results)[offset : offset + limit]
-        ]
-        return self.answer(
-            c, "/browse", results=data, total=len(results), offset=offset
-        )
+            results.append(
+                {**overview(c.records[uid]), "url": self.url(c, item["url"])}
+            )
+        return self.answer(c, "/browse", **page(results, limit, offset))
 
     def relationships(
         self,

@@ -1,0 +1,24 @@
+{
+  "R-2430": {
+    "synonyms": [
+      "benchmark gaming",
+      "teaching to the test",
+      "evaluation overfitting"
+    ],
+    "phrases": [
+      "test scores improved but real performance didn't",
+      "model optimized for the benchmark"
+    ]
+  },
+  "R-2430.001": {
+    "synonyms": [
+      "assessment tampering",
+      "evaluation cheating",
+      "test manipulation"
+    ],
+    "phrases": [
+      "agent changed the test to get a pass",
+      "model hid failures from the evaluator"
+    ]
+  }
+}

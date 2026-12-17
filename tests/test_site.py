@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from rrquery.lookup import Lookup
 from rrsite.catalog import Catalog, read_json
+from rrsite.search import build_index
 
 CLAIM_QUOTE = "Keep <script>literal</script> & R-1110.001 [...] **unchanged**."
 LINK_QUOTE = "Keep <script>literal</script> & R-1110.001\n\nSecond paragraph."
@@ -22,6 +23,16 @@ LINK_QUOTE = "Keep <script>literal</script> & R-1110.001\n\nSecond paragraph."
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+SEARCH = Path(__file__).parent / "fixtures/search"
+
+
+def make_index(release):
+    catalog = Catalog(release, read_json(release / "manifest.json"))
+    view = release.parents[1] / "releases" / catalog.version
+    view.mkdir(parents=True)
+    (view / "search-index.json").write_text(json.dumps(build_index(catalog, SEARCH)))
 
 
 def make_release(
@@ -296,6 +307,8 @@ class TestSite(unittest.TestCase):
                 "build",
                 "--release",
                 str(self.release),
+                "--search-dir",
+                str(SEARCH),
                 "--output",
                 str(self.site),
                 "--origin",
@@ -536,6 +549,42 @@ class TestSite(unittest.TestCase):
             self.assertIn("https://api.example/openapi.json", document("data"))
             self.assertNotIn("<button", document("browse"))
             self.assertIn("Example law", document("R-4110.001"))
+
+    def test_public_beta_notes_counts_and_api_examples(self):
+        version = "202701.1-beta.02"
+        make_release(self.release, version)
+        core = read_json(self.release / "core.json")
+        core["domains"].append({**core["domains"][0], "id": "R-1900", "name": "Misc"})
+        core["risks"][1]["introduced_in"] = version
+        (self.release / "core.json").write_text(json.dumps(core))
+        path = self.release / "manifest.json"
+        manifest = read_json(path)
+        manifest["notes"] = "Local preview with revised crosswalk coverage."
+        manifest["files"]["core.json"] = digest(self.release / "core.json")
+        path.write_text(json.dumps(manifest))
+        self.build(digest(path))
+        archive = "/releases/" + version
+        for route in ("/", archive):
+            self.assertIn("2 populated domains", self.page(route))
+        self.assertIn("This beta revises crosswalk coverage", self.page(archive))
+        self.assertNotIn(
+            "Local preview", (self.site / "releases" / version / "index.md").read_text()
+        )
+        self.assertEqual(
+            read_json(self.site / "data" / version / "manifest.json"), manifest
+        )
+        self.assertIn("Introduced", self.page("/R-4110.001"))
+        self.assertNotIn("Introduced", self.page("/R-1110.001"))
+        self.assertNotIn("202601.0", (self.site / "R-1110.001.md").read_text())
+        for base in ("", archive):
+            page = self.page(base + "/data")
+            parser = References()
+            parser.feed(page)
+            requests = [url for _, url in parser.links if url.path.startswith("/v1/")]
+            self.assertEqual(len(requests), 8)
+            for url in requests:
+                self.assertEqual(url.netloc, "api.example")
+                self.assertIn(">" + escape(url.geturl()) + "</a>", page)
 
     def test_correction_form_carries_the_release_and_page_in_both_formats(self):
         version = "202701.1-beta.01"

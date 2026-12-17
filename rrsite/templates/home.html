@@ -5,7 +5,7 @@
 <div>
   <h1>{{ text('site.title') }}</h1>
   <p class="lead">{{ inline('home.intro') }}</p>
-  <p class="fine mono">{{ text(preview_key ~ '.version' if preview else 'common.release', version=version) }} · {{ text('home.counts', classes=rr.core.classes|length, domains=rr.core.domains|length, patterns=rr.core.patterns|length, risks=rr.core.risks|length) }}</p>
+  <p class="fine mono">{{ text(preview_key ~ '.version' if preview else 'common.release', version=version) }} · {{ text('home.counts', classes=rr.core.classes|length, domains=populated_domains, patterns=rr.core.patterns|length, risks=rr.core.risks|length) }}</p>
   {{ search() }}
   <section class="space">
     <div class="row"><h2>{{ text('nav.classification') }}</h2><a class="small" href="/browse">{{ text('home.browse') }} <span aria-hidden="true">→</span></a></div>

@@ -1,0 +1,24 @@
+{
+  "R-1150": {
+    "synonyms": [
+      "context eviction",
+      "context truncation attack",
+      "context manipulation"
+    ],
+    "phrases": [
+      "model lost earlier safeguards during a task",
+      "critical instructions vanished from the conversation"
+    ]
+  },
+  "R-1150.001": {
+    "synonyms": [
+      "context window overflow",
+      "context flooding",
+      "session boundary attack"
+    ],
+    "phrases": [
+      "long input pushed safety rules out of memory",
+      "agent forgot a restriction after the session changed"
+    ]
+  }
+}

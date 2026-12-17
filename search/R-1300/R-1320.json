@@ -1,0 +1,57 @@
+{
+  "R-1320": {
+    "synonyms": [
+      "AI artifact integrity attack",
+      "unauthorized component modification",
+      "asset substitution"
+    ],
+    "phrases": [
+      "someone changed an approved AI component",
+      "files in our model registry were altered"
+    ]
+  },
+  "R-1320.001": {
+    "synonyms": [
+      "system prompt tampering",
+      "agent configuration tampering",
+      "prompt registry compromise"
+    ],
+    "phrases": [
+      "stored system instructions were changed without permission",
+      "someone rewrote the agent's role in its profile"
+    ]
+  },
+  "R-1320.002": {
+    "synonyms": [
+      "transcript tampering",
+      "conversation history poisoning",
+      "session record alteration"
+    ],
+    "phrases": [
+      "someone edited past messages in the agent's memory",
+      "stored tool responses were replaced"
+    ]
+  },
+  "R-1320.003": {
+    "synonyms": [
+      "checkpoint tampering",
+      "model weight modification",
+      "model registry compromise"
+    ],
+    "phrases": [
+      "approved model weights were swapped before deployment",
+      "someone replaced a checkpoint after testing"
+    ]
+  },
+  "R-1320.004": {
+    "synonyms": [
+      "tool implementation tampering",
+      "plugin substitution",
+      "local tool configuration compromise"
+    ],
+    "phrases": [
+      "approved tool code was modified on our server",
+      "agent invoked a different plugin than the one we reviewed"
+    ]
+  }
+}

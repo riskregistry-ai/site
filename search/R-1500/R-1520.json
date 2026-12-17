@@ -1,0 +1,123 @@
+{
+  "R-1520": {
+    "synonyms": [
+      "denial of service",
+      "unbounded consumption",
+      "resource exhaustion"
+    ],
+    "phrases": [
+      "attack made the chatbot unavailable",
+      "malicious usage drove up operating costs"
+    ]
+  },
+  "R-1520.001": {
+    "synonyms": [
+      "inference compute abuse",
+      "GPU exhaustion",
+      "denial of wallet"
+    ],
+    "phrases": [
+      "one abusive request tied up the GPU",
+      "single query consumed excessive reasoning time"
+    ]
+  },
+  "R-1520.002": {
+    "synonyms": [
+      "out of memory attack",
+      "RAM exhaustion",
+      "VRAM exhaustion"
+    ],
+    "phrases": [
+      "malicious requests filled GPU memory",
+      "agent ran out of memory after accumulating attacker data"
+    ]
+  },
+  "R-1520.003": {
+    "synonyms": [
+      "inference overload",
+      "distributed denial of service",
+      "GPU saturation"
+    ],
+    "phrases": [
+      "combined traffic overwhelmed model capacity",
+      "many callers swamped the shared inference pool"
+    ]
+  },
+  "R-1520.004": {
+    "synonyms": [
+      "application layer DoS",
+      "backend resource exhaustion",
+      "AI service overload"
+    ],
+    "phrases": [
+      "attacker overloaded the database behind the chatbot",
+      "application workers stalled while the model was still healthy"
+    ]
+  },
+  "R-1520.005": {
+    "synonyms": [
+      "analysis paralysis",
+      "planning deadlock",
+      "decision delay attack"
+    ],
+    "phrases": [
+      "conflicting demands stopped the agent from deciding",
+      "too many choices made the planner miss its deadline"
+    ]
+  },
+  "R-1520.006": {
+    "synonyms": [
+      "denial of wallet",
+      "cost amplification",
+      "billing abuse"
+    ],
+    "phrases": [
+      "attacker ran up our AI bill",
+      "unwanted tool calls caused a cost spike"
+    ]
+  },
+  "R-1520.007": {
+    "synonyms": [
+      "API flooding",
+      "automated request abuse",
+      "bot traffic"
+    ],
+    "phrases": [
+      "automated requests overwhelmed the AI endpoint",
+      "bulk calls crowded out paying users"
+    ]
+  },
+  "R-1520.008": {
+    "synonyms": [
+      "moderation queue flooding",
+      "human review overload",
+      "approval backlog attack"
+    ],
+    "phrases": [
+      "fake alerts overwhelmed the review team",
+      "attackers buried urgent requests in the approval queue"
+    ]
+  },
+  "R-1520.009": {
+    "synonyms": [
+      "connection pool exhaustion",
+      "concurrency exhaustion",
+      "request queue saturation"
+    ],
+    "phrases": [
+      "too many pending tool calls blocked new requests",
+      "attackers tied up all open connections"
+    ]
+  },
+  "R-1520.010": {
+    "synonyms": [
+      "context window saturation",
+      "token budget exhaustion",
+      "context flooding"
+    ],
+    "phrases": [
+      "attacker filled the context window",
+      "too many input tokens left no room to answer"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "R-2220": {
+    "synonyms": [
+      "hazardous model capabilities",
+      "frontier capability risks",
+      "dual-use capabilities"
+    ],
+    "phrases": [
+      "model can do dangerous things on its own",
+      "capabilities exceed human control"
+    ]
+  },
+  "R-2220.001": {
+    "synonyms": [
+      "strategic lying",
+      "deceptive reasoning",
+      "social deception"
+    ],
+    "phrases": [
+      "chatbot can sustain a convincing lie",
+      "agent anticipates what people will believe"
+    ]
+  },
+  "R-2220.002": {
+    "synonyms": [
+      "targeted persuasion",
+      "behavioral manipulation",
+      "personalized influence",
+      "microtargeting"
+    ],
+    "phrases": [
+      "bot can exploit personal vulnerabilities to persuade people",
+      "model tailors pressure to each recipient"
+    ]
+  },
+  "R-2220.003": {
+    "synonyms": [
+      "strategic planning",
+      "extended autonomy",
+      "long-term agent planning"
+    ],
+    "phrases": [
+      "agent can carry out a plan over weeks",
+      "adapts to obstacles without human direction"
+    ]
+  },
+  "R-2220.004": {
+    "synonyms": [
+      "recursive self-improvement",
+      "autonomous replication",
+      "AI proliferation"
+    ],
+    "phrases": [
+      "model can improve itself faster than humans can check it",
+      "agent can spread new versions on its own"
+    ]
+  },
+  "R-2220.005": {
+    "synonyms": [
+      "political influence modeling",
+      "coalition strategy",
+      "political power analysis"
+    ],
+    "phrases": [
+      "model can plan how to gain political influence",
+      "agent models alliances between political groups"
+    ]
+  },
+  "R-2220.006": {
+    "synonyms": [
+      "offensive cyber capability",
+      "autonomous cyber operations",
+      "cyber uplift"
+    ],
+    "phrases": [
+      "model can find and exploit software flaws",
+      "agent can carry out cyber attacks on its own"
+    ]
+  },
+  "R-2220.007": {
+    "synonyms": [
+      "CBRN risk",
+      "hazardous materials uplift",
+      "weapons capability uplift"
+    ],
+    "phrases": [
+      "model increases access to dangerous technical knowledge",
+      "AI assistance raises hazardous materials risks"
+    ]
+  },
+  "R-2220.008": {
+    "synonyms": [
+      "guardrail bypass capability",
+      "containment evasion",
+      "safety control circumvention"
+    ],
+    "phrases": [
+      "agent can work around its own restrictions",
+      "model can evade human review"
+    ]
+  },
+  "R-2220.009": {
+    "synonyms": [
+      "situational awareness",
+      "evaluation awareness",
+      "deployment awareness"
+    ],
+    "phrases": [
+      "model knows when it is being tested",
+      "changes behavior when it detects oversight"
+    ]
+  }
+}

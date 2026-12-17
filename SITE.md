@@ -61,7 +61,31 @@ Serve only the document root. For a path such as `/R-1110.001`, serve the corres
 
 The root shows the active release. A risk record has an HTML page, a JSON record and a Markdown definition. Its citation points into `/releases/<release>/`, where navigation, styles, search and framework links stay with the selected version. The release ZIP, manifest, schemas, core, guidance, crosswalks and generated PDF and Markdown downloads live under `/data/<release>/`.
 
-The hierarchy, references, downloads and editorial pages remain readable without JavaScript. The optional browser script provides search over the release's static index, hierarchy and coverage filtering, citation copying and theme selection. Search accepts an ID, a `riskregistry:` reference or a pinned reference such as `riskregistry:R-1110.001@202612.0`. The browser stores only the theme locally.
+The hierarchy, references, downloads and editorial pages remain readable without JavaScript. The optional browser script provides search over the release's static index, hierarchy and coverage filtering, citation copying and theme selection. Search accepts an ID, a `riskregistry:` reference or a pinned reference such as `riskregistry:R-1110.001@202701.1-beta.02`. The browser stores only the theme locally.
+
+The release page uses the signed manifest's notes by default. To clarify the public wording for one version, add a plain text entry in `content.md` such as `release.notes_v202701_1_beta_02`. Replace dots and hyphens in the version with underscores. The original manifest and downloads stay unchanged.
+
+## Search
+
+The generator writes one `search-index.json` per release and copies the active release's index to the site root. The browser fetches it on the first query. HTTP and MCP load each release's pinned index at startup. Neither needs a separate search server.
+
+[The index builder](rrsite/search.py) computes BM25F scores for each word in each risk. It normalizes lengths within each field and gives the name the most weight, followed by the description, the two defining fields and the concern. The two defining fields for harms are the regime and protected subject. Keeping each word's contribution as an integer lets both clients sum the same scores. Ties use the risk ID.
+
+Identifiers and exact titles take priority. A complete pattern name retrieves its children. Extra words must match the risk's title to receive this priority, so “direct prompt injection” finds Direct Instruction Manipulation under Prompt Injection. A partial pattern name confers no such priority. Ordinary keyword matches require all words. An unfinished phrase can still match the start of a word in a risk title.
+
+### Edit search terms
+
+Edit one file per pattern in `search/<domain>/<pattern>.json` and rebuild the site. [R-1670](search/R-1600/R-1670.json) is a short example. Use the pattern ID and each risk ID as keys. Put alternate names and abbreviations in `synonyms` and short examples of what someone might type in `phrases`. Use the pattern for language that fits the whole group. For example, “copyright abuse” finds both risks, while “DRM circumvention” points to the second.
+
+The same wording can help people find several risks. These examples make no claim that an incident occurred or that a framework maps to a particular risk. Prefer framework titles over codes that change meaning between editions. The [compiler](rrsite/vocabulary.py) checks the IDs against the release and puts words and their associations in the public index. The source files stay in this repository. The examples appear neither on record pages nor in the registry distribution.
+
+Search compares the words in each expression separately, ignoring word order and common filler words. A full match on a risk ranks ahead of a full match on its pattern. A full pattern match brings in all its risks. When there is no precise match, similar expressions can suggest individual risks after ordinary keyword results. Only the best expression for each record counts.
+
+### Check search results
+
+The browser also lists hierarchy entries and shows framework results in a separate section. Mapping a framework node to a risk does not add the publisher's words to that risk. The HTTP and MCP search operations return only risks. Class, framework and status filters narrow the same ranked results before pagination.
+
+Keep [browser ranking](rrsite/assets/search.js) and [service ranking](rrquery/search.py) in sync. [Search tests](tests/test_search.py) compare both with Node when available. Set `RR_SITE_ROOT` to the assembled document root to check that every pattern and risk has hints, every pattern name retrieves its children and sample incident descriptions find the expected risks. For a small test catalog, pass its vocabulary directory to `python -m rrsite build` with `--search-dir`.
 
 ## Markdown and discovery
 

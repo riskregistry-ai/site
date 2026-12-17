@@ -1,0 +1,100 @@
+{
+  "R-3310": {
+    "synonyms": [
+      "AI lifecycle management",
+      "model change control",
+      "asset management gaps"
+    ],
+    "phrases": [
+      "we lost track of deployed models",
+      "nobody maintains the AI after launch"
+    ]
+  },
+  "R-3310.001": {
+    "synonyms": [
+      "AI patch management failure",
+      "unremediated infrastructure vulnerability"
+    ],
+    "phrases": [
+      "model server running with known security flaws",
+      "training infrastructure missed critical patches"
+    ]
+  },
+  "R-3310.002": {
+    "synonyms": [
+      "unreviewed model change",
+      "change control bypass"
+    ],
+    "phrases": [
+      "update went live without review",
+      "team skipped impact assessment before rollout"
+    ]
+  },
+  "R-3310.003": {
+    "synonyms": [
+      "operation outside approved use",
+      "unverified deployment conformity"
+    ],
+    "phrases": [
+      "model used outside vendor instructions",
+      "system launched despite failed checks"
+    ]
+  },
+  "R-3310.004": {
+    "synonyms": [
+      "obsolete guardrails",
+      "outdated access permissions",
+      "stale detection logic"
+    ],
+    "phrases": [
+      "filters never updated for new threats",
+      "agent still has old permissions after role change"
+    ]
+  },
+  "R-3310.005": {
+    "synonyms": [
+      "remediation tracking gap",
+      "unowned corrective actions"
+    ],
+    "phrases": [
+      "failed evaluations never assigned for fixing",
+      "reported model defects fell through the cracks"
+    ]
+  },
+  "R-3310.006": {
+    "synonyms": [
+      "shadow AI",
+      "model asset inventory gap",
+      "weight custody tracking"
+    ],
+    "phrases": [
+      "unregistered agents running in production",
+      "we don't know who holds copies of the model weights"
+    ]
+  },
+  "R-3310.007": {
+    "synonyms": [
+      "incomplete system retirement",
+      "unsafe decommissioning",
+      "missing wind-down plan"
+    ],
+    "phrases": [
+      "retired model still reachable",
+      "service shut down without an exit plan"
+    ]
+  },
+  "R-3310.008": {
+    "synonyms": [
+      "unsupported model",
+      "end of life AI",
+      "deprecated model dependency"
+    ],
+    "phrases": [
+      "we kept using the model after the vendor stopped supporting it",
+      "old tokenizer still in production",
+      "deprecated model has no migration plan",
+      "used model after support ended",
+      "vendor no longer supports the model"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "R-3330": {
+    "synonyms": [
+      "AI incident management",
+      "corrective action failures",
+      "response readiness"
+    ],
+    "phrases": [
+      "no plan for when AI goes wrong",
+      "nobody followed up after the incident"
+    ]
+  },
+  "R-3330.001": {
+    "synonyms": [
+      "security response playbook gap",
+      "AI breach preparedness"
+    ],
+    "phrases": [
+      "no plan for a compromised model",
+      "security team never rehearsed an AI incident"
+    ]
+  },
+  "R-3330.002": {
+    "synonyms": [
+      "unsafe content response gap",
+      "harmful output escalation plan"
+    ],
+    "phrases": [
+      "no procedure for dangerous AI advice",
+      "nobody knows how to handle offensive chatbot responses"
+    ]
+  },
+  "R-3330.003": {
+    "synonyms": [
+      "fabrication response plan",
+      "misinformation correction gap"
+    ],
+    "phrases": [
+      "no process to correct made up answers",
+      "no one assigned to handle serious hallucinations"
+    ]
+  },
+  "R-3330.004": {
+    "synonyms": [
+      "underestimated breach impact",
+      "artifact disclosure assessment gap"
+    ],
+    "phrases": [
+      "leaked model files contained more data than we realized",
+      "team overlooked private information recoverable from embeddings"
+    ]
+  },
+  "R-3330.005": {
+    "synonyms": [
+      "performance remediation gap",
+      "missing fallback plan"
+    ],
+    "phrases": [
+      "no plan if accuracy falls below threshold",
+      "team set performance limits without deciding what to do next"
+    ]
+  },
+  "R-3330.006": {
+    "synonyms": [
+      "delayed incident investigation",
+      "missing root cause analysis"
+    ],
+    "phrases": [
+      "serious AI incident was never investigated",
+      "team waited too long to investigate a reported risk"
+    ]
+  },
+  "R-3330.007": {
+    "synonyms": [
+      "missed regulatory notification",
+      "incident reporting breach"
+    ],
+    "phrases": [
+      "provider failed to notify authorities about an incident",
+      "serious model risk reported too late"
+    ]
+  },
+  "R-3330.008": {
+    "synonyms": [
+      "failure to suspend unsafe AI",
+      "delayed emergency remediation"
+    ],
+    "phrases": [
+      "system kept running after a serious incident",
+      "provider failed to act on an urgent safety finding"
+    ]
+  }
+}

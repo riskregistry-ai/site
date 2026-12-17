@@ -25,6 +25,9 @@
 {% endmacro %}
 
 {% macro sidebar(citation,extra="") %}
+{% if rr.prerelease and section == 'frameworks' %}
+  {% set citation = text('beta.crosswalk_citation', version=version, record=record_reference) %}
+{% endif %}
 <aside class="panel" aria-label="{{ text('common.reference') }}">
   <h2 class="eyebrow">{{ text('common.reference') }}</h2>
   <section>

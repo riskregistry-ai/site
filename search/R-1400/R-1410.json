@@ -1,0 +1,35 @@
+{
+  "R-1410": {
+    "synonyms": [
+      "learning signal manipulation",
+      "feedback poisoning",
+      "malicious model updates"
+    ],
+    "phrases": [
+      "fake user feedback changed model behavior",
+      "training updates were manipulated"
+    ]
+  },
+  "R-1410.001": {
+    "synonyms": [
+      "RLHF poisoning",
+      "reward tampering",
+      "preference poisoning"
+    ],
+    "phrases": [
+      "coordinated fake ratings biased the model",
+      "incorrect feedback taught the assistant to prefer bad answers"
+    ]
+  },
+  "R-1410.002": {
+    "synonyms": [
+      "federated learning attack",
+      "malicious client updates",
+      "model poisoning"
+    ],
+    "phrases": [
+      "one client corrupted the shared model",
+      "fabricated updates skewed federated training"
+    ]
+  }
+}

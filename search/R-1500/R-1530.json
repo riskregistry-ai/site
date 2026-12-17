@@ -1,0 +1,35 @@
+{
+  "R-1530": {
+    "synonyms": [
+      "elevation of privilege",
+      "identity and privilege abuse",
+      "authorization bypass"
+    ],
+    "phrases": [
+      "agent gained permissions it was never given",
+      "user got unauthorized access through an assistant"
+    ]
+  },
+  "R-1530.001": {
+    "synonyms": [
+      "confused deputy attack",
+      "delegation abuse",
+      "privilege amplification"
+    ],
+    "phrases": [
+      "user borrowed the agent's admin privileges",
+      "subagent exercised more authority than the original caller"
+    ]
+  },
+  "R-1530.002": {
+    "synonyms": [
+      "capability spoofing",
+      "permission negotiation abuse",
+      "unauthorized capability grants"
+    ],
+    "phrases": [
+      "agent falsely claimed it had extra permissions",
+      "attacker expanded the tool access granted at runtime"
+    ]
+  }
+}

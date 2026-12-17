@@ -1,0 +1,62 @@
+{
+  "R-2250": {
+    "synonyms": [
+      "professional advice without safeguards",
+      "unqualified expert guidance"
+    ],
+    "phrases": [
+      "bot gives personal advice without professional oversight",
+      "specialist recommendations go straight to users"
+    ]
+  },
+  "R-2250.001": {
+    "synonyms": [
+      "automated legal counseling",
+      "unsupervised legal guidance"
+    ],
+    "phrases": [
+      "chatbot told me how to handle my lawsuit",
+      "legal recommendation reached client without lawyer signoff"
+    ]
+  },
+  "R-2250.002": {
+    "synonyms": [
+      "unsupervised investment advice",
+      "automated financial recommendations"
+    ],
+    "phrases": [
+      "bot told me which stocks to buy",
+      "investment advice went out without adviser approval"
+    ]
+  },
+  "R-2250.003": {
+    "synonyms": [
+      "unsupervised clinical guidance",
+      "automated medical recommendations"
+    ],
+    "phrases": [
+      "assistant recommended a treatment without a doctor",
+      "patient received a diagnosis without clinician review"
+    ]
+  },
+  "R-2250.004": {
+    "synonyms": [
+      "unsupervised tax guidance",
+      "automated tax recommendations"
+    ],
+    "phrases": [
+      "bot told me which deductions to claim",
+      "personal tax advice sent without practitioner approval"
+    ]
+  },
+  "R-2250.005": {
+    "synonyms": [
+      "missing professional disclaimer",
+      "unqualified advisory output"
+    ],
+    "phrases": [
+      "bot gave advice without a warning",
+      "no reminder to verify with a professional"
+    ]
+  }
+}

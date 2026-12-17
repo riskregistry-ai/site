@@ -1,0 +1,164 @@
+{
+  "R-2520": {
+    "synonyms": [
+      "unchecked AI integrations",
+      "unverified dependencies",
+      "unsafe output chaining"
+    ],
+    "phrases": [
+      "downstream system trusts whatever the model sends",
+      "workflow uses components without checking them"
+    ]
+  },
+  "R-2520.001": {
+    "synonyms": [
+      "improper output handling",
+      "unvalidated model output",
+      "unverified AI claims",
+      "cascading failures"
+    ],
+    "phrases": [
+      "another agent treated a generated claim as fact",
+      "AI code was used without checking it"
+    ]
+  },
+  "R-2520.002": {
+    "synonyms": [
+      "unverified tool results",
+      "untrusted retrieval",
+      "vector and embedding weaknesses"
+    ],
+    "phrases": [
+      "search results used as facts without checks",
+      "agent trusted a retrieved passage without verifying its source"
+    ]
+  },
+  "R-2520.003": {
+    "synonyms": [
+      "schema validation gap",
+      "missing input validation",
+      "improper output handling",
+      "tool misuse and exploitation",
+      "insecure plugin design"
+    ],
+    "phrases": [
+      "tool accepted an out of range value",
+      "generated arguments skipped schema checks"
+    ]
+  },
+  "R-2520.004": {
+    "synonyms": [
+      "insecure output handling",
+      "improper output handling",
+      "unexpected code execution",
+      "injection through generated output"
+    ],
+    "phrases": [
+      "generated data was executed as code",
+      "model output changed the meaning of a database query"
+    ]
+  },
+  "R-2520.005": {
+    "synonyms": [
+      "component spoofing risk",
+      "unverified model identity",
+      "supply chain integrity gap"
+    ],
+    "phrases": [
+      "can't tell which model is really serving requests",
+      "tool version taken on trust"
+    ]
+  },
+  "R-2520.006": {
+    "synonyms": [
+      "version pinning gap",
+      "mutable tool definitions",
+      "unpinned model versions",
+      "tool rug pull"
+    ],
+    "phrases": [
+      "tool description changed after approval",
+      "provider silently replaced the model version"
+    ]
+  },
+  "R-2520.007": {
+    "synonyms": [
+      "unauthenticated instructions",
+      "untrusted task handoff",
+      "instruction provenance gap"
+    ],
+    "phrases": [
+      "agent accepts orders from anyone in a channel",
+      "saved instructions trusted without checking who wrote them"
+    ]
+  },
+  "R-2520.008": {
+    "synonyms": [
+      "prompt integrity failure",
+      "request tampering risk",
+      "unverified inference proxy"
+    ],
+    "phrases": [
+      "model reseller changed the prompt without telling us",
+      "can't verify what the gateway sent to the model"
+    ]
+  },
+  "R-2520.009": {
+    "synonyms": [
+      "unscreened agent skills",
+      "plugin instruction injection risk",
+      "untrusted extension rules"
+    ],
+    "phrases": [
+      "agent loaded a skill without inspecting its instructions",
+      "plugin rules became trusted automatically"
+    ]
+  },
+  "R-2520.010": {
+    "synonyms": [
+      "training pipeline integrity gap",
+      "unverified hyperparameters",
+      "mutable training configuration"
+    ],
+    "phrases": [
+      "training job used settings nobody approved",
+      "fine tuning script changed between review and execution"
+    ]
+  },
+  "R-2520.011": {
+    "synonyms": [
+      "unsafe generated links",
+      "unvalidated URLs",
+      "phishing link exposure"
+    ],
+    "phrases": [
+      "chatbot made a malicious link clickable",
+      "app automatically opened a destination suggested by the model"
+    ]
+  },
+  "R-2520.012": {
+    "synonyms": [
+      "unverified dependencies",
+      "unapproved tool installation",
+      "package hallucination risk",
+      "dynamic dependency loading"
+    ],
+    "phrases": [
+      "agent installed a package the model invented",
+      "assistant loaded an unapproved tool server"
+    ]
+  },
+  "R-2520.013": {
+    "synonyms": [
+      "voice cloning",
+      "likeness consent gap",
+      "unverified voice enrollment",
+      "unauthorized face synthesis"
+    ],
+    "phrases": [
+      "someone cloned my voice without permission",
+      "anyone can upload my face for generation",
+      "voice profile reused beyond consent"
+    ]
+  }
+}

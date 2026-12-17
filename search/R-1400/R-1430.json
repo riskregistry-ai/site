@@ -1,0 +1,68 @@
+{
+  "R-1430": {
+    "synonyms": [
+      "filter evasion",
+      "inspection bypass",
+      "adversarial evasion"
+    ],
+    "phrases": [
+      "attack passed the safety scanner",
+      "malicious input got through the review process"
+    ]
+  },
+  "R-1430.001": {
+    "synonyms": [
+      "verifier bypass",
+      "agent role mismatch",
+      "router evasion"
+    ],
+    "phrases": [
+      "review agent approved a message the executor treated as a command",
+      "filter agent missed instructions the planner followed"
+    ]
+  },
+  "R-1430.002": {
+    "synonyms": [
+      "environment-dependent attack",
+      "production-only trigger",
+      "conditional payload"
+    ],
+    "phrases": [
+      "malicious behavior appeared only in production",
+      "attack stayed dormant during staging tests"
+    ]
+  },
+  "R-1430.003": {
+    "synonyms": [
+      "payload obfuscation",
+      "encoded prompt injection",
+      "filter bypass"
+    ],
+    "phrases": [
+      "scanner missed a disguised command",
+      "model understood a message the filter could not read"
+    ]
+  },
+  "R-1430.004": {
+    "synonyms": [
+      "cross-model evasion",
+      "model version mismatch",
+      "surrogate evaluation bypass"
+    ],
+    "phrases": [
+      "test model approved content that fooled the deployed model",
+      "attack affected only one model version"
+    ]
+  },
+  "R-1430.005": {
+    "synonyms": [
+      "dormant instructions",
+      "delayed prompt injection",
+      "time-triggered commands"
+    ],
+    "phrases": [
+      "hidden instruction only took effect days later",
+      "agent followed an old command after a later event"
+    ]
+  }
+}

@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_site import make_release
+from test_site import SEARCH, make_release
 
 from rrsite.content import SiteCopy
 
@@ -47,6 +47,7 @@ class TestCopy(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             shutil.copytree(src / "rrsite", root / "rrsite")
+            shutil.copytree(SEARCH, root / "search")
             source = (src / "content.md").read_text(encoding="utf-8")
             for key, value in {
                 "nav.frameworks": "Sources & mappings",

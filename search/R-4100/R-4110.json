@@ -1,0 +1,56 @@
+{
+  "R-4110": {
+    "synonyms": [
+      "epistemic harms",
+      "information pollution",
+      "erosion of public trust"
+    ],
+    "phrases": [
+      "people no longer know what to believe",
+      "false AI content spread through the community"
+    ]
+  },
+  "R-4110.001": {
+    "synonyms": [
+      "AI echo chamber",
+      "confirmation bias reinforcement",
+      "chatbot sycophancy"
+    ],
+    "phrases": [
+      "chatbot agrees with everything I say",
+      "AI keeps reinforcing false beliefs"
+    ]
+  },
+  "R-4110.002": {
+    "synonyms": [
+      "political disinformation",
+      "election misinformation",
+      "erosion of civic trust"
+    ],
+    "phrases": [
+      "fake campaign videos confused voters",
+      "AI propaganda undermined trust in elections"
+    ]
+  },
+  "R-4110.003": {
+    "synonyms": [
+      "authenticity confusion",
+      "uncertain authorship"
+    ],
+    "phrases": [
+      "can't tell if a picture is real",
+      "readers mistook AI text for human writing"
+    ]
+  },
+  "R-4110.004": {
+    "synonyms": [
+      "health misinformation",
+      "scientific misinformation",
+      "public safety falsehoods"
+    ],
+    "phrases": [
+      "people followed false emergency instructions from AI",
+      "misleading health claims spread online"
+    ]
+  }
+}

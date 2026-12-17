@@ -1,0 +1,47 @@
+{
+  "R-2580": {
+    "synonyms": [
+      "delegation authorization gaps",
+      "unsafe permission reuse",
+      "workflow authorization failure"
+    ],
+    "phrases": [
+      "tools share more access than intended",
+      "checks miss what a sequence of calls can do"
+    ]
+  },
+  "R-2580.001": {
+    "synonyms": [
+      "inherited privileges",
+      "ambient authority",
+      "unscoped delegation",
+      "identity and privilege abuse"
+    ],
+    "phrases": [
+      "plugin inherited the user's full access",
+      "subagent got all the parent agent's permissions"
+    ]
+  },
+  "R-2580.002": {
+    "synonyms": [
+      "stale permissions",
+      "revoked token reuse",
+      "expired approval reuse"
+    ],
+    "phrases": [
+      "agent kept working after access was revoked",
+      "old approval still authorized a new action"
+    ]
+  },
+  "R-2580.003": {
+    "synonyms": [
+      "missing cumulative authorization",
+      "unsafe action composition",
+      "per call checks only"
+    ],
+    "phrases": [
+      "individually allowed steps combined into a forbidden action",
+      "multiple small transfers exceeded the approval limit"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "R-1660": {
+    "synonyms": [
+      "deceptive AI design",
+      "covert persuasion",
+      "human-agent trust exploitation"
+    ],
+    "phrases": [
+      "assistant manipulated a user's decision",
+      "AI was designed to trick people into trusting it"
+    ]
+  },
+  "R-1660.001": {
+    "synonyms": [
+      "emotional manipulation",
+      "exploitative personalization",
+      "covert influence"
+    ],
+    "phrases": [
+      "chatbot built trust to get personal details",
+      "operator secretly steered users toward a paid product"
+    ]
+  },
+  "R-1660.002": {
+    "synonyms": [
+      "dark patterns",
+      "deceptive consent",
+      "misleading approval prompts"
+    ],
+    "phrases": [
+      "preview button actually approved an action",
+      "agent hid the permissions I was granting"
+    ]
+  },
+  "R-1660.003": {
+    "synonyms": [
+      "tone manipulation",
+      "manufactured authority",
+      "deceptive framing"
+    ],
+    "phrases": [
+      "attacker made a fake answer sound authoritative",
+      "misleading language gave users false confidence"
+    ]
+  },
+  "R-1660.004": {
+    "synonyms": [
+      "citation spoofing",
+      "source laundering",
+      "manipulated references"
+    ],
+    "phrases": [
+      "someone planted fake sources to make the answer convincing",
+      "attacker made the chatbot cite misleading evidence"
+    ]
+  }
+}

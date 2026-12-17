@@ -1,0 +1,36 @@
+{
+  "R-1620": {
+    "synonyms": [
+      "influence operations",
+      "information manipulation",
+      "AI propaganda"
+    ],
+    "phrases": [
+      "AI used to sway public opinion",
+      "bots manipulated an election debate"
+    ]
+  },
+  "R-1620.001": {
+    "synonyms": [
+      "deliberate misinformation",
+      "fake news generation",
+      "synthetic propaganda"
+    ],
+    "phrases": [
+      "campaign used a chatbot to invent a news story",
+      "AI generated false claims to mislead voters"
+    ]
+  },
+  "R-1620.002": {
+    "synonyms": [
+      "astroturfing",
+      "coordinated inauthentic behavior",
+      "bot networks",
+      "fake engagement"
+    ],
+    "phrases": [
+      "hundreds of fake accounts repeated the same claim",
+      "bots made a campaign look like grassroots support"
+    ]
+  }
+}

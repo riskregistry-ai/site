@@ -1,0 +1,59 @@
+{
+  "R-2710": {
+    "synonyms": [
+      "agent interactions",
+      "multi agent coordination failures",
+      "collective agent behavior"
+    ],
+    "phrases": [
+      "agents interfere with each other",
+      "group of bots behaves unpredictably"
+    ]
+  },
+  "R-2710.001": {
+    "synonyms": [
+      "agent coordination breakdown",
+      "failed handoff",
+      "agent deadlock",
+      "duplicate work"
+    ],
+    "phrases": [
+      "agents waited for each other forever",
+      "two bots did the same job",
+      "agents overwrote each other's updates"
+    ]
+  },
+  "R-2710.002": {
+    "synonyms": [
+      "competing agents",
+      "conflicting incentives",
+      "agent rivalry"
+    ],
+    "phrases": [
+      "one agent undoes what another wants",
+      "competing bots drain a shared resource"
+    ]
+  },
+  "R-2710.003": {
+    "synonyms": [
+      "cascading failures",
+      "multi agent feedback loops",
+      "emergent behavior"
+    ],
+    "phrases": [
+      "agents amplify each other's mistakes",
+      "bots work alone but fail together"
+    ]
+  },
+  "R-2710.004": {
+    "synonyms": [
+      "unintended communication channel",
+      "covert agent messaging",
+      "shared state signaling"
+    ],
+    "phrases": [
+      "agents left messages in a shared cache",
+      "bots communicated through file names"
+    ]
+  }
+}

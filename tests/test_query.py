@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from starlette.testclient import TestClient
-from test_site import CLAIM_QUOTE, LINK_QUOTE, make_release
+from test_site import CLAIM_QUOTE, LINK_QUOTE, make_index, make_release
 
 from rrquery.app import create_app
 
@@ -22,6 +22,8 @@ class LookupTests(unittest.TestCase):
         (root / "data").mkdir()
         make_release(root / "data/202612.0", quotes=True)
         make_release(root / "data/202611.0", "202611.0", include_edition=False)
+        for release in (root / "data").iterdir():
+            make_index(release)
         self.app = create_app(
             root, "202612.0", "https://registry.test", "https://api.registry.test"
         )
@@ -88,17 +90,59 @@ class LookupTests(unittest.TestCase):
             self.client.get("/v1/search?class_id=4&q=R-1110.001").json()["results"], []
         )
 
-    def test_mcp(self):
-        def rpc(method, params):
-            response = self.client.post(
-                "/mcp",
-                headers={"Accept": "application/json, text/event-stream"},
-                json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
-            )
-            self.assertEqual(response.status_code, 200, response.text[:350])
-            return response.json()["result"]
+    def rpc(self, method, params):
+        response = self.client.post(
+            "/mcp",
+            headers={"Accept": "application/json, text/event-stream"},
+            json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+        )
+        self.assertEqual(response.status_code, 200, response.text[:350])
+        return response.json()["result"]
 
-        tools = rpc("tools/list", {})["tools"]
+    def test_search_http_and_mcp(self):
+        def search(q, **filters):
+            args = {"q": q, **filters}
+            http = self.client.get("/v1/search", params=args)
+            self.assertEqual(http.status_code, 200, http.text[:350])
+            data = http.json()
+            result = self.rpc("tools/call", {"name": "search", "arguments": args})
+            self.assertFalse(result.get("isError"), result)
+            self.assertEqual(json.loads(result["content"][0]["text"]), data)
+            return data
+
+        threat, harm = "R-1110.001", "R-4110.001"
+        for query, expected in [
+            ("Injection", threat),
+            ("injection override", threat),
+            ("task takeover", threat),
+            ("instruction hijacking", threat),
+            ("the chatbot followed bogus orders yesterday", threat),
+            ("riskregistry:R-1110.001", threat),
+            ("physical safety", harm),
+            ("law", harm),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(
+                    [r["id"] for r in search(query)["results"]], [expected]
+                )
+
+        self.assertEqual(search("Injection", class_id="4")["total"], 0)
+        self.assertEqual(search("Injection", status="deprecated")["total"], 0)
+        self.assertEqual(search("example", edition="owasp_llm_2025")["total"], 1)
+        previous = search("instruction override", release="202611.0")
+        self.assertEqual(previous["release"], "202611.0")
+        self.assertEqual(
+            [r["url"] for r in previous["results"]],
+            [f"https://registry.test/releases/202611.0/{threat}"],
+        )
+        full = search("example")
+        self.assertEqual(full["total"], 2)
+        page = search("example", offset=1, limit=1)
+        self.assertEqual(page["results"], full["results"][1:])
+        self.assertEqual(page["total"], 2)
+
+    def test_mcp(self):
+        tools = self.rpc("tools/list", {})["tools"]
         edition, node = next(iter(self.app.state.lookup.current.nodes))
         args = {
             "get_record": {"id": "R-1110.001"},
@@ -115,7 +159,7 @@ class LookupTests(unittest.TestCase):
             with self.subTest(tool=t["name"]):
                 self.assertFalse(t["inputSchema"]["additionalProperties"])
                 self.assertTrue(t["annotations"]["readOnlyHint"])
-                result = rpc(
+                result = self.rpc(
                     "tools/call", {"name": t["name"], "arguments": args[t["name"]]}
                 )
                 self.assertFalse(result.get("isError"), str(result)[:350])
@@ -135,17 +179,7 @@ class LookupTests(unittest.TestCase):
         }
 
         def call(args):
-            response = self.client.post(
-                "/mcp",
-                headers=headers,
-                json={
-                    "jsonrpc": "2.0",
-                    "id": 1,
-                    "method": "tools/call",
-                    "params": {"name": "search", "arguments": args},
-                },
-            )
-            return response.json()["result"]
+            return self.rpc("tools/call", {"name": "search", "arguments": args})
 
         for args in (
             {"private-marker": 1},

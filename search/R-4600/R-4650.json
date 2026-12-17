@@ -1,0 +1,23 @@
+{
+  "R-4650": {
+    "synonyms": [
+      "economic injury",
+      "loss of assets"
+    ],
+    "phrases": [
+      "lost money because of AI",
+      "automated action cost us property"
+    ]
+  },
+  "R-4650.001": {
+    "synonyms": [
+      "monetary loss",
+      "property deprivation",
+      "direct financial damage"
+    ],
+    "phrases": [
+      "voice cloning scam drained my savings",
+      "AI error cost the business money"
+    ]
+  }
+}

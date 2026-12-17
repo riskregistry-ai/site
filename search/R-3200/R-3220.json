@@ -1,0 +1,75 @@
+{
+  "R-3220": {
+    "synonyms": [
+      "third party AI risk",
+      "vendor governance",
+      "supplier assurance"
+    ],
+    "phrases": [
+      "vendor handed over a model with no documentation",
+      "we depend on an AI service we barely know"
+    ]
+  },
+  "R-3220.001": {
+    "synonyms": [
+      "unvetted model provider",
+      "subprocessor due diligence gap"
+    ],
+    "phrases": [
+      "nobody checked where the AI reseller sends prompts",
+      "unknown third parties handle customer chats"
+    ]
+  },
+  "R-3220.002": {
+    "synonyms": [
+      "missing supplier model card",
+      "vendor evaluation access gap"
+    ],
+    "phrases": [
+      "vendor won't let us test the model",
+      "we adopted a model with no documented limitations"
+    ]
+  },
+  "R-3220.003": {
+    "synonyms": [
+      "silent vendor model update",
+      "upstream change management",
+      "missing revalidation"
+    ],
+    "phrases": [
+      "provider changed the model without telling us",
+      "we kept using the updated service without retesting"
+    ]
+  },
+  "R-3220.004": {
+    "synonyms": [
+      "incomplete technical handover",
+      "missing deployment instructions"
+    ],
+    "phrases": [
+      "model delivered without operating instructions",
+      "downstream team never received accuracy information"
+    ]
+  },
+  "R-3220.005": {
+    "synonyms": [
+      "conformity access gap",
+      "missing technical cooperation agreement"
+    ],
+    "phrases": [
+      "new provider can't access the evidence needed for certification",
+      "conformity team denied testing access after handover"
+    ]
+  },
+  "R-3220.006": {
+    "synonyms": [
+      "supplier continuity risk",
+      "model service dependency",
+      "vendor exit planning gap"
+    ],
+    "phrases": [
+      "provider could withdraw the version we rely on",
+      "no agreement to keep a critical AI service available"
+    ]
+  }
+}

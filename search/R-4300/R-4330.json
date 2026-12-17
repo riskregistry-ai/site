@@ -1,0 +1,23 @@
+{
+  "R-4330": {
+    "synonyms": [
+      "breach of confidence",
+      "business data exposure"
+    ],
+    "phrases": [
+      "AI leaked confidential company information",
+      "private documents exposed outside the organization"
+    ]
+  },
+  "R-4330.001": {
+    "synonyms": [
+      "trade secret disclosure",
+      "loss of secrecy",
+      "confidential data leak"
+    ],
+    "phrases": [
+      "chatbot revealed proprietary source code",
+      "stolen model weights exposed company secrets"
+    ]
+  }
+}

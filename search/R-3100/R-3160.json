@@ -1,0 +1,42 @@
+{
+  "R-3160": {
+    "synonyms": [
+      "regulated AI services",
+      "professional licensing requirements"
+    ],
+    "phrases": [
+      "AI service lacked sector approval",
+      "regulated work done without authorization"
+    ]
+  },
+  "R-3160.001": {
+    "synonyms": [
+      "unlicensed practice",
+      "missing operating license"
+    ],
+    "phrases": [
+      "company offered regulated AI services without a license",
+      "provider wasn't authorized to practice here"
+    ]
+  },
+  "R-3160.002": {
+    "synonyms": [
+      "professional supervision gap",
+      "missing expert sign-off"
+    ],
+    "phrases": [
+      "no licensed professional checked the output",
+      "clinic used AI without required medical supervision"
+    ]
+  },
+  "R-3160.003": {
+    "synonyms": [
+      "unauthorized investigative search",
+      "warrant scope violation"
+    ],
+    "phrases": [
+      "police ran an AI search without a warrant",
+      "facial recognition search went beyond court approval"
+    ]
+  }
+}

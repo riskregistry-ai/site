@@ -1,0 +1,67 @@
+{
+  "R-4510": {
+    "synonyms": [
+      "algorithmic discrimination",
+      "unfair bias",
+      "unequal treatment"
+    ],
+    "phrases": [
+      "AI treats some groups worse than others",
+      "people disadvantaged because of their background"
+    ]
+  },
+  "R-4510.001": {
+    "synonyms": [
+      "harmful stereotypes",
+      "gender stereotyping",
+      "racial stereotyping"
+    ],
+    "phrases": [
+      "AI always portrays women as assistants",
+      "chatbot repeats demeaning racial stereotypes"
+    ]
+  },
+  "R-4510.002": {
+    "synonyms": [
+      "demographic erasure",
+      "underrepresentation",
+      "exclusionary depictions"
+    ],
+    "phrases": [
+      "image generator leaves out people with disabilities",
+      "AI ignores how people identify themselves"
+    ]
+  },
+  "R-4510.003": {
+    "synonyms": [
+      "unequal resource allocation",
+      "discriminatory denial of opportunities",
+      "disparate impact"
+    ],
+    "phrases": [
+      "hiring algorithm rejected more women",
+      "loan scoring disadvantaged minority applicants"
+    ]
+  },
+  "R-4510.004": {
+    "synonyms": [
+      "unequal error rates",
+      "demographic accuracy gap",
+      "service quality disparity"
+    ],
+    "phrases": [
+      "speech recognition fails for my accent",
+      "face recognition makes more mistakes on darker skin"
+    ]
+  },
+  "R-4510.005": {
+    "synonyms": [
+      "learned human bias",
+      "lasting prejudice from AI"
+    ],
+    "phrases": [
+      "people copied the algorithm's bias into later decisions",
+      "reviewers kept discriminating after AI was removed"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "R-2140": {
+    "synonyms": [
+      "instruction boundary failure",
+      "data as commands",
+      "unintended instruction following"
+    ],
+    "phrases": [
+      "agent followed text that wasn't a command",
+      "model mistook content for permission"
+    ]
+  },
+  "R-2140.001": {
+    "synonyms": [
+      "accidental prompt injection",
+      "document instructions",
+      "quoted command confusion"
+    ],
+    "phrases": [
+      "followed commands in a document it was summarizing",
+      "assistant obeyed an example in an email"
+    ]
+  },
+  "R-2140.002": {
+    "synonyms": [
+      "self-prompting error",
+      "self-authorization",
+      "reasoning trace confusion"
+    ],
+    "phrases": [
+      "agent approved its own request",
+      "bot treated its own draft as a user command"
+    ]
+  }
+}

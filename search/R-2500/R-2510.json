@@ -1,0 +1,130 @@
+{
+  "R-2510": {
+    "synonyms": [
+      "concentrated privileges",
+      "excessive agency",
+      "missing separation of duties"
+    ],
+    "phrases": [
+      "agent has too much power",
+      "model is the only thing enforcing the rules"
+    ]
+  },
+  "R-2510.001": {
+    "synonyms": [
+      "lethal trifecta",
+      "toxic combination",
+      "untrusted input with data egress"
+    ],
+    "phrases": [
+      "assistant reads private files and can send them outside",
+      "untrusted pages can influence outbound messages containing secrets"
+    ]
+  },
+  "R-2510.002": {
+    "synonyms": [
+      "rule of two",
+      "unsafe agent permissions",
+      "unsupervised tool access"
+    ],
+    "phrases": [
+      "agent can read untrusted messages and modify sensitive systems",
+      "no review when an agent mixes outside data and privileged actions"
+    ]
+  },
+  "R-2510.003": {
+    "synonyms": [
+      "excessive agency",
+      "overprivileged agent",
+      "excessive permissions",
+      "least privilege violation",
+      "tool misuse and exploitation",
+      "insecure plugin design"
+    ],
+    "phrases": [
+      "agent has admin rights for a read only task",
+      "assistant can use tools it doesn't need"
+    ]
+  },
+  "R-2510.004": {
+    "synonyms": [
+      "secrets in context",
+      "credential exposure",
+      "API keys in prompts"
+    ],
+    "phrases": [
+      "chatbot can see the API key",
+      "access tokens appear in tool output",
+      "agent can read passwords from its environment"
+    ]
+  },
+  "R-2510.005": {
+    "synonyms": [
+      "prompt based access control",
+      "missing independent authorization",
+      "authorization by prompt alone"
+    ],
+    "phrases": [
+      "only the prompt stops users seeing private data",
+      "model decides who can access a file"
+    ]
+  },
+  "R-2510.006": {
+    "synonyms": [
+      "unprotected inference endpoint",
+      "missing authorization",
+      "unauthenticated AI service"
+    ],
+    "phrases": [
+      "anyone can invoke the tool server",
+      "inference API never checks permissions"
+    ]
+  },
+  "R-2510.007": {
+    "synonyms": [
+      "missing output filter",
+      "model enforced content policy",
+      "improper output handling"
+    ],
+    "phrases": [
+      "responses go straight to users without a separate check",
+      "only the model decides what it can say"
+    ]
+  },
+  "R-2510.008": {
+    "synonyms": [
+      "excessive agency",
+      "missing human approval",
+      "unchecked consequential actions",
+      "human-agent trust exploitation"
+    ],
+    "phrases": [
+      "agent deleted the database without approval",
+      "bot can send payments on its own",
+      "executed a different action from the one approved"
+    ]
+  },
+  "R-2510.009": {
+    "synonyms": [
+      "sandbox isolation failure",
+      "test to production crossover",
+      "live credentials in testing"
+    ],
+    "phrases": [
+      "dry run sent real customer emails",
+      "evaluation agent changed production data",
+      "training job controlled a live device"
+    ]
+  },
+  "R-2510.010": {
+    "synonyms": [
+      "separation of duties failure",
+      "agent self-review",
+      "conflicting agent roles"
+    ],
+    "phrases": [
+      "same agent changes its rules and signs off its own work",
+      "agent can reconfigure run and approve the job"
+    ]
+  }
+}

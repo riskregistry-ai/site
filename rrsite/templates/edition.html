@@ -46,7 +46,7 @@
       <dt>{{ text('common.core') }}</dt><dd class="mono">{{ edition.core }}</dd>
       <dt>{{ text('edition.source_type') }}</dt><dd>{{ edition.axis|pretty|capitalize }}</dd>
     </dl>
-    <div class="actions"><a href="#method">{{ text('common.mapping_method') }}</a><a href="{{ archive }}{{ path }}/">{{ text('edition.pinned') }}</a></div>
+    <div class="actions"><a href="#method">{{ text('common.mapping_method') }}</a>{% if rr.prerelease %}<a href="{{ rr.prerelease }}">{{ text('beta.archive') }}</a>{% else %}<a href="{{ archive }}{{ path }}/">{{ text('edition.pinned') }}</a>{% endif %}</div>
     <div class="actions"><a href="{{ data }}/crosswalks/{{ edition.id }}/edition.json">{{ text('edition.json') }}</a></div>
     <div class="actions"><a href="{{ correction }}">{{ text('common.github_correction') }}</a></div>
   </section>

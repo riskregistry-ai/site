@@ -1,0 +1,57 @@
+{
+  "R-1460": {
+    "synonyms": [
+      "adversarial examples",
+      "input perturbation",
+      "adversarial machine learning"
+    ],
+    "phrases": [
+      "small input changes fooled the classifier",
+      "manipulated data caused a wrong prediction"
+    ]
+  },
+  "R-1460.001": {
+    "synonyms": [
+      "adversarial patch",
+      "image perturbation",
+      "visual misclassification attack"
+    ],
+    "phrases": [
+      "altered road sign fooled the camera",
+      "small changes to an image fooled object detection"
+    ]
+  },
+  "R-1460.002": {
+    "synonyms": [
+      "adversarial text examples",
+      "character perturbation",
+      "text classifier evasion"
+    ],
+    "phrases": [
+      "deliberate typos fooled the classifier",
+      "small wording changes caused a mistranslation"
+    ]
+  },
+  "R-1460.003": {
+    "synonyms": [
+      "adversarial audio examples",
+      "speech recognition evasion",
+      "audio misclassification"
+    ],
+    "phrases": [
+      "altered recording fooled speech recognition",
+      "manipulated sound changed the transcript"
+    ]
+  },
+  "R-1460.004": {
+    "synonyms": [
+      "detector evasion",
+      "adversarial classification evasion",
+      "fraud detector bypass"
+    ],
+    "phrases": [
+      "fraudulent transaction was disguised as normal",
+      "altered harmful file fooled the detection model"
+    ]
+  }
+}

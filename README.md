@@ -4,6 +4,8 @@ Build the site from a selected, verified public distribution. The generator need
 
 Edit website wording in [content.md](content.md). The [editing guide](SITE.md#edit-website-wording) explains the placeholders and how the build uses them.
 
+Edit [search terms](SITE.md#edit-search-terms) in [search/](search/). Each pattern has one file with synonyms and sample queries for the pattern and its risks.
+
 ## Local build
 
 Use Python 3.12 or later with uv and the native libraries for WeasyPrint. On Apple Silicon with Homebrew, set `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` if required by Pango. Install the declared packages and test with
@@ -14,7 +16,7 @@ source .venv/bin/activate
 python -m unittest discover -s tests
 ```
 
-Set RELEASE_DIR to a release directory from a public checkout, MANIFEST_SHA256 to its independently retained manifest digest and OUTPUT to a new directory. Verify the release with its standalone verifier first. Set `SITE_VERSION` to the matching site version, for example `202701.1.1-beta.01` for `202701.1-beta.01`. Choose the origins used for this build.
+Set RELEASE_DIR to a release directory from a public checkout, MANIFEST_SHA256 to its independently retained manifest digest and OUTPUT to a new directory. Verify the release with its standalone verifier first. Set `SITE_VERSION` to the matching site version, for example `202701.1.1-beta.02` for `202701.1-beta.02`. Choose the origins used for this build.
 
 ```sh
 python bundle.py --release "$RELEASE_DIR" --manifest-sha256 "$MANIFEST_SHA256" \
@@ -40,7 +42,7 @@ Publish the [data release](https://github.com/riskregistry-ai/registry/releases)
 Only the first official release can have betas, numbered `01` through `99`. To rehearse the next build locally, use the locked environment above, an authenticated GitHub CLI and Cosign. Choose a new output directory. This reads published inputs and leaves an unsigned local archive.
 
 ```sh
-tag=v202701.1.1-beta.01
+tag=v202701.1.2-beta.02
 python -m rrsite.release --tag "$tag" --generator "$(git rev-parse HEAD)" --output dist
 RR_SITE_ROOT=dist/bundle/www python -m unittest discover -s tests
 ```
@@ -57,7 +59,7 @@ CI checks the registry index on main and the exact registry archive's signature 
 To verify a published build, select its tag independently and run these commands in an empty directory before extracting the archive.
 
 ```sh
-tag=v202701.1.1-beta.01
+tag=v202701.1.1-beta.02
 archive="site-${tag#v}.tar.gz"
 gh release download "$tag" --repo riskregistry-ai/site \
   --pattern "$archive" --pattern "$archive.sigstore.json"

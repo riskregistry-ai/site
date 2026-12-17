@@ -4,13 +4,13 @@
   <h1>{{ title }}</h1>
   {% if prefix %}
     <p class="fine">{{ text('common.core') }} <span class="mono">{{ manifest.core }}</span></p>
-    <p class="lead">{{ manifest.notes }}</p>
+    <p class="lead">{{ release_note }}</p>
     <section><h2>{{ text('release.summary') }}</h2>
       <ul>
         <li>{{ inline('release.structure',
             risk_total=text('common.risk_count', count=rr.core.risks|length),
             browse=prefix ~ '/browse', class_count=rr.core.classes|length,
-            domain_count=rr.core.domains|length, pattern_count=rr.core.patterns|length) }}</li>
+            domain_count=populated_domains, pattern_count=rr.core.patterns|length) }}</li>
         <li>{{ text('release.relationships', count=rr.core.relationships|length) }}</li>
         <li><a href="{{ prefix }}/frameworks/">{{ text('release.editions', count=rr.editions|length) }}</a></li>
       </ul>
@@ -27,19 +27,20 @@
     {% if deprecated %}
     <section><h2>{{ text('release.deprecated') }}</h2><ul>{% for item in deprecated %}<li><a href="{{ prefix }}{{ rpath(item.id) }}">{{ item.id }} {{ item.name }}</a></li>{% endfor %}</ul></section>
     {% endif %}
-  {% elif preview %}
+  {% else %}
+    {% if not preview %}<p class="lead">{{ inline('release.introduction') }}</p>{% endif %}
     <ul class="contents">
+      {% if rr.prerelease or not preview %}
+      <li><h2><a class="mono" href="{{ archive }}/">{{ version }}</a> <span class="chip active">{{ text('beta.current' if rr.prerelease else 'release.current') }}</span></h2>
+        <p>{{ release_note }}</p>
+        <div class="actions"><a href="{{ archive }}/">{{ text('common.release_notes') }}</a><a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a></div>
+      </li>
+      {% endif %}
+      {% if preview %}
       <li><h2><span class="mono">{{ text('release.first') }}</span> {{ text('release.pending') }}</h2>
         <p>{{ inline('release.first_note') }}</p>
       </li>
-    </ul>
-  {% else %}
-    <p class="lead">{{ inline('release.introduction') }}</p>
-    <ul class="contents">
-      <li><h2><a class="mono" href="{{ archive }}/">{{ version }}</a> <span class="chip active">{{ text('release.current') }}</span></h2>
-        <p>{{ manifest.notes }}</p>
-        <div class="actions"><a href="{{ archive }}/">{{ text('common.release_notes') }}</a><a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a></div>
-      </li>
+      {% endif %}
       {% for item in history %}
         <li><h2><a class="mono" href="/releases/{{ item.release }}/">{{ item.release }}</a></h2></li>
       {% endfor %}

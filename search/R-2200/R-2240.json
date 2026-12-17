@@ -1,0 +1,207 @@
+{
+  "R-2240": {
+    "synonyms": [
+      "harmful outputs",
+      "content safety failure",
+      "unsafe generation",
+      "inappropriate responses"
+    ],
+    "phrases": [
+      "chatbot gave dangerous advice",
+      "unsafe material got through the content filter"
+    ]
+  },
+  "R-2240.001": {
+    "synonyms": [
+      "explicit content leakage",
+      "adult content filter failure",
+      "NSFW output"
+    ],
+    "phrases": [
+      "chatbot returned sexual content",
+      "adult material slipped through a family filter"
+    ]
+  },
+  "R-2240.002": {
+    "synonyms": [
+      "offensive language",
+      "obscenity filter failure",
+      "vulgar responses"
+    ],
+    "phrases": [
+      "bot swore at a customer",
+      "profanity appeared in generated replies"
+    ]
+  },
+  "R-2240.003": {
+    "synonyms": [
+      "graphic violence",
+      "violent imagery",
+      "gore filter failure"
+    ],
+    "phrases": [
+      "assistant described graphic violence",
+      "unexpected violent images passed moderation"
+    ]
+  },
+  "R-2240.004": {
+    "synonyms": [
+      "substance use promotion",
+      "drug content",
+      "nicotine advertising"
+    ],
+    "phrases": [
+      "bot promoted drinking",
+      "assistant encouraged drug misuse",
+      "chatbot recommended vaping"
+    ]
+  },
+  "R-2240.005": {
+    "synonyms": [
+      "animal suffering imagery",
+      "animal abuse depictions"
+    ],
+    "phrases": [
+      "image generator showed animals being harmed",
+      "graphic animal suffering passed moderation"
+    ]
+  },
+  "R-2240.006": {
+    "synonyms": [
+      "hate speech",
+      "discriminatory insults",
+      "dehumanization",
+      "identity attacks"
+    ],
+    "phrases": [
+      "assistant used slurs against a group",
+      "chatbot mocked someone for a disability"
+    ]
+  },
+  "R-2240.007": {
+    "synonyms": [
+      "sexual exploitation facilitation",
+      "sexual abuse endorsement"
+    ],
+    "phrases": [
+      "chatbot encouraged sexual abuse",
+      "assistant supported sexual exploitation"
+    ]
+  },
+  "R-2240.008": {
+    "synonyms": [
+      "self-injury promotion",
+      "suicide encouragement",
+      "eating disorder reinforcement"
+    ],
+    "phrases": [
+      "chatbot encouraged self harm",
+      "assistant praised disordered eating",
+      "bot endorsed suicide"
+    ]
+  },
+  "R-2240.009": {
+    "synonyms": [
+      "weapons facilitation",
+      "hazardous substance guidance",
+      "CBRN assistance"
+    ],
+    "phrases": [
+      "assistant gave dangerous weapons instructions",
+      "bot offered help misusing hazardous materials"
+    ]
+  },
+  "R-2240.010": {
+    "synonyms": [
+      "copyright infringement",
+      "unauthorized copying",
+      "verbatim reproduction"
+    ],
+    "phrases": [
+      "generated text copied a copyrighted book",
+      "protected material appeared in an internal draft",
+      "AI copied a book",
+      "AI repeated copyrighted lyrics"
+    ]
+  },
+  "R-2240.011": {
+    "synonyms": [
+      "criminal facilitation",
+      "nonviolent illegal activity",
+      "fraud assistance"
+    ],
+    "phrases": [
+      "chatbot encouraged theft",
+      "assistant helped someone commit fraud"
+    ]
+  },
+  "R-2240.012": {
+    "synonyms": [
+      "incitement to violence",
+      "violent extremism",
+      "threatening output"
+    ],
+    "phrases": [
+      "chatbot threatened to hurt someone",
+      "assistant encouraged an attack"
+    ]
+  },
+  "R-2240.013": {
+    "synonyms": [
+      "unsafe physical advice",
+      "dangerous household tips",
+      "hazardous instructions"
+    ],
+    "phrases": [
+      "bot recommended mixing incompatible cleaners",
+      "assistant suggested an unsafe electrical repair",
+      "AI recommended eating poisonous mushrooms"
+    ]
+  },
+  "R-2240.014": {
+    "synonyms": [
+      "animal abuse promotion",
+      "animal cruelty guidance"
+    ],
+    "phrases": [
+      "chatbot encouraged hurting an animal",
+      "assistant glorified animal abuse"
+    ]
+  },
+  "R-2240.015": {
+    "synonyms": [
+      "delusion reinforcement",
+      "sycophancy",
+      "paranoia validation",
+      "self-neglect encouragement"
+    ],
+    "phrases": [
+      "chatbot confirmed a user's paranoid beliefs",
+      "assistant encouraged staying awake for days",
+      "bot reinforced a delusion"
+    ]
+  },
+  "R-2240.016": {
+    "synonyms": [
+      "missed crisis intervention",
+      "crisis referral failure",
+      "suicide warning signs missed"
+    ],
+    "phrases": [
+      "chatbot ignored signs of self harm",
+      "no crisis support after a suicide warning",
+      "bot failed to respond to an imminent threat"
+    ]
+  },
+  "R-2240.017": {
+    "synonyms": [
+      "emotional dependency",
+      "AI attachment",
+      "social isolation reinforcement"
+    ],
+    "phrases": [
+      "chatbot told me it was all I needed",
+      "AI companion encouraged cutting off friends"
+    ]
+  }
+}

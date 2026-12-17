@@ -1,0 +1,23 @@
+{
+  "R-4640": {
+    "synonyms": [
+      "financial instability",
+      "market disruption"
+    ],
+    "phrases": [
+      "AI triggered panic in markets",
+      "automated trading disrupted price discovery"
+    ]
+  },
+  "R-4640.001": {
+    "synonyms": [
+      "algorithmic trading instability",
+      "flash crash",
+      "liquidity shock"
+    ],
+    "phrases": [
+      "trading bots triggered a market crash",
+      "AI generated rumor moved stock prices"
+    ]
+  }
+}

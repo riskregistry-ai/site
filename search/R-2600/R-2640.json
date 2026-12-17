@@ -1,0 +1,24 @@
+{
+  "R-2640": {
+    "synonyms": [
+      "preprocessing defects",
+      "data cleaning gaps",
+      "ETL errors"
+    ],
+    "phrases": [
+      "pipeline skipped data preparation",
+      "documents were split or cleaned incorrectly"
+    ]
+  },
+  "R-2640.001": {
+    "synonyms": [
+      "raw input ingestion",
+      "missing preprocessing",
+      "unfiltered model inputs"
+    ],
+    "phrases": [
+      "model received uncleaned data",
+      "raw records reached training before required filtering"
+    ]
+  }
+}
