@@ -1,8 +1,31 @@
-"""Generate reading guides for the public site and its versioned documents."""
+"""Generate crawler files and reading guides for the public site."""
 
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from .catalog import canonical_id, record_path
+
+
+def write_crawler_files(site: Path, origin: str, routes):
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for route in sorted(routes):
+        if route != "/404":
+            ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = origin + route
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(
+        site / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
+    (site / "robots.txt").write_text(
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /auth/\n"
+        "Disallow: /api/auth/\n"
+        "Disallow: /account/\n"
+        "Disallow: /accounts/\n"
+        "Disallow: /mcp$\n\n"
+        f"Sitemap: {origin}/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
 
 def write_discovery(site: Path, env):

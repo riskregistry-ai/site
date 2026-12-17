@@ -25,7 +25,7 @@ from .catalog import (
     summary,
 )
 from .content import SiteCopy, external, guide, render_guide
-from .discovery import write_discovery
+from .discovery import write_crawler_files, write_discovery
 from .documents import link as md_link
 from .documents import literal, md_path, write_documents
 from .frameworks import coverage_parts, coverage_types, ordered, part_numbers
@@ -612,6 +612,8 @@ def build(args, *, semantic_dir=None):
         for prefix in ("", "/releases/" + version):
             renderer = Renderer(site, env, catalog, prefix)
             renderer.render()
+            if not prefix:
+                write_crawler_files(site, args.origin, renderer.pages)
             pages.update(renderer.pages)
         write_documents(
             site, pages, args.origin, copy.text("common.release", version=version)

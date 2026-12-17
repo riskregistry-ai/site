@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from html import escape
 from html.parser import HTMLParser
@@ -268,6 +269,7 @@ class References(HTMLParser):
         self.ids = []
         self.h1 = 0
         self.site = None
+        self.canonical = None
         self.twin = None
         self.markdown = None
 
@@ -277,6 +279,7 @@ class References(HTMLParser):
         if tag == "link":
             info = dict(attrs)
             if info.get("rel") == "canonical":
+                self.canonical = info["href"]
                 self.site = urlsplit(info["href"]).netloc
             if info.get("type") == "application/json":
                 self.twin = info["href"]
@@ -493,6 +496,7 @@ class TestSite(unittest.TestCase):
 
         anchors = {}
         fragments = {}
+        current = []
         for name in sorted(paths):
             if name.endswith(".json"):
                 record = json.loads((root / name).read_bytes())
@@ -506,6 +510,11 @@ class TestSite(unittest.TestCase):
             elif name.endswith(".html"):
                 parser = References()
                 parser.feed((root / name).read_text())
+                if name == "releases/index.html" or (
+                    name != "404.html" and not name.startswith("releases/")
+                ):
+                    self.assertIsNotNone(parser.canonical, name)
+                    current.append(parser.canonical)
                 self.assertEqual(parser.h1, 1, name)
                 self.assertIsNotNone(parser.twin, name)
                 self.assertTrue(target(parser.twin).endswith(".json"), name)
@@ -535,6 +544,12 @@ class TestSite(unittest.TestCase):
                         fragments[(page, unquote(url.fragment))] = name
         for (page, anchor), source in fragments.items():
             self.assertIn(anchor, anchors.get(page, set()), (source, page, anchor))
+        sitemap = ET.parse(root / "sitemap.xml").getroot()
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        self.assertEqual(sitemap.tag, ns + "urlset")
+        locations = [node.text for node in sitemap.findall(f"{ns}url/{ns}loc")]
+        self.assertEqual(locations, sorted(current))
+        self.assertEqual(len(locations), len(set(locations)))
 
     def test_navigable_markdown_preserves_source_text_and_release(self):
         self.build(make_release(self.release, quotes=True, secondary=True))

@@ -1,4 +1,4 @@
-"""The two discovery documents describe the selected public release."""
+"""Discovery documents describe the selected public release."""
 
 import re
 import tempfile
@@ -45,6 +45,23 @@ class TestDiscovery(unittest.TestCase):
                     body = path.read_text()
                     self.assertIn(version, body, path)
                     self.assertNotIn("2026-12-14", body, path)
+
+    def test_robots_advertises_the_site_sitemap_and_limits_operational_routes(self):
+        site = self.render("202701.1-beta.02")
+        self.assertEqual(
+            (site / "robots.txt").read_text().splitlines(),
+            [
+                "User-agent: *",
+                "Allow: /",
+                "Disallow: /auth/",
+                "Disallow: /api/auth/",
+                "Disallow: /account/",
+                "Disallow: /accounts/",
+                "Disallow: /mcp$",
+                "",
+                "Sitemap: https://rr.example/sitemap.xml",
+            ],
+        )
 
     def test_index_links_to_current_and_pinned_markdown_and_services(self):
         version = "202701.1-beta.03"

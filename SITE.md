@@ -99,6 +99,8 @@ Keep [browser ranking](rrsite/assets/search.js) and [service ranking](rrquery/se
 
 ## Markdown and discovery
 
+The build writes `/sitemap.xml` from the current HTML pages’ canonical URLs. It includes the release listing and omits the error page and versioned copies. The website’s `/robots.txt` points to that sitemap and asks crawlers to skip the account and authentication paths and the `/mcp` stream. The API host serves its own `/robots.txt` at the web server and excludes only `/mcp`. Both hosts allow all crawler types.
+
 Each HTML page links to a Markdown alternative generated from the same page body. Serve these files as `text/markdown`. The home page is `/index.md`, the framework list is `/frameworks.md`, and a node such as `/frameworks/asd_aa/future-risks.2/` has a sibling at `/frameworks/asd_aa/future-risks.2.md`. The same paths work under `/releases/<release>/`. Links to a specific section use its HTML anchor. Publisher quotations use fenced blocks to preserve the text.
 
 `/llms.txt` indexes the reading paths, data and services. `/llms-full.txt` combines the classification guidance, rules, design decisions and complete registry for the active release. It links to the individual crosswalk decisions so readers can follow the evidence for each risk. Pages identify the release by version. The manifest retains its exact date.
