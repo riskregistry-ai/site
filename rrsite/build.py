@@ -128,9 +128,9 @@ def make_downloads(env, catalog, dest):
         HTML(string=source).write_pdf(dest / "registry.pdf")
 
 
-def correction_url(version, record=None):
-    """Prefill the public registry's issue form using its field IDs."""
-    fields = {"template": "correction.yml", "release": version}
+def issue_url(version, template, record=None):
+    """Prefill the public registry's issue forms using their field IDs."""
+    fields = {"template": f"{template}.yml", "release": version}
     if record:
         fields["record"] = record
     return "https://github.com/riskregistry-ai/registry/issues/new?" + urlencode(fields)
@@ -286,7 +286,7 @@ class Renderer:
             prefix=self.prefix,
             twin="/" + twin.relative_to(self.site).as_posix(),
             markdown=md_path(route),
-            correction=correction_url(self.rr.version, issue_record),
+            correction=issue_url(self.rr.version, "correction", issue_record),
             record_reference=issue_record,
             prose=self.prose,
             rule_links=self.rule_links,
@@ -345,6 +345,71 @@ class Renderer:
         self.records()
         self.frameworks()
         self.guide_pages()
+        self.project_pages()
+
+    def project_pages(self):
+        version = self.rr.version
+        links = {
+            "spec": self.prefix + "/spec",
+            "frameworks": self.prefix + "/frameworks/",
+            "methodology": self.prefix + "/methodology",
+            "licensing": self.prefix + "/use/licensing",
+            "governance": self.prefix + "/governance/",
+            "charter": self.prefix + "/governance/#charter",
+            "help": self.prefix + "/help/",
+            "serve": self.prefix + "/help/#board",
+            "process_mechanics": "https://processmechanics.com/",
+            "biography": "https://processmechanics.com/about/",
+            "model_monster": "https://modelmonster.ai/",
+            "contributors": "https://github.com/riskregistry-ai/registry/blob/main/CONTRIBUTORS.md",
+            "cc0": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "site_issues": "https://github.com/riskregistry-ai/site/issues/new",
+            **{
+                form: issue_url(version, form)
+                for form in ("correction", "proposal", "crosswalk")
+            },
+        }
+        for name, anchors in (
+            ("about", ("purpose", "author", "support", "board")),
+            ("governance", ("review", "charter", "participate")),
+            (
+                "help",
+                (
+                    "submit",
+                    "correction",
+                    "proposal",
+                    "crosswalk",
+                    "review",
+                    "board",
+                    "other",
+                ),
+            ),
+        ):
+            sections = [
+                {
+                    "id": anchor,
+                    "title": self.text(f"{name}.{anchor}_title"),
+                    "markdown": self.text(f"{name}.{anchor}", **links),
+                }
+                for anchor in anchors
+            ]
+            page = {
+                "release": version,
+                "title": self.text(f"{name}.title"),
+                "intro": self.text(f"{name}.intro"),
+                "sections": sections,
+            }
+            self.page(
+                "/" + name,
+                page["title"],
+                "project",
+                "about",
+                page,
+                directory=True,
+                project=page,
+                name=name,
+                links=links,
+            )
 
     def records(self):
         rr = self.rr

@@ -39,12 +39,10 @@
   </section>
   {% endif %}
   <section id="responsibility"><h2>{{ text('licensing.responsibility_title') }}</h2>
-    <p>{{ inline('licensing.responsibility') }}</p>
-    <p>{{ inline('licensing.host') }}</p>
+    <p>{{ inline('licensing.responsibility', about=prefix ~ '/about/', governance=prefix ~ '/governance/') }}</p>
   </section>
   <section id="contribute"><h2>{{ text('common.correction') }}</h2>
-    <p>{{ inline('licensing.proposal') }}</p>
-    {{ block('licensing.steps') }}
+    <p>{{ inline('licensing.proposal', help=prefix ~ '/help/') }}</p>
     <p>{{ inline('licensing.contribution', cc0='https://creativecommons.org/publicdomain/zero/1.0/') }}</p>
     <a class="button" href="{{ correction }}">{{ text('licensing.open_issue') }}</a>
   </section>
@@ -76,6 +74,7 @@
     <ul class="stack">
       <li><a href="{{ prefix }}/methodology">{{ text('nav.classification') }}</a></li>
       <li><a href="{{ prefix }}/use/faq">{{ text('faq.title') }}</a></li>
+      <li><a href="{{ prefix }}/help/">{{ text('nav.help') }}</a></li>
       <li><a href="{{ correction }}">{{ text('common.github_correction') }}</a></li>
     </ul>
   </section>

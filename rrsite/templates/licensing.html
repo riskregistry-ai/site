@@ -31,6 +31,5 @@
 <section id="commercial">
   <h2>{{ text('licensing.commercial_title') }}</h2>
   {{ block('licensing.commercial') }}
-  {% set contact=text('licensing.contact') %}
-  <p><a href="mailto:{{ contact }}">{{ contact }}</a></p>
+  <p>{{ inline('licensing.contact') }}</p>
 </section>

@@ -18,7 +18,7 @@
   <div class="wrap top">
     <a href="{{ prefix }}/" class="wordmark" aria-label="{{ text('nav.home') }}"><span class="brand">{{ text('site.mark') }}</span>{{ text('site.wordmark') }}</a>
     <nav aria-label="{{ text('nav.main') }}" class="main-nav">
-    {% for key,url in [('browse','/browse'),('frameworks','/frameworks/'),('methodology','/methodology'),('releases','/releases/'),('data','/data/'),('use','/use/')] %}
+    {% for key,url in [('browse','/browse'),('frameworks','/frameworks/'),('methodology','/methodology'),('releases','/releases/'),('data','/data/'),('use','/use/'),('about','/about/')] %}
       <a {% if key == section %}aria-current="page"{% endif %} href="{{ ('' if key == 'releases' else prefix) ~ url }}">{{ text('nav.' ~ key) }}</a>
     {% endfor %}
     </nav>
@@ -36,10 +36,14 @@
     </div>
   </div>
 </header>
-{% if section in ['methodology','use'] %}
-{% set tabs=[('classification','/methodology'),('boundaries','/boundaries'),('decisions','/decisions'),('spec','/spec')] if section=='methodology' else [('use','/use'),('faq','/use/faq'),('licensing','/use/licensing')] %}
+{% set tabs={
+  'methodology': [('classification','/methodology'),('boundaries','/boundaries'),('decisions','/decisions'),('spec','/spec')],
+  'use': [('use','/use'),('faq','/use/faq'),('licensing','/use/licensing')],
+  'about': [('about','/about/'),('governance','/governance/'),('help','/help/')]
+}.get(section) %}
+{% if tabs %}
 <nav aria-label="{{ text('nav.' ~ section) }}" class="subnav"><div class="wrap">
-  {% for key,loc in tabs %}<a href="{{ prefix }}{{ loc }}" {% if path==loc %}aria-current="page"{% endif %}>{{ text('nav.' ~ key) }}</a>{% endfor %}
+  {% for key,loc in tabs %}<a {% if path==loc.rstrip('/') %}aria-current="page" {% endif %}href="{{ prefix }}{{ loc }}">{{ text('nav.' ~ key) }}</a>{% endfor %}
 </div></nav>
 {% endif %}
 {% if prefix %}
@@ -58,6 +62,9 @@
     {% endif %}
   </div>
   <nav aria-label="{{ text('nav.footer') }}">
+    <a href="{{ prefix }}/about/">{{ text('nav.about') }}</a>
+    <a href="{{ prefix }}/governance/">{{ text('nav.governance') }}</a>
+    <a href="{{ prefix }}/help/">{{ text('nav.help') }}</a>
     <a href="{{ prefix }}/use/faq">{{ text('nav.faq') }}</a>
     <a href="{{ prefix }}/use/licensing">{{ text('nav.terms') }}</a>
     <a href="{{ prefix }}/data/">{{ text('common.downloads') }}</a>

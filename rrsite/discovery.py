@@ -42,6 +42,9 @@ def write_discovery(site: Path, env):
         entry("faq.title", "/use/faq.md"),
         entry("nav.licensing", "/use/licensing.md"),
         entry("nav.releases", "/releases.md"),
+        entry("about.title", "/about.md"),
+        entry("governance.title", "/governance.md"),
+        entry("help.title", "/help.md"),
         f"\n## {text('nav.methodology')}\n",
         entry("method.title", "/methodology.md"),
         entry("spec.title", "/spec.md"),
@@ -66,6 +69,9 @@ def write_discovery(site: Path, env):
             ("browse", "browse.title"),
             ("frameworks", "data.crosswalks"),
             ("use/licensing", "nav.licensing"),
+            ("about", "about.title"),
+            ("governance", "governance.title"),
+            ("help", "help.title"),
         ):
             full.write(entry(label, f"{archive}/{name}.md") + "\n")
         for name in ("methodology", "spec", "decisions"):

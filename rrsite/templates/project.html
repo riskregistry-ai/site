@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="split">
+<article class="reading">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ project.intro }}</p>
+  {% for part in project.sections %}
+  <section id="{{ part.id }}">
+    <h2>{{ part.title }}</h2>
+    {{ block(name ~ '.' ~ part.id, **links) }}
+  </section>
+  {% endfor %}
+</article>
+<aside class="panel">
+  <h2 class="eyebrow">{{ text('common.contents') }}</h2>
+  <ul class="stack">
+    {% for part in project.sections %}
+    <li><a href="#{{ part.id }}">{{ part.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <section>
+    <h3>{{ text('use.more') }}</h3>
+    <ul class="stack">
+      {% for item in ('about','governance','help') if item != name %}
+      <li><a href="{{ prefix }}/{{ item }}/">{{ text('nav.' ~ item) }}</a></li>
+      {% endfor %}
+      <li><a href="{{ prefix }}/use/faq">{{ text('nav.faq') }}</a></li>
+    </ul>
+  </section>
+</aside>
+</div>
+{% endblock %}

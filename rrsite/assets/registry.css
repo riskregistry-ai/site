@@ -993,7 +993,7 @@ tbody tr:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 970px) {
+@media (max-width: 1080px) {
   .top {
     flex-wrap: wrap;
     gap: 6px 20px;
@@ -1034,9 +1034,7 @@ tbody tr:hover {
   }
   .main-nav {
     font-size: 14px;
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: space-between;
+    column-gap: 16px;
   }
   .subnav .wrap {
     column-gap: 16px;
@@ -1123,12 +1121,6 @@ tbody tr:hover {
   }
   .button {
     max-width: 100%;
-  }
-}
-@media (max-width: 370px) {
-  .main-nav {
-    display: flex;
-    gap: 0 14px;
   }
 }
 @media print {

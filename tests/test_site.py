@@ -649,6 +649,70 @@ class TestSite(unittest.TestCase):
             self.assertNotIn("Download proposal template", page)
             self.assertIn("https://creativecommons.org/publicdomain/zero/1.0/", page)
 
+    def test_project_pages_and_proposal_forms(self):
+        version = "202701.1-beta.02"
+        self.build(make_release(self.release, version))
+        for prefix in ("", "/releases/" + version):
+            root = self.site / prefix.lstrip("/")
+            home = self.page(prefix + "/")
+            for name in ("about", "governance", "help"):
+                with self.subTest(prefix=prefix, name=name):
+                    path = f"{prefix}/{name}"
+                    page = self.page(path)
+                    self.assertIn(f'href="{path}/"', home)
+                    self.assertIn(f'aria-current="page" href="{path}/"', page)
+                    self.assertIn(f"/{name}.md", (self.site / "llms.txt").read_text())
+                    data = read_json(root / (name + ".json"))
+                    self.assertEqual(data["release"], version)
+                    md = (root / (name + ".md")).read_text()
+                    self.assertIn(data["title"], md)
+                    for part in data["sections"]:
+                        self.assertIn(part["title"], md)
+                        self.assertIn(f'id="{part["id"]}"', page)
+            about = self.page(prefix + "/about")
+            self.assertIn("Van Lindberg", about)
+            self.assertIn("primary author", about)
+            self.assertIn("https://modelmonster.ai/", about)
+            self.assertIn("https://processmechanics.com/", about)
+            self.assertIn("on the same terms", about)
+            self.assertIn("CONTRIBUTORS.md", about)
+            governance = (root / "governance.md").read_text()
+            self.assertIn("Draft charter", governance)
+            self.assertIn("is forming", governance)
+            self.assertIn("three of five", governance)
+            self.assertIn("nonvoting", governance)
+            self.assertIn(f"{prefix}/governance/#charter", about)
+            help_page = self.page(prefix + "/help")
+            self.assertIn(
+                "https://github.com/riskregistry-ai/site/issues/new", help_page
+            )
+            self.assertIn(
+                "https://creativecommons.org/publicdomain/zero/1.0/", help_page
+            )
+            self.assertIn(f"{prefix}/help/", self.page(prefix + "/use/licensing"))
+            parser = References()
+            parser.feed(help_page)
+            forms = [
+                url
+                for tag, url in parser.links
+                if tag == "a" and url.path == "/riskregistry-ai/registry/issues/new"
+            ]
+            self.assertCountEqual(
+                [parse_qs(url.query) for url in forms],
+                [
+                    {"template": [f"{name}.yml"], "release": [version]}
+                    for name in ("correction", "proposal", "crosswalk")
+                ],
+            )
+            md = (root / "help.md").read_text()
+            for document in (help_page, md, (root / "help.json").read_text()):
+                self.assertIn("van(at)riskregistry.ai", document)
+                self.assertNotIn("van@riskregistry.ai", document)
+                self.assertNotIn("mailto:van", document)
+            for url in forms:
+                self.assertIn(f"({url.geturl()})", md)
+        self.check_documents(self.site)
+
     def test_licensing_uses_the_selected_distribution(self):
         grant = "# Additional permissions\n\n## 1. Terms\n\nUnique **test clause**.\n\n<script>bad()</script>"
         self.build(make_release(self.release, permissions=grant))
@@ -666,15 +730,14 @@ class TestSite(unittest.TestCase):
             self.assertNotIn("Publication and redistribution terms are pending", page)
             self.assertIn("What you want to do", page)
             self.assertIn("AI Risk Registry Contributors", page)
-            self.assertIn('href="mailto:licensing@riskregistry.ai"', page)
             markdown = (
                 self.site / (prefix + "/use/licensing.md").lstrip("/")
             ).read_text()
             self.assertIn("AI Risk Registry Contributors", markdown)
-            self.assertIn(
-                "[licensing@riskregistry.ai](mailto:licensing@riskregistry.ai)",
-                markdown,
-            )
+            for document in (page, markdown):
+                self.assertIn("licensing(at)riskregistry.ai", document)
+                self.assertNotIn("licensing@riskregistry.ai", document)
+                self.assertNotIn("mailto:licensing", document)
             self.assertEqual(page.count("<td>No</td>"), 10)
             self.assertEqual(page.count("<td><strong>Yes</strong></td>"), 2)
             self.assertIn(

@@ -20,9 +20,11 @@ The release's node coverage is authoritative. A claim with `kind: covered` can h
 
 Rule links use the actual headings and anchors from the release's classification scheme. Maintain the short explanation for each numbered rule in `rule.summary_N` in [content.md](content.md). The boundary comparison includes every pattern with at least two risks. The counts come from the selected hierarchy.
 
-## Corrections
+## About, governance and contributions
 
-Correction links open [the registry issue form](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml) with the selected release and, where available, the record, framework node or mapping. Keep the `release` and `record` field IDs in the registry repository's `.github/ISSUE_TEMPLATE/correction.yml` in sync with `correction_url` in the generator. The contributor confirms the CC0 dedication on GitHub before submitting. The site stores no reports.
+Edit the `about.*`, `governance.*` and `help.*` entries in [content.md](content.md). The five board profile placeholders sit under a single-hash editor heading and stay out of the published pages. As members are seated, put their details in `about.board`. Keep the charter marked as a draft until the board adopts it. Keep both contact addresses in the plain-text `(at)` format.
+
+Help links to the public registry's `correction.yml`, `proposal.yml` and `crosswalk.yml` forms. Keep their names and `release` field IDs in sync with `issue_url` in the generator. The [correction form](https://github.com/riskregistry-ai/registry/issues/new?template=correction.yml) also accepts `record` to prefill a page, framework node or mapping. The contributor confirms the CC0 dedication on GitHub before submitting. The site stores no reports.
 
 ## Licensing page
 

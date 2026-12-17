@@ -1076,7 +1076,7 @@ Commercial licensing terms apply equally to all vendors, including organizations
 
 ## licensing.contact
 
-licensing@riskregistry.ai
+Email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
 
 ## licensing.release_title
 
@@ -1096,21 +1096,11 @@ Editorial responsibility
 
 ## licensing.responsibility
 
-Risk Registry maintains the definitions and mappings. Reviewers reach independent judgments before reconciling them against the evidence. Maintainers publish approved changes in versioned releases.
-
-## licensing.host
-
-Model Monster supports the registry by providing hosting.
+Read about the registry’s [authors and support]({{ about }}) and [how changes are reviewed and approved]({{ governance }}).
 
 ## licensing.proposal
 
-We review corrections in GitHub Issues. Reports are public, so leave out confidential information.
-
-## licensing.steps
-
-1. Name the record and release. For a mapping, include the edition and source node.
-2. Quote the statement in question and give a concrete counterexample or identify a factual error.
-3. Suggest wording and cite the source or nearby record that supports it.
+Reports on GitHub are public. Leave out confidential information. See [Help and contributions]({{ help }}) to propose a new risk, a crosswalk or another change.
 
 ## licensing.contribution
 
@@ -1119,6 +1109,218 @@ The form asks you to dedicate your original contributions to the public domain u
 ## licensing.open_issue
 
 Open correction form on GitHub
+
+# About the registry
+
+## about.title
+
+About the AI Risk Registry
+
+## about.intro
+
+The AI Risk Registry provides a unified, repeatable, vendor-neutral way to identify, classify and list risks associated with artificial intelligence.
+
+## about.purpose_title
+
+Why a common registry?
+
+## about.purpose
+
+Two frameworks can give the same risk different names. A single category in one framework may cover several risks that another treats separately. Those differences make it hard to compare assessments or see what either one leaves out.
+
+The registry gives each distinct risk a stable identifier and a definition. It publishes the [rules for distinguishing risks]({{ spec }}) and explains how they correspond to the terms used in [other frameworks]({{ frameworks }}).
+
+Our goal is for two professionals examining the same circumstances to identify the same risk, whatever framework, method or software they use.
+
+## about.author_title
+
+Founder and primary author
+
+## about.author
+
+**Van Lindberg** created the AI Risk Registry and is the primary author of its classification scheme, risk definitions and crosswalks.
+
+Van is a lawyer and software developer whose work focuses on AI governance, technology law and open source. He runs [Process Mechanics]({{ process_mechanics }}) and founded [Model Monster]({{ model_monster }}). He wrote *Intellectual Property and Open Source* (O’Reilly), served as chair of the Python Software Foundation and co-chairs the Practising Law Institute’s annual program on artificial intelligence.
+
+[Full biography]({{ biography }}) · [Registry contributors]({{ contributors }})
+
+## about.support_title
+
+Support and affiliations
+
+## about.support
+
+Model Monster, the company Van founded, provides hosting and infrastructure support. It licenses the registry on the same terms as other companies. Supporting or licensing the registry gives an organization no special role in deciding how risks are classified or which changes are approved.
+
+## about.board_title
+
+Editorial Board
+
+## about.board
+
+We are forming a five-member Editorial Board to review changes and approve registry releases. We welcome people with experience in security, AI engineering, governance and audit, law and regulation, and the effects of AI on people and communities.
+
+[Read the draft charter]({{ charter }}) · [Express interest in serving]({{ serve }})
+
+# Editorial Board roster (editor notes only)
+
+After each appointment, move the completed profile into `about.board` above. Publish only seated members. Update the recruitment language when the board is full.
+
+1. **[Name]** · [Affiliation] · [Term ends] · [Relevant experience]
+2. **[Name]** · [Affiliation] · [Term ends] · [Relevant experience]
+3. **[Name]** · [Affiliation] · [Term ends] · [Relevant experience]
+4. **[Name]** · [Affiliation] · [Term ends] · [Relevant experience]
+5. **[Name]** · [Affiliation] · [Term ends] · [Relevant experience]
+
+# Governance
+
+## governance.title
+
+Governance
+
+## governance.intro
+
+The Editorial Board is forming. Van Lindberg, the founder and primary author, currently decides which changes to include and approves beta releases.
+
+## governance.review_title
+
+How proposals are reviewed
+
+## governance.review
+
+Anyone can [propose a change]({{ help }}). Reviewers apply the [classification rules]({{ spec }}) to the evidence and reach their own conclusions before comparing them. They consider nearby risks and test competing interpretations against concrete cases. The editor records the decision and its reasons.
+
+For example, a proposed crosswalk might say that a framework requirement and a registry risk cover exactly the same situations. Reviewers look for a case covered by the requirement alone and a case covered by the risk alone. A single valid counterexample rules out an exact match, even if every reviewer initially agreed.
+
+The [methodology]({{ methodology }}) explains how these judgments inform the published crosswalks.
+
+## governance.charter_title
+
+Draft charter of the Editorial Board
+
+## governance.charter
+
+**This draft has not been adopted.** As soon as all five founding members are seated, their first order of business will be to consider this charter, amend it if needed and vote on adoption. Adoption requires at least three affirmative votes. The board will then consider whether to approve the existing registry as the starting point for future releases.
+
+### Responsibilities
+
+The board has final authority over the content of the registry. It reviews and approves changes to the classification rules, hierarchy, risk definitions, relationships, methodology and crosswalks. It approves each registry release before publication.
+
+The founding editor, Van Lindberg, serves in a nonvoting role. The editor coordinates reviews, prepares proposals, participates in discussions and publishes approved releases. Maintainers handle website design, search and infrastructure. Ownership and licensing are outside the board’s remit.
+
+### Membership and terms
+
+The board has five voting members. It may expand to seven by amending this charter. Members serve in their individual capacities. No two voting members may have the same employer. Sponsors and licensees have no reserved seats.
+
+The founder selects the first five members after a public invitation. Thereafter, the remaining members select replacements and decide renewals following an open call for nominations. A member does not vote on their own renewal.
+
+Terms are three years and renewable. To stagger the first appointments, one member serves an initial one-year term, two serve two years and two serve three years.
+
+### Independence and conflicts
+
+Members disclose their affiliations publicly. A member with a material conflict on a proposal discloses it and takes no part in deliberations or voting on that proposal. The decision record notes the recusal.
+
+### Deliberation
+
+Members first examine the proposed change, the relevant sources and the rules independently. They then compare their reasoning with one another and with the editorial review. The board considers each alternative raised, even if only one member proposes it.
+
+The board discusses every proposed change before voting. When members disagree, they identify the fact, interpretation or boundary at issue and test the alternatives. For a change to a definition, they check which cases would enter or leave its scope and which existing mappings would be affected. A proposal that changes materially during discussion returns for review in its revised form.
+
+### Decisions and releases
+
+Decisions require a majority of the full board. At least three of five members or four of seven must vote in favor. The same rule applies to appointments, renewals, releases and charter amendments.
+
+The board may vote on a group of changes together. Any member may request a separate vote on a particular change. If a proposal lacks the required majority, the existing text stands.
+
+The board publishes its decisions, reasons and vote totals, including any unresolved substantive objections. Each release identifies the changes approved for publication.
+
+## governance.participate_title
+
+Participate
+
+## governance.participate
+
+[Suggest a change to the registry]({{ help }}) or [express interest in serving on the board]({{ serve }}).
+
+# Help and contributions
+
+## help.title
+
+Help and contributions
+
+## help.intro
+
+Anyone can suggest a correction, propose a new risk or recommend a framework to map. Choose the form that best fits your proposal.
+
+## help.submit_title
+
+Submitting a proposal
+
+## help.submit
+
+Sign in to GitHub, complete the relevant form and submit it as a public issue. You can follow the discussion and respond to questions there. Leave out confidential information and personal details about anyone involved in an incident.
+
+Each registry form asks you to dedicate your own original contribution to the public domain under [CC0 1.0 Universal]({{ cc0 }}). Link to third-party sources so reviewers can consult them.
+
+## help.correction_title
+
+Correct an existing entry
+
+## help.correction
+
+Give the release and the identifier or page. Point to the statement that is wrong or describe a concrete case the current wording gets wrong. Suggest a correction. For a mapping, include the framework edition, source identifier and risk ID.
+
+The correction link on a record or framework page fills in the release and reference for you.
+
+[Propose a correction]({{ correction }})
+
+## help.proposal_title
+
+Propose an addition or change
+
+## help.proposal
+
+Suggest a new risk, a split or merger, a causal relationship, or a change to the hierarchy, rules or guidance. Describe what would change and why.
+
+For a new risk, give an example and explain how a reviewer could distinguish it from the closest existing risk. For a causal link, describe how one risk could lead to the other.
+
+[Propose an addition or change]({{ proposal }})
+
+## help.crosswalk_title
+
+Suggest a new crosswalk
+
+## help.crosswalk
+
+Name the publisher, framework or standard and edition. Link to the source, identify the sections you want compared and explain who would use the crosswalk. You can suggest a new edition of a framework we already cover. You do not need to prepare the mapping yourself.
+
+[Propose a new crosswalk]({{ crosswalk }})
+
+## help.review_title
+
+What happens next?
+
+## help.review
+
+The editor and reviewers compare the proposal with the sources, classification rules and related entries. They may ask for an example or suggest different wording. Approved changes appear in a new release. [Governance]({{ governance }}) explains who makes these decisions while the Editorial Board is forming.
+
+## help.board_title
+
+Interested in serving on the Editorial Board?
+
+## help.board
+
+We are recruiting the first five voting members. Members will review proposed changes, discuss how risks should be classified and vote on releases. We welcome applications from people with different professional backgrounds and perspectives.
+
+Read the [draft charter]({{ charter }}), then email Van Lindberg at **van(at)riskregistry.ai**. Replace `(at)` with `@`. Tell us a little about your background, relevant experience and why you would like to serve.
+
+## help.other_title
+
+Website issues and licensing
+
+## help.other
+
+[Report a website problem]({{ site_issues }}) with the page URL, what happened and what you expected. For questions about using the registry in a product, see [licensing and additional permissions]({{ licensing }}).
 
 # Missing pages
 
@@ -1194,6 +1396,18 @@ Data & API
 
 Using the risks
 
+## nav.about
+
+About
+
+## nav.governance
+
+Governance
+
+## nav.help
+
+Help and contributions
+
 ## nav.spec
 
 Identifier scheme
@@ -1264,7 +1478,7 @@ Release
 
 ## nav.terms
 
-Licensing and contributions
+Licensing
 
 # Shared labels
 
