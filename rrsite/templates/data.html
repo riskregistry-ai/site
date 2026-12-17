@@ -18,6 +18,25 @@
       <ul class="stack">{% for name in manifest.files|sort %}<li><a class="mono" href="{{ data }}/{{ name|urlencode }}">{{ name }}</a></li>{% endfor %}</ul>
     </details>
   </section>
+  <section id="csv">
+    <h2>{{ text('data.csv') }}</h2>
+    <p>{{ text('data.csv_intro', version=version) }}</p>
+    <div class="actions">
+      <a class="button" download href="{{ data }}/risks.csv">{{ text('data.csv_risks') }}</a>
+      <a class="button" download href="{{ data }}/relationships.csv">{{ text('data.csv_relationships') }}</a>
+    </div>
+    {% if rr.editions %}
+    <details class="disclosure">
+      <summary>{{ text('data.csv_editions') }}</summary>
+      <p>{{ inline('data.csv_direction', method=prefix ~ '/methodology#links') }}</p>
+      <ul class="stack">
+        {% for key,edition in rr.editions.items() %}
+        <li><a download="{{ key }}-mappings.csv" href="{{ data }}/crosswalks/{{ key }}/mappings.csv">{{ edition.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+  </section>
   <section id="api">
     <h2>{{ text('data.query_api') }}</h2>
     <p>{{ inline('data.parameters', api=api, openapi=api ~ '/openapi.json', version=version) }}</p>
@@ -50,7 +69,12 @@
 <aside class="panel">
   <h2 class="eyebrow">{{ text('common.reference') }}</h2>
   <section><h3>{{ text('common.contents') }}</h3>
-    <ul class="stack"><li><a href="#downloads">{{ text('common.downloads') }}</a></li><li><a href="#api">{{ text('data.query_api') }}</a></li><li><a href="#mcp">{{ text('data.mcp') }}</a></li></ul>
+    <ul class="stack">
+      <li><a href="#downloads">{{ text('common.downloads') }}</a></li>
+      <li><a href="#csv">{{ text('data.csv') }}</a></li>
+      <li><a href="#api">{{ text('data.query_api') }}</a></li>
+      <li><a href="#mcp">{{ text('data.mcp') }}</a></li>
+    </ul>
   </section>
   <section><h3>{{ text('data.formats') }}</h3>
     <ul class="stack"><li><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}.json">{{ sample.id }}.json</a></li>

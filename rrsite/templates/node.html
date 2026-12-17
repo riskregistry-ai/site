@@ -7,7 +7,23 @@
   <div class="actions"><span class="mono record-id">{{ node.id }}</span>{{ tag(node.fit) }}<span class="eyebrow">{{ text('common.coverage') }}</span></div>
   <h1>{{ node_label(edition.id,node) }}</h1>
   <p class="fine">{{ node.axis|pretty|capitalize }} · {{ text('node.one_link') if node.mappings|length == 1 else text('node.link_count', count=node.mappings|length) }}</p>
-  <section>
+  <p class="lead">{{ summary_text }}</p>
+  <section id="links">
+    <h2>{{ text('node.links') }}</h2>
+    {% if node.mappings %}
+      <p class="muted small">{{ inline('node.direction') }}</p>
+      <div class="table" role="region" aria-label="{{ text('node.links_table') }}" tabindex="0">
+        <table><thead><tr><th>{{ text('common.risk') }}</th><th>{{ text('node.relation') }}</th></tr></thead><tbody>
+        {% for link in node.mappings %}
+        <tr><td>{{ ref(rr.records[link.risk_id]) }}</td>
+          <td>{{ relation(edition.id,node.id,link) }}</td>
+        </tr>
+        {% endfor %}
+        </tbody></table>
+      </div>
+    {% else %}<p>{{ inline('node.no_links') }}</p>{% endif %}
+  </section>
+  <section id="details">
     <h2>{{ text('node.contents') }}</h2>
     {% if node.claims %}
     <p class="muted small">{{ inline('node.parts') }}</p>
@@ -24,7 +40,7 @@
         {% if claim.get("inverted") %}<p><strong>{{ text('node.failure') }}</strong> · {{ claim.inverted }}</p>{% endif %}
         {% if claim.reason %}<p>{{ prose(claim.reason) }}</p>{% endif %}
         {% if part.cited %}
-        <h3>{{ text('node.evidence') }}</h3>
+        <h3>{{ text('node.requirements') }}</h3>
         {% for source in part.cited %}
           <p><a href="{{ prefix }}{{ npath(edition.id,part.parent) }}/#claim-{{ source.number }}">{{ part.parent }} · {{ text('node.part', number=source.number) }}</a>
           {{ tag(source.status) }} {{ source.claim.get('control') or source.claim.reason }}</p>
@@ -45,21 +61,6 @@
     </ul>
     {% else %}<p>{{ inline('node.no_parts') }}</p>{% endif %}
   </section>
-  <section id="links">
-    <h2>{{ text('node.links') }}</h2>
-    {% if node.mappings %}
-      <p class="muted small">{{ inline('node.direction') }}</p>
-      <div class="table" role="region" aria-label="{{ text('node.links_table') }}" tabindex="0">
-        <table><thead><tr><th>{{ text('common.risk') }}</th><th>{{ text('node.relation') }}</th></tr></thead><tbody>
-        {% for link in node.mappings %}
-        <tr><td>{{ ref(rr.records[link.risk_id]) }}</td>
-          <td>{{ relation(edition.id,node.id,link) }}</td>
-        </tr>
-        {% endfor %}
-        </tbody></table>
-      </div>
-    {% else %}<p>{{ inline('node.no_links') }}</p>{% endif %}
-  </section>
   {% if node.dropped %}
   <section><details class="disclosure"><summary>{{ text('node.alternatives', count=node.dropped|length) }}</summary>
     <ul class="contents">
@@ -77,7 +78,8 @@
     <a href="{{ prefix }}{{ epath(edition.id) }}/#method">{{ text('node.method') }}</a>
   </section>
   <section><h3>{{ text('common.contents') }}</h3>
-    <a href="#links">{{ text('node.links_table') }}</a>
+    <a href="#links">{{ text('node.links_table') }}</a><br>
+    <a href="#details">{{ text('node.contents') }}</a>
   </section>
 {% endcall %}
 </div>

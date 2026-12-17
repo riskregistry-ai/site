@@ -15,11 +15,7 @@
     <div class="arrow" aria-hidden="true">→</div>
     <div><span class="eyebrow">{{ text('common.framework_node') }}</span><a href="{{ prefix }}{{ npath(edition.id,node.id) }}/"><span class="mono">{{ node.id }}</span> {{ node_label(edition.id,node) }}</a></div>
   </div>
-  {% if link.basis=="direct" %}
-    <p class="lead">{{ inline('link.control' if node.axis=='control' else 'link.direct', relation=text('relation.' ~ link.relation)) }}</p>
-  {% else %}
-    <p class="lead">{{ inline('link.context', basis=link.basis|pretty) }}</p>
-  {% endif %}
+  <p class="lead">{{ summary_text }}</p>
   {% if link.secondary %}<p class="small muted">{{ inline('link.secondary') }}</p>{% endif %}
   {{ publisher_quote(link.get("decision_card", {}).get("display_quote")) }}
   <section><h2>{{ text('link.reasoning') }}</h2>

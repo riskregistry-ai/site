@@ -5,7 +5,7 @@
 <div class="split">
 <article>
   <h1>{{ edition.name }}</h1>
-  <p class="fine">{{ text('edition.summary', nodes=edition.nodes|length, risks=edition.risk_count) }}</p>
+  <p class="lead">{{ summary_text }}</p>
   {% set fits = coverage_types([edition]) %}
   <div class="coverage">
     {% for fit in fits %}<div><span class="eyebrow">{{ text('frameworks.' ~ fit ~ '_title') }}</span><strong>{{ edition.counts[fit] }}</strong></div>{% endfor %}

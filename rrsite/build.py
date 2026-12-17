@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import shutil
+from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlencode
@@ -28,7 +29,17 @@ from .content import SiteCopy, external, guide, render_guide
 from .discovery import write_crawler_files, write_discovery
 from .documents import link as md_link
 from .documents import literal, md_path, write_documents
-from .frameworks import coverage_parts, coverage_types, ordered, part_numbers
+from .exports import write_csv_exports
+from .frameworks import (
+    coverage_parts,
+    coverage_types,
+    edition_summary,
+    link_summary,
+    node_summary,
+    ordered,
+    part_numbers,
+)
+from .metadata import page_metadata
 from .search import build_index
 from .versions import FIRST, prerelease_url
 
@@ -114,6 +125,7 @@ def markdown_record(catalog, item, text, base):
 def make_downloads(env, catalog, dest):
     """Generate readable exports from the same public records as the HTML views."""
     text = env.globals["text"]
+    write_csv_exports(catalog, dest, env.globals["origin"])
     base = env.globals["origin"] + env.globals["archive"]
     if "registry.md" not in catalog.manifest["files"]:
         with (dest / "registry.md").open("w", encoding="utf-8") as out:
@@ -191,6 +203,10 @@ def environment(catalog, args, history, copy):
         node_label=node_label,
         lpath=link_path,
         labels=lambda item: labels(item, copy.text),
+        edition_names={
+            key: copy.entries.get("short." + key, edition["name"])
+            for key, edition in catalog.editions.items()
+        },
         relation_label=lambda row: relation_label(row, copy.text),
         ordered=ordered,
         coverage_types=coverage_types,
@@ -279,8 +295,10 @@ class Renderer:
         twin = Path(f"{stem}.json")
         write_json(twin, payload)
         output = self.env.get_template(template + ".html").render(
+            meta=page_metadata(
+                self.env.globals, self.prefix, path, template, title, context
+            ),
             path=path,
-            route=route,
             title=title,
             section=section,
             prefix=self.prefix,
@@ -450,6 +468,7 @@ class Renderer:
             directory=True,
         )
         for key, edition in rr.editions.items():
+            short_name = self.env.globals["edition_names"][key]
             self.page(
                 edition_path(key),
                 edition["name"],
@@ -462,13 +481,17 @@ class Renderer:
                 },
                 directory=True,
                 edition=edition,
+                summary_text=edition_summary(self.text, edition),
                 issue_record=key,
             )
+            labels = Counter(node_label(key, n).casefold() for n in edition["nodes"])
             for node in edition["nodes"]:
                 node_id = node["id"]
+                label = node_label(key, node)
+                ambiguous = labels[label.casefold()] > 1
                 self.page(
                     node_path(key, node_id),
-                    node_label(key, node),
+                    label,
                     "node",
                     "frameworks",
                     {
@@ -479,6 +502,8 @@ class Renderer:
                     directory=True,
                     edition=edition,
                     node=node,
+                    ambiguous=ambiguous,
+                    summary_text=node_summary(self.text, short_name, edition, node),
                     parts=coverage_parts(key, node, rr.nodes),
                     issue_record=f"{key} / {node_id}",
                 )
@@ -497,8 +522,12 @@ class Renderer:
                         },
                         edition=edition,
                         node=node,
+                        ambiguous=ambiguous,
                         link=link,
                         item=rr.records[rid],
+                        summary_text=link_summary(
+                            self.text, short_name, edition, node, link, rr.records[rid]
+                        ),
                         issue_record=f"{key} / {node_id} / {rid}",
                     )
 

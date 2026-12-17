@@ -77,6 +77,8 @@ def write_discovery(site: Path, env):
         f"\n## {text('home.data.title')}\n",
         entry("discovery.full", "/llms-full.txt"),
         entry("discovery.registry", f"{data}/registry.md"),
+        entry("data.csv_risks", f"{data}/risks.csv"),
+        entry("data.csv_relationships", f"{data}/relationships.csv"),
         entry("discovery.data", "/data.md"),
         entry("discovery.manifest", f"{data}/manifest.json"),
         f"- [{text('discovery.openapi')}]({values['api']}/openapi.json) "

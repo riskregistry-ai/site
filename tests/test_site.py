@@ -272,8 +272,19 @@ class References(HTMLParser):
         self.canonical = None
         self.twin = None
         self.markdown = None
+        self.title = ""
+        self.meta = {}
+        self.schema = None
+        self.reading = None
 
     def handle_starttag(self, tag, attrs):
+        if tag == "title":
+            self.reading = tag
+        if tag == "script" and dict(attrs).get("type") == "application/ld+json":
+            self.reading = tag
+        if tag == "meta":
+            info = dict(attrs)
+            self.meta[info.get("property") or info.get("name")] = info.get("content")
         if tag == "h1":
             self.h1 += 1
         if tag == "link":
@@ -290,6 +301,16 @@ class References(HTMLParser):
                 self.links.append((tag, urlsplit(value)))
             if name == "id":
                 self.ids.append(value)
+
+    def handle_data(self, data):
+        if self.reading == "title":
+            self.title += data
+        if self.reading == "script":
+            self.schema = json.loads(data)
+
+    def handle_endtag(self, tag):
+        if self.reading == tag:
+            self.reading = None
 
 
 class TestSite(unittest.TestCase):
@@ -497,6 +518,7 @@ class TestSite(unittest.TestCase):
         anchors = {}
         fragments = {}
         current = []
+        titles = {}
         for name in sorted(paths):
             if name.endswith(".json"):
                 record = json.loads((root / name).read_bytes())
@@ -515,6 +537,29 @@ class TestSite(unittest.TestCase):
                 ):
                     self.assertIsNotNone(parser.canonical, name)
                     current.append(parser.canonical)
+                    title = parser.title.casefold()
+                    self.assertNotIn(title, titles, (name, titles.get(title)))
+                    titles[title] = name
+                    self.assertTrue(parser.title.strip(), name)
+                    self.assertTrue(parser.meta["description"].strip(), name)
+                    self.assertEqual(parser.schema["url"], parser.canonical, name)
+                    self.assertEqual(parser.meta["og:url"], parser.canonical, name)
+                    self.assertEqual(parser.schema["name"], parser.title, name)
+                    self.assertEqual(
+                        parser.schema["description"], parser.meta["description"], name
+                    )
+                    for prefix in ("og:", "twitter:"):
+                        self.assertEqual(
+                            parser.meta[prefix + "title"], parser.title, name
+                        )
+                        self.assertEqual(
+                            parser.meta[prefix + "description"],
+                            parser.meta["description"],
+                            name,
+                        )
+                        image = urlsplit(parser.meta[prefix + "image"])
+                        self.assertEqual(image.netloc, parser.site, name)
+                        target(image.path)
                 self.assertEqual(parser.h1, 1, name)
                 self.assertIsNotNone(parser.twin, name)
                 self.assertTrue(target(parser.twin).endswith(".json"), name)

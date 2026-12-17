@@ -99,6 +99,14 @@ Keep [browser ranking](rrsite/assets/search.js) and [service ranking](rrquery/se
 
 ## Markdown and discovery
 
+The generator builds titles, descriptions, Open Graph and Twitter card metadata and Schema.org JSON-LD from the same public records and summaries used on the page. Edit `meta.*` in [content.md](content.md) for the page descriptions and title formats. An optional `short.<edition_id>` entry gives a long framework name a shorter label. The full edition name stays in the crosswalk. The square sharing image is a 512-pixel PNG rendering of `assets/mark.svg`.
+
+Risk pages lead with the published definition. The classification records identify their term set and hierarchy. The Data page describes the dataset and lists downloads for that version. The current and pinned views use their own canonical URLs. Search hints stay out of the definitions and metadata.
+
+Framework summaries use each node's published coverage decision. Counts of related risks describe the links, which can include contextual evidence, companion risks and secondary attacks. The mapping page names both sides of the comparison and gives its direction. To change the wording, edit `edition.*`, `node.*` and `link.*` in [content.md](content.md).
+
+The Data page links to `risks.csv`, `relationships.csv` and each edition’s `crosswalks/<edition>/mappings.csv` under `/data/<release>/`. The site generates these spreadsheet views separately from the signed data ZIP. They use UTF-8 with a byte order mark. Each row identifies the data version and links to current records. A relationship appears once, from source to target. A mapping runs from the registry risk to the framework node. Nodes without a mapping are available in the edition JSON.
+
 The build writes `/sitemap.xml` from the current HTML pages’ canonical URLs. It includes the release listing and omits the error page and versioned copies. The website’s `/robots.txt` points to that sitemap and asks crawlers to skip the account and authentication paths and the `/mcp` stream. The API host serves its own `/robots.txt` at the web server and excludes only `/mcp`. Both hosts allow all crawler types.
 
 Each HTML page links to a Markdown alternative generated from the same page body. Serve these files as `text/markdown`. The home page is `/index.md`, the framework list is `/frameworks.md`, and a node such as `/frameworks/asd_aa/future-risks.2/` has a sibling at `/frameworks/asd_aa/future-risks.2.md`. The same paths work under `/releases/<release>/`. Links to a specific section use its HTML anchor. Publisher quotations use fenced blocks to preserve the text.
@@ -119,7 +127,7 @@ To check every page in a complete bundle as well, supply its assembled document 
 RR_SITE_ROOT="$OUTPUT/www" python -m unittest discover -s tests -p 'test_site*.py' -v
 ```
 
-The check parses the JSON, follows local page and asset paths, verifies alternate JSON targets and fragment identifiers, and checks each index entry and mapping link. It runs offline.
+The check parses the JSON, follows local page and asset paths, verifies alternate JSON targets and fragment identifiers, and checks each index entry and mapping link. It checks current titles for duplicates and compares each page's canonical URL, title and description with its structured data and sharing tags. It runs offline.
 
 ## Where changes belong
 

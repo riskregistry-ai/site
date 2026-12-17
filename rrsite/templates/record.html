@@ -9,12 +9,12 @@
 <article>
   <div class="actions"><span class="mono record-id">{{ uid|identifier }}</span>{{ tag(item.status) }}<span class="eyebrow">{{ kind }}</span></div>
   <h1>{{ item.name }}</h1>
+  <p class="lead">{{ prose(item.description) }}</p>
   {% if kind=='Risk' %}
   <dl class="pair">{% for label,value in labels(item) %}
     <div><dt class="eyebrow">{{ label }}</dt><dd>{{ value }}</dd></div>
     {% endfor %}
   </dl>
-  <section><h2 class="field-label">{{ text('record.description') }}</h2><p>{{ prose(item.description) }}</p></section>
   <section><h2 class="field-label">{{ text('record.concern') }}</h2><p>{{ prose(item.concern) }}</p></section>
   {% if rr.edges[uid] %}
   <section><h2>{{ text('common.relationships') }}</h2>
@@ -33,7 +33,6 @@
   </section>
   {% endif %}
   {% else %}
-    <p class="lead">{{ prose(item.description) }}</p>
     <section><h2>{{ text({'Class':'record.domains','Domain':'record.patterns','Pattern':'common.risks'}[kind]) }}</h2>
       <ul class="contents">
       {% for child in children %}

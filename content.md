@@ -23,7 +23,7 @@ Read a risk record
 
 ## home.sample.intro
 
-Start with the defining pair, then look at the concern, related risks and framework links.
+Read the definition and the pair that distinguishes this risk. Then explore why it matters and how it relates to other risks and frameworks.
 
 ## home.sample.link
 
@@ -130,10 +130,6 @@ Evidence link
 Risk to node
 
 # Record pages
-
-## record.description
-
-Description
 
 ## record.relationships
 
@@ -331,7 +327,23 @@ This release contains the registry core alone. [Browse the hierarchy]({{ browse 
 
 ## edition.summary
 
-{{ nodes }} nodes · {{ risks }} linked risks
+The AI Risk Registry crosswalk for {{ edition }} examines {{ nodes }} and links to {{ risks }}.
+
+## edition.node_count
+
+{{ count }} nodes
+
+## edition.node_count_one
+
+1 node
+
+## edition.risk_count
+
+{{ count }} risks
+
+## edition.risk_count_one
+
+1 risk
 
 ## edition.nodes
 
@@ -379,6 +391,110 @@ Full JSON
 
 # Framework nodes
 
+## node.owasp_llm
+
+OWASP {{ code }}:{{ year }}
+
+## node.playbook
+
+{{ edition }} Playbook {{ label }}
+
+## node.nist_profile
+
+NIST Generative AI Profile {{ label }}
+
+## node.clause
+
+Clause {{ number }}
+
+## node.full
+
+The AI Risk Registry covers all in-scope situations in {{ node }}.
+
+## node.partial
+
+The AI Risk Registry covers some of the in-scope situations in {{ node }} and leaves others uncovered.
+
+## node.out_of_scope
+
+{{ node }} falls outside the scope of the AI Risk Registry.
+
+## node.none
+
+{{ node }} is in scope, with no direct coverage in the AI Risk Registry.
+
+## node.summary
+
+The crosswalk links this node to {{ risks }}.
+
+## node.breakdown
+
+The crosswalk links this node to {{ risks }}, including {{ parts }}.
+
+## node.and
+
+{{ first }} and {{ last }}
+
+## node.equivalent
+
+{{ count }} with the same scope
+
+## node.equivalent_one
+
+1 with the same scope
+
+## node.subset_of
+
+{{ count }} with a narrower scope
+
+## node.subset_of_one
+
+1 with a narrower scope
+
+## node.superset_of
+
+{{ count }} with a broader scope
+
+## node.superset_of_one
+
+1 with a broader scope
+
+## node.related
+
+{{ count }} that overlap in part
+
+## node.related_one
+
+1 that overlaps in part
+
+## node.secondary
+
+{{ count }} attacks the control helps prevent
+
+## node.secondary_one
+
+1 attack the control helps prevent
+
+## node.companion
+
+{{ count }} companion risks included for context
+
+## node.companion_one
+
+1 companion risk included for context
+
+## node.evidence
+
+{{ count }} linked through evidence for the underlying requirements
+
+## node.evidence_one
+
+1 linked through evidence for the underlying requirements
+
+## node.evidence_only
+
+The crosswalk links this node to {{ risks }} through the requirements this evidence supports.
+
 ## node.link_count
 
 {{ count }} links
@@ -399,7 +515,7 @@ What the node contains
 
 Partial means some in-scope situations have a matching risk and others do not. Uncovered means none do. Excluded parts fall outside the registry’s scope and do not count against coverage.
 
-## node.evidence
+## node.requirements
 
 Requirements this evidence supports
 
@@ -471,15 +587,23 @@ Registry risk
 
 ## link.control
 
-The risk {{ relation }} the situations the control seeks to prevent.
+{{ risk }} {{ relation }} the situations that {{ node }} seeks to prevent.
 
 ## link.direct
 
-The risk {{ relation }} the situations described by this node.
+{{ risk }} {{ relation }} the situations described by {{ node }}.
+
+## link.equivalent
+
+{{ risk }} and {{ node }} describe the same situations.
+
+## link.equivalent_control
+
+{{ risk }} describes exactly the situations {{ node }} seeks to prevent.
 
 ## link.context
 
-This {{ basis }} link supplies context. It contributes no direct coverage.
+The {{ basis }} link between {{ risk }} and {{ node }} provides context. It contributes no direct coverage.
 
 ## link.secondary
 
@@ -707,7 +831,7 @@ AI Risk Registry {{ version }}, {{ record }}
 
 ## beta.cite
 
-Cite the record ID with the [signed beta on GitHub]({{ archive }}). This site's beta links expire when the data version changes.
+Unversioned record URLs show the current definition. For an exact citation, include the record ID, the data version and the [signed beta on GitHub]({{ archive }}). Links pinned to this beta expire when the data version changes.
 
 ## preview.version
 
@@ -1739,3 +1863,121 @@ OpenAPI
 ## discovery.query
 
 Use `release={{ version }}` to query this version.
+
+# Search results and sharing
+
+## meta.home_title
+
+{{ site }} · A Vendor-Neutral Taxonomy of AI Risks
+
+## meta.home
+
+Explore a vendor-neutral taxonomy of AI risks. Find definitions, trace how risks are connected and compare them with other frameworks.
+
+## meta.browse
+
+Search the AI Risk Registry by name or identifier, or browse risks by class, domain and pattern.
+
+## meta.frameworks
+
+Compare AI risk frameworks with the registry. Explore which risks each framework covers, the limits of each mapping and the reasons behind it.
+
+## meta.edition_title
+
+{{ edition }} Crosswalk
+
+## meta.mapping_title
+
+{{ reference }} and {{ id }} {{ risk }}
+
+## meta.methodology
+
+Learn how the registry classifies AI risks, distinguishes related risks and assesses coverage across frameworks.
+
+## meta.spec
+
+Read the AI Risk Registry’s identifier scheme and the rules for including, classifying and distinguishing risks.
+
+## meta.boundaries
+
+Compare risks within a pattern and see which facts distinguish one AI risk from another.
+
+## meta.decisions
+
+Explore the reasons behind the registry’s classification scheme, risk definitions and framework mappings.
+
+## meta.use
+
+Learn how to find, classify and cite an AI risk and interpret its links to other frameworks.
+
+## meta.faq
+
+Find answers about the registry’s scope, framework coverage, compliance, corrections and changes between releases.
+
+## meta.licensing
+
+Read the AI Risk Registry’s CC BY-NC 4.0 license and additional permissions, including attribution and commercial licensing terms.
+
+## meta.releases
+
+Find releases of the AI Risk Registry, read what changed and access the data for each version.
+
+## meta.data
+
+Download the AI Risk Registry in JSON, CSV, Markdown or PDF. Explore risk definitions, relationships and framework mappings, or query the API and MCP server.
+
+## meta.contributors
+
+AI Risk Registry Contributors
+
+## meta.founder
+
+Van Lindberg
+
+## meta.missing
+
+This page is unavailable. Check the risk identifier or consult the release history.
+
+# Short framework names for titles and summaries
+
+## short.asd_aa
+
+ASD Agentic AI
+
+## short.nist_aml
+
+NIST Adversarial Machine Learning (2025)
+
+## short.nist_rmf
+
+NIST AI RMF 1.0
+
+## short.owasp_asi
+
+OWASP Agentic Top 10 (2026)
+
+# Spreadsheet downloads
+
+## data.csv
+
+CSV downloads
+
+## data.csv_intro
+
+The site generates these spreadsheets from release {{ version }}. They are separate from the signed data archive. Each relationship describes a possible sequence between two risks.
+
+## data.csv_risks
+
+Risks .csv
+
+## data.csv_relationships
+
+Relationships .csv
+
+## data.csv_editions
+
+Crosswalks by edition
+
+## data.csv_direction
+
+Read each [mapping]({{ method }}) from the registry risk to the framework node. Evidence and companion links give context and do not count toward coverage. A mapping does not establish compliance.

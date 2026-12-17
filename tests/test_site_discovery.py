@@ -1,11 +1,13 @@
 """Discovery documents describe the selected public release."""
 
+import json
 import re
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
+import tinyhtml5
 from test_site import CLAIM_QUOTE, LINK_QUOTE, SEARCH, make_release
 
 from rrsite.build import build
@@ -29,6 +31,104 @@ class TestDiscovery(unittest.TestCase):
             )
         )
         return site
+
+    def test_page_identity_in_current_and_versioned_views(self):
+        version = "202701.1-beta.02"
+        site = self.render(version, quotes=True, permissions="# Additional permissions")
+
+        def metadata(path):
+            page = tinyhtml5.parse(path.read_text(), namespace_html_elements=False)
+            head = page.find("head")
+            data = json.loads(head.find('script[@type="application/ld+json"]').text)
+            return head.findtext("title"), data
+
+        home_title, home = metadata(site / "index.html")
+        self.assertIn("Taxonomy", home_title)
+        self.assertEqual(home["isPartOf"]["@type"], "WebSite")
+        self.assertEqual(home["isPartOf"]["publisher"]["@type"], "Organization")
+        self.assertEqual(home["mainEntity"]["@type"], "DefinedTermSet")
+        for prefix in ("", "/releases/" + version):
+            view = site / prefix.lstrip("/")
+            base = "https://rr.example" + prefix
+            title, risk = metadata(view / "R-1110.001.html")
+            self.assertIn("Example instruction override (R-1110.001)", title)
+            self.assertEqual(version in title, bool(prefix))
+            term = risk["mainEntity"]
+            self.assertEqual(term["@type"], "DefinedTerm")
+            self.assertEqual(term["termCode"], "R-1110.001")
+            self.assertEqual(term["description"], "Example description.")
+            self.assertEqual(term["url"], base + "/R-1110.001")
+            self.assertEqual(term["inDefinedTermSet"], base + "/#taxonomy")
+            self.assertEqual(
+                [step["item"] for step in risk["breadcrumb"]["itemListElement"]],
+                [
+                    base + "/" + name
+                    for name in ("browse", "R-1000", "R-1100", "R-1110", "R-1110.001")
+                ],
+            )
+            self.assertEqual(
+                metadata(view / "R-4000.html")[1]["mainEntity"]["termCode"], "R-4000"
+            )
+            for name, pair in (
+                ("R-1110.001", "Input control"),
+                ("R-4110.001", "Example law"),
+            ):
+                body = (view / (name + ".html")).read_text().split("<main")[1]
+                md = (view / (name + ".md")).read_text()
+                for document in (body, md):
+                    self.assertLess(
+                        document.index("Example description."), document.index(pair)
+                    )
+                self.assertNotIn("schema.org", md)
+            edition = view / "frameworks/owasp_llm_2025"
+            self.assertIn("Crosswalk", metadata(edition / "index.html")[0])
+            node_title, _ = metadata(edition / "LLM01/index.html")
+            link_title, mapping = metadata(edition / "LLM01/R-1110.001.html")
+            for title in (node_title, link_title):
+                self.assertIn("LLM01", title)
+                self.assertIn("2025", title)
+            self.assertIn("R-1110.001", link_title)
+            self.assertIn("R-1110.001", mapping["description"])
+            self.assertNotIn("literal", mapping["description"])
+            about = metadata(view / "about/index.html")[1]
+            self.assertEqual(about["@type"], "AboutPage")
+            self.assertEqual(about["mainEntity"]["founder"]["name"], "Van Lindberg")
+            dataset = metadata(view / "data/index.html")[1]["mainEntity"]
+            self.assertEqual(dataset["@type"], "Dataset")
+            self.assertEqual(dataset["version"], version)
+            self.assertEqual(
+                dataset["license"], "https://creativecommons.org/licenses/by-nc/4.0/"
+            )
+            self.assertEqual(dataset["usageInfo"], base + "/use/licensing")
+            downloads = {
+                d["contentUrl"]: d["encodingFormat"] for d in dataset["distribution"]
+            }
+            root = f"https://rr.example/data/{version}/"
+            for name in (
+                "risks.csv",
+                "relationships.csv",
+                "crosswalks/owasp_llm_2025/mappings.csv",
+            ):
+                self.assertEqual(downloads[root + name], "text/csv")
+            for url in downloads:
+                self.assertTrue(
+                    (site / url.removeprefix("https://rr.example/")).is_file(), url
+                )
+        current = (site / "llms.txt").read_text()
+        self.assertIn("Unversioned", current)
+        self.assertIn("beta", current)
+        self.assertIn("expire", current)
+
+    def test_core_only_dataset_does_not_claim_missing_license_or_crosswalks(self):
+        site = self.render("202612.0", include_edition=False)
+        head = tinyhtml5.parse(
+            (site / "data/index.html").read_text(), namespace_html_elements=False
+        )
+        dataset = json.loads(head.find('.//script[@type="application/ld+json"]').text)[
+            "mainEntity"
+        ]
+        self.assertNotIn("license", dataset)
+        self.assertNotIn("crosswalks/", str(dataset["distribution"]))
 
     def test_beta_is_identified_by_its_version_on_pages_and_by_date_in_the_manifest(
         self,
@@ -92,6 +192,8 @@ class TestDiscovery(unittest.TestCase):
             "R-1110.001.md",
             f"releases/{version}/R-1110.001.md",
             f"data/{version}/registry.md",
+            f"data/{version}/risks.csv",
+            f"data/{version}/relationships.csv",
             f"data/{version}/manifest.json",
             "llms-full.txt",
         ):

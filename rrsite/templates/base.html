@@ -4,8 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>{{ title }}{% if path != '/' or prefix %} · {{ text('site.title') }}{% endif %}{% if prefix %} · {{ version }}{% endif %}</title>
-<link rel="canonical" href="{{ origin }}{{ route }}">
+<title>{{ meta.name }}</title>
+<meta name="description" content="{{ meta.description }}">
+<link rel="canonical" href="{{ meta.url }}">
+{% if path == '/404' %}
+<meta name="robots" content="noindex">
+{% else %}
+{% set image = origin ~ archive ~ '/assets/mark.png?v=' ~ asset_version %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ text('site.title') }}">
+<meta property="og:url" content="{{ meta.url }}">
+<meta property="og:title" content="{{ meta.name }}">
+<meta property="og:description" content="{{ meta.description }}">
+<meta property="og:image" content="{{ image }}">
+<meta property="og:image:alt" content="{{ text('site.title') }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ meta.name }}">
+<meta name="twitter:description" content="{{ meta.description }}">
+<meta name="twitter:image" content="{{ image }}">
+<meta name="twitter:image:alt" content="{{ text('site.title') }}">
+<script type="application/ld+json">{{ meta|tojson }}</script>
+{% endif %}
 <link rel="alternate" type="application/json" href="{{ twin }}">
 <link rel="alternate" type="text/markdown" href="{{ markdown }}">
 <link rel="icon" href="{{ archive }}/assets/mark.svg?v={{ asset_version }}">

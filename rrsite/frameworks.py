@@ -1,9 +1,89 @@
 """Display order and cross-references for framework pages."""
 
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
-from .catalog import FIT
+from .catalog import FIT, node_label
+
+
+def node_reference(short_name, edition, node, text, *, include_label=True):
+    """Use printed references in prose and retain the source IDs on the records."""
+    code = node["id"]
+    label = node_label(edition["id"], node)
+    if edition["id"] == "nist_rmf":
+        if code.startswith("PLAYBOOK-"):
+            return text("node.playbook", edition=short_name, label=label)
+        if code.startswith("nist-"):
+            return text("node.nist_profile", label=label)
+    if edition["id"] == "ibm" and code.startswith("atlas-"):
+        return f"{short_name} {label}"
+    if edition["id"] == "iso_42001" and code.startswith("clause_"):
+        code = text("node.clause", number=code.removeprefix("clause_"))
+    if match := re.fullmatch(r"owasp_llm_([0-9]{4})", edition["id"]):
+        reference = text("node.owasp_llm", code=code, year=match[1])
+    else:
+        reference = f"{short_name} {code}"
+    return f"{reference} ({label})" if include_label else reference
+
+
+def _count(text, key, count):
+    return text(key + ("_one" if count == 1 else ""), count=count)
+
+
+def edition_summary(text, edition):
+    return text(
+        "edition.summary",
+        edition=edition["name"],
+        nodes=_count(text, "edition.node_count", len(edition["nodes"])),
+        risks=_count(text, "edition.risk_count", edition["risk_count"]),
+    )
+
+
+def node_summary(text, short_name, edition, node):
+    """Describe link types separately from the release's coverage assessment."""
+    reference = node_reference(short_name, edition, node, text)
+    links = node["mappings"]
+    coverage = text("node." + node["fit"], node=reference)
+    if not links:
+        return coverage
+
+    counts = Counter()
+    for link in links:
+        kind = link["basis"]
+        if kind == "direct":
+            kind = "secondary" if link["secondary"] else link["relation"]
+        counts[kind] += 1
+    risks = _count(text, "edition.risk_count", len(links))
+    if len(counts) > 1:
+        parts = [_count(text, "node." + kind, n) for kind, n in counts.most_common()]
+        parts[-2:] = [text("node.and", first=parts[-2], last=parts[-1])]
+        summary = text("node.breakdown", risks=risks, parts=", ".join(parts))
+    elif counts["evidence"]:
+        summary = text("node.evidence_only", risks=risks)
+    else:
+        summary = text("node.summary", risks=risks)
+    return f"{coverage} {summary}"
+
+
+def link_summary(text, short_name, edition, node, link, item):
+    """A mapping must stand on its own when quoted outside the comparison table."""
+    reference = node_reference(short_name, edition, node, text)
+    risk = f"{item['name']} ({item['id']})"
+    if link["basis"] != "direct":
+        return text("link.context", basis=link["basis"], node=reference, risk=risk)
+    control = node["axis"] == "control"
+    if link["relation"] == "equivalent":
+        return text(
+            "link.equivalent_control" if control else "link.equivalent",
+            risk=risk,
+            node=reference,
+        )
+    return text(
+        "link.control" if control else "link.direct",
+        risk=risk,
+        relation=text("relation." + link["relation"]),
+        node=reference,
+    )
 
 
 def ordered(rows):
