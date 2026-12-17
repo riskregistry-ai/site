@@ -22,6 +22,20 @@ The release's node coverage is authoritative. A claim with `kind: covered` can h
 
 Rule links use the actual headings and anchors from the release's classification scheme. Maintain the short explanation for each numbered rule in `rule.summary_N` in [content.md](content.md). The boundary comparison includes every pattern with at least two risks. The counts come from the selected hierarchy.
 
+## Framework comparisons
+
+Add one Markdown file per pair in [comparisons/](comparisons/). Use [OWASP and MITRE ATLAS](comparisons/owasp_llm_2026--mitre.md) as a starting point. In `<left>--<right>.md`, both names are edition IDs. The left edition supplies the rows in the overview. The article appears at `/compare/<left>/<right>/` when both editions are in the selected release. The index and the links from both framework pages are automatic.
+
+Use `title` and `intro` for the heading and short answer, `left` and `right` for short labels, `scope` to describe the units being compared and `use` for practical guidance. Shared labels and the explanation of the counts live in `compare.*` in [content.md](content.md).
+
+For each worked example, put its question on the first line of `example.<name>`, then a blank line and the explanation in Markdown. Give a concrete case and explain the limits of the comparison. In `decisions.<name>` list one row per risk, with the left entry, registry ID and right entry separated by spaces. For example, `LLM05 R-1420.005 AML.T0070` cites both decisions. A dash in either entry position means the example cites only the other decision. It makes no claim about the remaining framework.
+
+To feature a worked example on the comparisons page, add `highlight.<name>` to the same article. Write one plain sentence explaining the distinction it illustrates. The generator supplies the question and links to the example. Every article and its full list of questions still appear under Published comparisons.
+
+The homepage and FAQ link to the comparisons page when at least one article is available. Edit the shared goal statement under `common.goal` in [content.md](content.md) to update the homepage, About page, comparisons page and reading guides together.
+
+The generator counts distinct risk IDs with primary direct mappings. It resolves every cited entry against the same release and displays the relationship from the risk to the entry. Check each example against the situations in both decisions when the source changes. Two entries can share a risk without describing the same event.
+
 ## About, governance and contributions
 
 Edit the `about.*`, `governance.*` and `help.*` entries in [content.md](content.md). The five board profile placeholders sit under a single-hash editor heading and stay out of the published pages. As members are seated, put their details in `about.board`. Keep the charter marked as a draft until the board adopts it. Keep both contact addresses in the plain-text `(at)` format.
@@ -117,7 +131,7 @@ The build writes `/sitemap.xml` from the current HTML pages’ canonical URLs. I
 
 Each HTML page links to a Markdown alternative generated from the same page body. Serve these files as `text/markdown`. The home page is `/index.md`, the framework list is `/frameworks.md`, and a node such as `/frameworks/asd_aa/future-risks.2/` has a sibling at `/frameworks/asd_aa/future-risks.2.md`. The same paths work under `/releases/<release>/`. Links to a specific section use its HTML anchor. Publisher quotations use fenced blocks to preserve the text.
 
-`/llms.txt` indexes the reading paths, data and services. `/llms-full.txt` combines the classification guidance, rules, design decisions and complete registry for the active release. It links to the individual crosswalk decisions so readers can follow the evidence for each risk. Pages identify the release by version. The manifest retains its exact date.
+`/llms.txt` indexes the reading paths, data and services. `/llms-full.txt` combines the classification guidance, rules, design decisions, framework comparisons and complete registry for the active release. It links to the individual crosswalk decisions so readers can follow the evidence for each risk. Pages identify the release by version. The manifest retains its exact date.
 
 ## Verify the generated site
 

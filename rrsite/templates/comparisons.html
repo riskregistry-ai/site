@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs" aria-label="{{ text('common.breadcrumb') }}"><a href="{{ prefix }}/frameworks/">{{ text('nav.frameworks') }}</a></nav>
+<article class="reading">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ text('compare.intro') }}</p>
+  <section id="purpose">
+    <h2>{{ text('about.purpose_title') }}</h2>
+    {{ block('compare.purpose') }}
+    <p>{{ text('common.goal') }}</p>
+  </section>
+  {% if highlights %}
+  <section id="examples">
+    <h2>{{ text('compare.difference') }}</h2>
+    <dl class="rule-index">
+    {% for item in highlights %}
+      <dt>{{ item.point }}</dt>
+      <dd><a href="{{ item.path }}">{{ item.question }}</a></dd>
+    {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  <section id="articles">
+    <h2>{{ text('compare.articles') }}</h2>
+    {% for article in framework_comparisons %}
+    <h3><a href="{{ prefix }}{{ article.path }}/">{{ article.title }}</a></h3>
+    <p>{{ article.intro }}</p>
+    <details class="disclosure">
+      <summary>{{ text('compare.examples') }}</summary>
+      <ul class="stack">
+        {% for example in article.examples %}
+        <li><a href="{{ prefix }}{{ article.path }}/#{{ example.id }}">{{ example.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endfor %}
+  </section>
+</article>
+{% endblock %}

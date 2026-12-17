@@ -123,6 +123,8 @@ class TestCopy(unittest.TestCase):
             self.assertIn("Compare sources", (site / "index.md").read_text())
             home = (site / "index.html").read_text()
             self.assertIn("vendor-neutral taxonomy", home)
+            self.assertNotIn('href="/compare/', home)
+            self.assertNotIn('href="/compare/', (site / "use/faq.html").read_text())
             self.assertIn("Search by risk, identifier or incident description", home)
             self.assertIn('href="/R-1110">Prompt injection</a>', home)
             self.assertNotIn('href="/R-1120"', home)

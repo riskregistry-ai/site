@@ -4,6 +4,8 @@ Build the site from a selected, verified public distribution. The generator need
 
 Edit website wording in [content.md](content.md). The [editing guide](SITE.md#edit-website-wording) explains the placeholders and how the build uses them.
 
+Edit [framework comparisons](SITE.md#framework-comparisons) in [comparisons/](comparisons/). Each article draws its counts and citations from two published crosswalks.
+
 Edit [aliases and search terms](SITE.md#edit-search-terms) in [search/](search/). Each pattern has one file for the pattern and its risks. Only `aliases` supplies public alternative names.
 
 ## Local build

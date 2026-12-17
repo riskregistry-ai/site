@@ -45,7 +45,8 @@ def write_discovery(site: Path, env):
     if rr.editions:
         records += " " + text("home.crosswalks")
     intro = (
-        f"# {text('site.title')}\n\n> {text('home.intro')}\n>\n> {records}\n\n{version}"
+        f"# {text('site.title')}\n\n> {text('home.intro')}\n>\n> {records}\n>\n"
+        f"> {text('common.goal')}\n\n{version}"
     )
     if rr.prerelease:
         intro += "\n\n" + text("beta.cite", archive=rr.prerelease)
@@ -57,6 +58,14 @@ def write_discovery(site: Path, env):
         f"- [{canonical_id(c['id'])} · {c['name']}]({origin}{record_path(c['id'])}.md) {c['description']}"
         for c in rr.core["classes"]
     ]
+    comparisons = values["framework_comparisons"]
+    articles = []
+    if comparisons:
+        articles = [
+            f"\n## {text('compare.title')}\n",
+            entry("compare.title", "/compare.md"),
+            *(f"- [{c['title']}]({origin}{c['path']}.md)" for c in comparisons),
+        ]
     index = [
         intro,
         f"\n## {text('nav.classification')}\n",
@@ -79,6 +88,7 @@ def write_discovery(site: Path, env):
         entry("boundaries.title", "/boundaries.md"),
         entry("decisions.title", "/decisions.md"),
         entry("data.crosswalks", "/frameworks.md") + " " + text("discovery.crosswalks"),
+        *articles,
         f"\n## {text('home.data.title')}\n",
         entry("discovery.full", "/llms-full.txt"),
         entry("discovery.registry", f"{data}/registry.md"),
@@ -104,7 +114,13 @@ def write_discovery(site: Path, env):
             ("help", "help.title"),
         ):
             full.write(entry(label, f"{archive}/{name}.md") + "\n")
-        for name in ("methodology", "spec", "decisions"):
+        for name in (
+            "methodology",
+            "spec",
+            "decisions",
+            *(["compare"] if comparisons else []),
+            *(c["path"].lstrip("/") for c in comparisons),
+        ):
             guide = site / archive.lstrip("/") / f"{name}.md"
             full.write("\n" + guide.read_text(encoding="utf-8").strip() + "\n")
         registry = site / data.lstrip("/") / "registry.md"

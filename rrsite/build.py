@@ -14,6 +14,7 @@ from markupsafe import Markup, escape
 from weasyprint import HTML
 
 from .catalog import (
+    FIT,
     Catalog,
     canonical_id,
     copy_release,
@@ -25,6 +26,7 @@ from .catalog import (
     record_path,
     summary,
 )
+from .comparisons import load_comparisons
 from .content import SiteCopy, external, guide, render_guide
 from .discovery import write_crawler_files, write_discovery
 from .documents import link as md_link
@@ -221,6 +223,7 @@ def environment(catalog, args, history, copy):
     )
     topics, questions = pattern_copy(catalog, copy)
     env.globals.update(
+        framework_comparisons=load_comparisons(PACKAGE.parent / "comparisons", catalog),
         topics=topics,
         questions=questions,
         rr=catalog,
@@ -254,6 +257,7 @@ def environment(catalog, args, history, copy):
         },
         relation_label=lambda row: relation_label(row, copy.text),
         ordered=ordered,
+        all_coverage_types=FIT,
         coverage_types=coverage_types,
         part_numbers=part_numbers,
         sample=catalog.core["risks"][0],
@@ -407,12 +411,14 @@ class Renderer:
         )
         self.records()
         self.frameworks()
+        self.comparison_pages()
         self.guide_pages()
         self.project_pages()
 
     def project_pages(self):
         version = self.rr.version
         links = {
+            "goal": self.text("common.goal"),
             "spec": self.prefix + "/spec",
             "frameworks": self.prefix + "/frameworks/",
             "methodology": self.prefix + "/methodology",
@@ -496,6 +502,55 @@ class Renderer:
                 children=rr.children[uid],
                 parents=rr.parents[uid],
                 summaries=payload.get("child_links", []),
+            )
+
+    def comparison_pages(self):
+        articles = self.env.globals["framework_comparisons"]
+        if not articles:
+            return
+        highlights = [
+            {
+                "point": example["highlight"],
+                "question": example["title"],
+                "path": f"{self.prefix}{article['path']}/#{example['id']}",
+            }
+            for article in articles
+            for example in article["examples"]
+            if example["highlight"]
+        ]
+        self.page(
+            "/compare",
+            self.text("compare.title"),
+            "comparisons",
+            "frameworks",
+            {
+                "release": self.rr.version,
+                "highlights": highlights,
+                "comparisons": [
+                    {
+                        "path": self.prefix + article["path"],
+                        "title": article["title"],
+                        "intro": article["intro"],
+                    }
+                    for article in articles
+                ],
+            },
+            directory=True,
+            highlights=highlights,
+        )
+        for article in articles:
+            self.page(
+                article["path"],
+                article["title"],
+                "comparison",
+                "frameworks",
+                {
+                    "release": self.rr.version,
+                    **article,
+                    "path": self.prefix + article["path"],
+                },
+                directory=True,
+                article=article,
             )
 
     def frameworks(self):

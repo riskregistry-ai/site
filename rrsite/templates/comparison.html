@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs" aria-label="{{ text('common.breadcrumb') }}">
+  <a href="{{ prefix }}/frameworks/">{{ text('nav.frameworks') }}</a>
+  <a href="{{ prefix }}/compare/">{{ text('compare.title') }}</a>
+</nav>
+<div class="split">
+<article class="reading">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ article.intro }}</p>
+  {{ article.scope|md }}
+  <p>{{ text('compare.limit') }}</p>
+  <section id="overview">
+    <h2>{{ text('compare.overview') }}</h2>
+    <p>{{ inline('compare.summary', count=article.shared, left=article.left.label, right=article.right.label) }}</p>
+    <div class="table" role="region" aria-label="{{ text('compare.overview') }}" tabindex="0">
+      <table class="overlap">
+        <thead><tr>
+          <th scope="col">{{ article.left.label }}</th>
+          <th scope="col">{{ text('common.risks') }}</th>
+          <th scope="col">{{ text('compare.shared') }}</th>
+          <th scope="col">{{ text('compare.entries', label=article.right.label) }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in article.rows %}
+          <tr>
+            <th scope="row"><a href="{{ prefix }}{{ npath(article.left.id, row.id) }}/"><span class="mono">{{ row.id }}</span> {{ row.name }}</a></th>
+            <td>{{ row.risks }}</td><td>{{ row.shared }}</td><td>{{ row.entries }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">{{ text('compare.counts') }}</p>
+  </section>
+  <section id="examples">
+    <h2>{{ text('compare.examples') }}</h2>
+    <p>{{ inline('compare.reading', method=prefix ~ '/methodology#links') }}</p>
+    {% for example in article.examples %}
+    <section id="{{ example.id }}">
+      <h3>{{ example.title }}</h3>
+      {{ example.body|md }}
+      <div class="table" role="region" aria-label="{{ example.title }}" tabindex="0">
+        <table class="decisions">
+          <thead><tr>
+            <th scope="col">{{ text('common.risk') }}</th>
+            <th scope="col">{{ article.left.label }}</th>
+            <th scope="col">{{ article.right.label }}</th>
+          </tr></thead>
+          <tbody>
+          {% for row in example.decisions %}
+            <tr>
+              <th scope="row"><a href="{{ prefix }}{{ rpath(row.risk) }}"><span class="mono">{{ row.risk }}</span> {{ row.name }}</a></th>
+              {% for side in ('left', 'right') %}
+              {% set decision = row[side] %}
+              {% if decision %}
+              <td><a href="{{ prefix }}{{ lpath(article[side].id, decision.node, row.risk) }}">
+                <span class="mono">{{ decision.node }}</span> {{ text('method.' ~ decision.relation.removesuffix('_of') ~ '_title') }}</a></td>
+              {% else %}
+              <td>–</td>
+              {% endif %}
+              {% endfor %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endfor %}
+  </section>
+  <section id="together">
+    <h2>{{ text('compare.use') }}</h2>
+    {{ article.use|md }}
+  </section>
+</article>
+<aside class="panel">
+  <h2 class="eyebrow">{{ text('common.contents') }}</h2>
+  <ul class="stack">
+    <li><a href="#overview">{{ text('compare.overview') }}</a></li>
+    {% for example in article.examples %}<li><a href="#{{ example.id }}">{{ example.title }}</a></li>
+    {% endfor %}
+    <li><a href="#together">{{ text('compare.use') }}</a></li>
+  </ul>
+  <section>
+    <h3>{{ text('compare.sources') }}</h3>
+    <ul class="stack">
+    {% for edition in (article.left, article.right) %}
+      <li><a href="{{ prefix }}{{ epath(edition.id) }}/">{{ edition.name }}</a></li>
+    {% endfor %}
+    </ul>
+  </section>
+</aside>
+</div>
+{% endblock %}

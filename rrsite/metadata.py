@@ -109,6 +109,23 @@ def page_metadata(values, prefix, path, template, title, context):
             name = f"{title} ({alias}) · {uid}"
         parents = [(text("nav.browse"), "/browse")]
         parents.extend((p["name"], record_path(p["id"])) for p in context["parents"])
+    elif template in ("comparisons", "comparison"):
+        parents = [(text("nav.frameworks"), "/frameworks")]
+        description = text("compare.intro")
+        if template == "comparison":
+            article = context["article"]
+            description = article["intro"]
+            parents.append((text("compare.title"), "/compare"))
+            page["mainEntity"] = {
+                "@type": "Article",
+                "headline": title,
+                "description": description,
+                "url": url,
+                "citation": [
+                    base + edition_path(article[side]["id"])
+                    for side in ("left", "right")
+                ],
+            }
     elif template in ("edition", "node", "link"):
         edition = context["edition"]
         key = edition["id"]

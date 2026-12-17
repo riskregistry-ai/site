@@ -24,9 +24,36 @@
   </section>
 {% elif path=='/use/faq' %}
   <section><h2>{{ text('faq.coverage_question') }}</h2><p>{{ inline('faq.coverage') }}</p></section>
-  <section><h2>{{ text('faq.frameworks_question') }}</h2><p>{{ inline('faq.frameworks', frameworks=prefix ~ '/frameworks/') }}</p></section>
+  <section>
+    <h2>{{ text('faq.why_question') }}</h2>
+    {{ block('faq.why') }}
+    {% if framework_comparisons %}
+    <p><a href="{{ prefix }}/compare/">{{ text('faq.why_link') }} <span aria-hidden="true">→</span></a></p>
+    {% endif %}
+  </section>
+  <section>
+    <h2>{{ text('faq.frameworks_question') }}</h2>
+    <p>{{ inline('faq.frameworks', frameworks=prefix ~ '/frameworks/') }}</p>
+    {% if framework_comparisons %}
+    <p>{{ inline('faq.comparisons', articles=prefix ~ '/compare/#articles') }}</p>
+    {% endif %}
+  </section>
   <section><h2>{{ text('faq.compliance_question') }}</h2><p>{{ inline('faq.compliance') }}</p></section>
-  <section><h2>{{ text('faq.partial_question') }}</h2><p>{{ inline('faq.partial') }}</p></section>
+  <section id="coverage">
+    <h2>{{ text('faq.labels_question') }}</h2>
+    <p>{{ inline('faq.labels_intro') }}</p>
+    <div class="table">
+      <table class="coverage-labels">
+        <thead><tr><th>{{ text('common.coverage') }}</th><th>{{ text('faq.meaning') }}</th></tr></thead>
+        <tbody>
+        {% for fit in all_coverage_types %}
+          <tr><th scope="row">{{ text('frameworks.' ~ fit ~ '_title') }}</th><td>{{ inline('frameworks.' ~ fit) }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>{{ inline('faq.labels_note') }}</p>
+  </section>
   <section><h2>{{ text('faq.changes_question') }}</h2><p>{{ inline('faq.changes', spec=prefix ~ '/spec') }}</p></section>
   <section><h2>{{ text('faq.correction_question') }}</h2><p>{{ inline('faq.correction', correction=correction) }}</p></section>
 {% else %}

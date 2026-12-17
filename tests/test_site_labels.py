@@ -169,6 +169,21 @@ class TestFrameworkViews(unittest.TestCase):
                 "description",
             )
 
+    def test_faq_explains_all_labels_even_when_none_is_absent_from_the_table(self):
+        site = self.build_site()
+        for view in (site, site / "releases/202612.0"):
+            self.assertNotIn(
+                "<th>None</th>", (view / "frameworks/index.html").read_text()
+            )
+            page = (view / "use/faq.html").read_text()
+            markdown = (view / "use/faq.md").read_text()
+            for label in ("Full", "Partial", "None", "Out of scope"):
+                self.assertIn(f'<th scope="row">{label}</th>', page)
+                self.assertIn(f"| {label} |", markdown)
+            for document in (page, markdown):
+                self.assertIn("identifies a gap in the registry", document)
+                self.assertIn("reflects a deliberate boundary", document)
+
     def test_counts_legend_and_filters_only_use_present_categories(self):
         for fit, shown, hidden in (
             ("out_of_scope", "Out of scope", "None"),

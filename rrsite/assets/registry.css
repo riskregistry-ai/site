@@ -810,6 +810,24 @@ tbody tr:hover {
 .counts th:first-child {
   min-width: 230px;
 }
+.table .coverage-labels,
+.table .overlap,
+.table .decisions {
+  min-width: 0;
+}
+.overlap :is(td, th):not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.decisions .mono {
+  display: block;
+}
+.decisions td {
+  width: 23%;
+}
+.overlap + .fine {
+  margin-top: 12px;
+}
 .coverage {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
@@ -1032,6 +1050,17 @@ tbody tr:hover {
   }
 }
 @media (max-width: 600px) {
+  :is(.overlap, .decisions) :is(th, td) {
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+  :is(.overlap, .decisions) tbody th {
+    overflow-wrap: anywhere;
+  }
+  .decisions td {
+    width: 1%;
+    white-space: nowrap;
+  }
   .wrap {
     padding-inline: 17px;
   }

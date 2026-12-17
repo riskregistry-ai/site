@@ -6,7 +6,11 @@
   <h1>{{ text('site.title') }}</h1>
   <p class="lead">{{ inline('home.intro') }}</p>
   <p>{{ inline('home.records') }}{% if rr.editions %} {{ inline('home.crosswalks') }}{% endif %}</p>
+  <p>{{ text('common.goal') }}</p>
   <p class="fine mono">{{ text(preview_key ~ '.version' if preview else 'common.release', version=version) }} · {{ text('home.counts', classes=rr.core.classes|length, domains=populated_domains, patterns=rr.core.patterns|length, risks=rr.core.risks|length) }}</p>
+  {% if framework_comparisons %}
+  <p><strong><a href="/compare/">{{ text('home.why') }} <span aria-hidden="true">→</span></a></strong></p>
+  {% endif %}
   {{ search() }}
   {% if topics %}
   <section class="topics">

@@ -7,15 +7,23 @@ The build supplies the counts, links and examples. See [SITE.md](SITE.md) for th
 
 ## home.intro
 
-The AI Risk Registry is a vendor-neutral taxonomy of risks arising from artificial intelligence. It provides a common, repeatable way to identify, classify and cite AI risks.
+The AI Risk Registry is a vendor-neutral taxonomy that provides a common, repeatable way to identify, classify and cite AI risks.
 
 ## home.records
 
-Each risk has a unique identifier, a definition and an explanation of why it matters.
+Different frameworks often give the same risk different names or group distinct risks under a single heading.
 
 ## home.crosswalks
 
-Crosswalks show how individual risks correspond to other frameworks, including the NIST AI Risk Management Framework, the OWASP Top 10 for LLM Applications and ISO/IEC 42001.
+The registry defines individual risks, explains how to distinguish them and shows how they correspond to established frameworks.
+
+## common.goal
+
+Our goal is for two professionals examining the same circumstances to identify the same risk, whatever framework, method or software they use.
+
+## home.why
+
+Why use a common risk registry?
 
 ## home.topics
 
@@ -519,7 +527,7 @@ Reading the table
 
 ## frameworks.coverage
 
-A node is one item in a particular edition, such as a threat, requirement or outcome. Coverage describes the situations linked to risks across the entire node. Several risks together can provide full coverage.
+A node is one item in a particular edition, such as a threat, requirement or outcome. Coverage describes the situations linked to risks across the entire node. Several risks together can provide full coverage. A part of a node can still have a gap even when it links to several risks.
 
 ## frameworks.full_title
 
@@ -527,7 +535,7 @@ Full
 
 ## frameworks.full
 
-Registry risks cover all in-scope situations.
+Registry risks cover all situations within scope.
 
 ## frameworks.partial_title
 
@@ -535,7 +543,7 @@ Partial
 
 ## frameworks.partial
 
-Registry risks cover some in-scope situations and leave others uncovered. A part can have a gap even when it links to several risks.
+Registry risks cover some situations within scope, leaving others uncovered.
 
 ## frameworks.none_title
 
@@ -543,7 +551,7 @@ None
 
 ## frameworks.none
 
-The node is in scope, with no direct coverage.
+The item contains situations within scope, but no registry risk directly covers any of them.
 
 ## frameworks.out_of_scope_title
 
@@ -551,7 +559,7 @@ Out of scope
 
 ## frameworks.out_of_scope
 
-The item falls outside the scope of risk mapping.
+The item falls entirely outside the registry’s inclusion rules.
 
 ## frameworks.counts
 
@@ -1289,13 +1297,31 @@ What does the registry cover?
 
 It describes risks that arise from AI systems. The hierarchy distinguishes adversarial conduct, technical conditions, organizational failures and harm. A record identifies the risk and explains why it matters.
 
+## faq.why_question
+
+Why use the AI Risk Registry if I already use another framework?
+
+## faq.why
+
+Frameworks serve different purposes and describe risks at different levels of detail. A single category in one framework may cover several risks that another treats separately. Two frameworks may also give the same risk different names.
+
+You can keep using your framework and cite a registry identifier alongside each finding. That gives reviewers a common definition to use when comparing assessments, reconciling findings or tracking a risk over time.
+
+## faq.why_link
+
+See how the registry compares risks across frameworks
+
 ## faq.frameworks_question
 
 How does it relate to other frameworks?
 
 ## faq.frameworks
 
-Each [crosswalk]({{ frameworks }}) describes a particular edition. Use the source link to check the publisher’s wording and the relation to understand the overlap.
+A [crosswalk]({{ frameworks }}) connects one edition of a framework to individual registry risks. Open a direct mapping to see which situations the two definitions share and where they differ.
+
+## faq.comparisons
+
+[Framework comparisons]({{ articles }}) use examples from two crosswalks to show when both frameworks describe the same situation and when only one applies.
 
 ## faq.compliance_question
 
@@ -1305,13 +1331,21 @@ Does a mapping establish compliance?
 
 No. Coverage describes how closely two definitions correspond. Whether a particular duty applies or has been met depends on facts about the organization and its activities.
 
-## faq.partial_question
+## faq.labels_question
 
-Why might a node have partial coverage?
+What do the framework coverage labels mean?
 
-## faq.partial
+## faq.labels_intro
 
-A publisher may combine several situations in one node. An individual risk can capture one of them precisely while others extend beyond the registry. The node page records those limits.
+Coverage describes how well registry risks account for the situations described by a framework item.
+
+## faq.meaning
+
+Meaning
+
+## faq.labels_note
+
+A rating of **None** identifies a gap in the registry. **Out of scope** reflects a deliberate boundary.
 
 ## faq.changes_question
 
@@ -1492,7 +1526,7 @@ Two frameworks can give the same risk different names. A single category in one 
 
 The registry gives each distinct risk a stable identifier and a definition. It publishes the [rules for distinguishing risks]({{ spec }}) and explains how they correspond to the terms used in [other frameworks]({{ frameworks }}).
 
-Our goal is for two professionals examining the same circumstances to identify the same risk, whatever framework, method or software they use.
+{{ goal }}
 
 ## about.author_title
 
@@ -2219,3 +2253,67 @@ Crosswalks by edition
 ## data.csv_direction
 
 Read each [mapping]({{ method }}) from the registry risk to the framework node. Evidence and companion links give context and do not count toward coverage. A mapping does not establish compliance.
+
+# Framework comparisons
+
+## compare.title
+
+Framework comparisons
+
+## compare.intro
+
+Compare how different frameworks describe the same situation. Each comparison draws on the registry’s crosswalks and links to the decisions behind the examples.
+
+## compare.purpose
+
+Suppose two teams report “prompt injection.” One found that an attacker could steer an assistant by hiding instructions on a web page. The other saw the assistant follow ordinary directions in a document it was asked to summarize. Treating the findings as duplicates would hide a failure that can occur without an attacker.
+
+The registry gives each risk a definition and a stable identifier. Teams can keep the categories they use and cite the specific risk behind each finding.
+
+## compare.difference
+
+What difference does it make?
+
+## compare.articles
+
+Published comparisons
+
+## compare.overview
+
+Where the crosswalks overlap
+
+## compare.summary
+
+The two crosswalks share **{{ count }} distinct registry risks** through primary direct mappings. For each {{ left }} entry, the table shows how many risks it maps to, how many of those also map to {{ right }} and how many distinct {{ right }} entries they reach.
+
+## compare.counts
+
+A risk can appear in several rows. Techniques and their subtechniques count separately. The counts exclude secondary, companion and evidence links. They do not measure how much of one framework the other covers.
+
+## compare.shared
+
+Shared risks
+
+## compare.entries
+
+{{ label }} entries
+
+## compare.examples
+
+Selected examples
+
+## compare.reading
+
+Read each [relationship]({{ method }}) from the registry risk to the framework entry. **Subset** means the risk is narrower. **Superset** means it is broader. **Related** means they overlap, and **Equivalent** means they cover the same situations. Follow a link to read the mapping decision. A dash means this example cites no decision on that side.
+
+## compare.use
+
+How to use the two frameworks together
+
+## compare.sources
+
+Crosswalks used
+
+## compare.limit
+
+These examples illustrate the differences in scope. They do not establish a complete mapping between the two frameworks.
