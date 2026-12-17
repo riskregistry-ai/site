@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from test_site import SEARCH, digest, make_index, make_release
+from test_site import SEARCH, References, digest, make_index, make_release
 
 from rrquery.lookup import Lookup, Missing
 from rrsite.catalog import read_json
@@ -182,10 +182,26 @@ class Publication(unittest.TestCase):
         self.assertEqual(record["release"], BETA)
         self.assertEqual(record["prerelease"], GITHUB)
 
+    def check_assets(self, site, data, build):
+        prefix = f"/releases/{data}/assets/"
+        expected = {
+            f"{prefix}{filename}?v={build}"
+            for filename in ("registry.js", "registry.css", "mark.svg")
+        }
+        for view in (site, site / "releases" / data):
+            parser = References()
+            parser.feed((view / "browse.html").read_text())
+            self.assertEqual(
+                {url.geturl() for _, url in parser.links if "/assets/" in url.path},
+                expected,
+            )
+
     def test_launch_sequence(self):
         self.data_release(BETA)
         first = self.build("202701.1.1-beta.01")
         correction = self.build("202701.1.2-beta.01")
+        self.check_assets(first, BETA, "202701.1.1-beta.01")
+        self.check_assets(correction, BETA, "202701.1.2-beta.01")
         self.assertEqual(
             read_json(first.parent / "bundle.json")["manifest_sha256"],
             read_json(correction.parent / "bundle.json")["manifest_sha256"],
@@ -211,9 +227,15 @@ class Publication(unittest.TestCase):
 
     def test_retain_and_withdraw(self):
         self.data_release("202701.1")
-        self.build("202701.1.1")
+        first = self.build("202701.1.1")
+        self.check_assets(first, "202701.1", "202701.1.1")
         self.data_release("202701.2")
         second = self.build("202701.2.1")
+        self.check_assets(second, "202701.2", "202701.2.1")
+        previous = "releases/202701.1/browse.html"
+        self.assertEqual(
+            (second / previous).read_bytes(), (first / previous).read_bytes()
+        )
         self.assertTrue((second / "releases/202701.1/R-1110.001.html").exists())
         self.assertEqual(
             digest(second / "data/202701.1/manifest.json"),

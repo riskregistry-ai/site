@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -298,7 +299,7 @@ class TestSite(unittest.TestCase):
         self.release = self.root / "release"
         self.site = self.root / "site"
 
-    def build(self, pin, *args, ok=True):
+    def build(self, pin, *args, ok=True, search=SEARCH):
         proc = subprocess.run(
             [
                 sys.executable,
@@ -308,7 +309,7 @@ class TestSite(unittest.TestCase):
                 "--release",
                 str(self.release),
                 "--search-dir",
-                str(SEARCH),
+                str(search),
                 "--output",
                 str(self.site),
                 "--origin",
@@ -428,6 +429,27 @@ class TestSite(unittest.TestCase):
         self.check_documents(self.site)
         if real := os.environ.get("RR_SITE_ROOT"):
             self.check_documents(Path(real))
+
+    def test_preview_asset_version_tracks_search_edits(self):
+        pin = make_release(self.release)
+        search = self.root / "search"
+        shutil.copytree(SEARCH, search)
+
+        def asset_version(name):
+            self.site = self.root / name
+            self.build(pin, search=search)
+            parser = References()
+            parser.feed(self.page("/browse"))
+            script = next(url for tag, url in parser.links if tag == "script")
+            return parse_qs(script.query)["v"]
+
+        before = asset_version("before")
+        self.assertEqual(before, asset_version("unchanged"))
+        hints = search / "R-1100/R-1110.json"
+        data = read_json(hints)
+        data["R-1110"]["synonyms"].append("prompt hijacking")
+        hints.write_text(json.dumps(data))
+        self.assertNotEqual(before, asset_version("edited"))
 
     def check_documents(self, root):
         """Inspect HTML, JSON, fragments and search targets in the assembled site."""

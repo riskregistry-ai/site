@@ -1,5 +1,6 @@
 """Build the current and pinned views of a public release without a database."""
 
+import hashlib
 import json
 import re
 import shutil
@@ -34,6 +35,16 @@ from .versions import FIRST, prerelease_url
 PACKAGE = Path(__file__).parent
 SEARCH_DIR = PACKAGE.parent / "search"
 RR_ID = re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
+
+
+def preview_asset_version(archive):
+    """Standalone previews have no site tag. Key them by the files browsers load."""
+    digest = hashlib.sha256()
+    for path in sorted((archive / "assets").rglob("*")):
+        if path.is_file():
+            digest.update(path.read_bytes())
+    digest.update((archive / "search-index.json").read_bytes())
+    return digest.hexdigest()[:16]
 
 
 def write_json(path, obj):
@@ -525,6 +536,8 @@ def build(args):
         search_dir = getattr(args, "search_dir", None) or SEARCH_DIR
         write_json(archive / "search-index.json", build_index(catalog, search_dir))
         shutil.copyfile(archive / "search-index.json", site / "search-index.json")
+        site_version = getattr(args, "site_version", None)
+        env.globals["asset_version"] = site_version or preview_asset_version(archive)
         make_downloads(env, catalog, release)
         pages = {}
         for prefix in ("", "/releases/" + version):

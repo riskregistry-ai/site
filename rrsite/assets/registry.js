@@ -4,6 +4,8 @@
   const get = (selector) => document.querySelector(selector);
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const { base, version } = document.body.dataset;
+  // Relative imports and fetches do not inherit the script's build query.
+  const assetQuery = new URL(document.currentScript.src).search;
   const messages = /* site messages */ {};
   function message(key, values) {
     return messages[key].replace(/{{\s*(\w+)\s*}}/g, (_, name) => values[name]);
@@ -188,7 +190,7 @@
   }
 
   async function loadIndex() {
-    const response = await fetch(base + "/search-index.json");
+    const response = await fetch(base + "/search-index.json" + assetQuery);
     if (!response.ok) throw Error();
     const data = await response.json();
     if (data.release !== version) throw Error();
@@ -201,7 +203,7 @@
     count.textContent = messages.searching;
     results.replaceChildren();
     try {
-      index ||= Promise.all([import("./search.js"), loadIndex()]);
+      index ||= Promise.all([import("./search.js" + assetQuery), loadIndex()]);
       const [engine, data] = await index;
       if (request !== revision) return;
       const { registry, frameworks } = engine.search(data, text, allowed);

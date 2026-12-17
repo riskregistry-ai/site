@@ -55,6 +55,8 @@ The generator stages the files listed in the manifest, verifies the requested di
 
 `--history` reads release dates and identifiers from an earlier verified document root. The [bundle builder](bundle.py) uses this option to retain those earlier records, files and assets alongside the new release. Use that builder whenever prior versions must be reachable.
 
+The site build sets the cache key for the icon, stylesheet, scripts and browser search index. For example, site build `202701.1.3-beta.02` loads `/releases/202701.1-beta.02/assets/registry.js?v=202701.1.3-beta.02`. Keep the query string in the cache key when serving these files. A standalone preview uses a digest of the generated assets and index. Record links, citations and API requests continue to use the data version.
+
 ## Serve the output
 
 Serve only the document root. For a path such as `/R-1110.001`, serve the corresponding `.html` file. For a directory such as `/frameworks/`, serve `index.html`. Preserve extension-bearing files such as JSON and Markdown. Return `404.html` with HTTP 404 for missing pages.

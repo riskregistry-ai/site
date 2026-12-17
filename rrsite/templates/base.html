@@ -8,9 +8,9 @@
 <link rel="canonical" href="{{ origin }}{{ route }}">
 <link rel="alternate" type="application/json" href="{{ twin }}">
 <link rel="alternate" type="text/markdown" href="{{ markdown }}">
-<link rel="icon" href="{{ archive }}/assets/mark.svg">
-<link rel="stylesheet" href="{{ archive }}/assets/registry.css">
-<script src="{{ archive }}/assets/registry.js" defer></script>
+<link rel="icon" href="{{ archive }}/assets/mark.svg?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ archive }}/assets/registry.css?v={{ asset_version }}">
+<script src="{{ archive }}/assets/registry.js?v={{ asset_version }}" defer></script>
 </head>
 <body data-base="{{ prefix }}" data-version="{{ version }}">
 <a class="skip" href="#main">{{ text('nav.skip') }}</a>
