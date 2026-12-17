@@ -4,6 +4,14 @@ from .catalog import canonical_id, edition_path, node_path, record_path
 from .frameworks import node_reference
 
 
+def founder(text, base):
+    return {
+        "@type": "Person",
+        "name": text("meta.founder"),
+        "url": base + "/about#author",
+    }
+
+
 def dataset(values, base, description):
     rr = values["rr"]
     text = values["text"]
@@ -26,11 +34,14 @@ def dataset(values, base, description):
         "name": text("site.title"),
         "version": rr.version,
         "description": description,
-        "creator": {
-            "@type": "Organization",
-            "name": text("meta.contributors"),
-            "url": "https://github.com/riskregistry-ai/registry/blob/main/CONTRIBUTORS.md",
-        },
+        "creator": [
+            founder(text, base),
+            {
+                "@type": "Organization",
+                "name": text("meta.contributors"),
+                "url": "https://github.com/riskregistry-ai/registry/blob/main/CONTRIBUTORS.md",
+            },
+        ],
         "isAccessibleForFree": True,
         "distribution": [
             {"@type": "DataDownload", "contentUrl": root + path, "encodingFormat": mime}
@@ -159,11 +170,7 @@ def page_metadata(values, prefix, path, template, title, context):
                 "@type": "Organization",
                 "@id": origin + "/#organization",
                 "name": site,
-                "founder": {
-                    "@type": "Person",
-                    "name": text("meta.founder"),
-                    "url": base + "/about#author",
-                },
+                "founder": founder(text, base),
             }
     elif template == "release" and prefix:
         description = values["release_note"]

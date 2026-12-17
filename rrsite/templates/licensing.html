@@ -4,7 +4,7 @@
 <section id="uses">
   <h2>{{ text('licensing.uses_title') }}</h2>
   <div class="table licensing-uses">{{ block('licensing.uses') }}</div>
-  <p class="fine">{{ inline('licensing.attribution_note') }}</p>
+  <p class="fine">{{ inline('licensing.attribution_note', pricing='#commercial') }}</p>
 </section>
 <section id="license">
   <h2>{{ text('licensing.license_title') }}</h2>
@@ -30,6 +30,8 @@
 </section>
 <section id="commercial">
   <h2>{{ text('licensing.commercial_title') }}</h2>
-  {{ block('licensing.commercial') }}
+  <p>{{ inline('licensing.commercial', uses='#uses') }}</p>
+  <div class="table licensing-uses">{{ block('licensing.prices') }}</div>
+  {{ block('licensing.terms') }}
   <p>{{ inline('licensing.contact') }}</p>
 </section>

@@ -1400,7 +1400,7 @@ Do I need a commercial license?
 
 ## licensing.attribution_note
 
-Attribution requirements apply when sharing registry content. A service can be commercial even if users are not charged directly.
+Attribution requirements apply when sharing registry content. A service can be commercial even if users are not charged directly. See [commercial license pricing]({{ pricing }}).
 
 ## licensing.license_title
 
@@ -1436,11 +1436,11 @@ How to give credit
 
 ## licensing.credit
 
-When sharing registry content, credit the AI Risk Registry Contributors. Identify the release and the applicable license, and indicate any changes you made.
+When sharing registry content, credit Van Lindberg and the AI Risk Registry Contributors. Identify the release and the applicable license, and indicate any changes you made.
 
 ## licensing.attribution
 
-AI Risk Registry Contributors. [AI Risk Registry]({{ registry }}), release {{ version }}. Licensed under [CC BY-NC 4.0]({{ cc }}) with [additional permissions]({{ permissions }}).
+Van Lindberg and the AI Risk Registry Contributors. [AI Risk Registry]({{ registry }}), release {{ version }}. Licensed under [CC BY-NC 4.0]({{ cc }}) with [additional permissions]({{ permissions }}).
 
 ## licensing.citation
 
@@ -1462,17 +1462,33 @@ The registry's license covers its original classifications, definitions, explana
 
 ## licensing.commercial_title
 
-Commercial licensing
+Commercial license pricing
 
 ## licensing.commercial
 
-If you are developing a commercial risk evaluation product or service that incorporates the registry, contact us to obtain a commercial license.
+For [uses marked “Yes” above]({{ uses }}), you need a commercial license even if you qualify for the free tier.
 
-Commercial licensing terms apply equally to all vendors, including organizations that support or contribute to the registry.
+## licensing.prices
+
+| Worldwide group revenue in the previous calendar year | Annual fee (USD) |
+| --- | --- |
+| Under $1M | Free |
+| $1M to under $10M | $2,000 |
+| $10M to under $100M | $5,000 |
+| $100M to under $1B | $10,000 |
+| $1B and above | $25,000 |
+
+## licensing.terms
+
+**Three-year price guarantee.** The fee schedule stays fixed for the first three years of your license. Your annual fee can go up or down at renewal if your group moves to a different revenue tier.
+
+**Annual self-attestation.** When you obtain a license and at each annual renewal, confirm which revenue tier applies to your group. You do not need to provide exact revenue figures or financial statements.
+
+**No usage reporting.** You do not need to report the number of products, customers, assessments or API calls.
 
 ## licensing.contact
 
-Email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
+To obtain a commercial license, email **licensing(at)riskregistry.ai**. Replace `(at)` with `@`.
 
 ## licensing.release_title
 
@@ -1488,7 +1504,15 @@ Each [crosswalk]({{ frameworks }}) identifies its source and applicable terms.
 
 ## licensing.responsibility_title
 
-Editorial responsibility
+Editorial independence
+
+## licensing.disclosure
+
+Van Lindberg, the registry’s founder and primary author, issues commercial licenses. He also founded Model Monster, which provides hosting and infrastructure for the registry. The same terms and fees apply to Model Monster as to every other licensee.
+
+The Editorial Board has no role in setting prices or granting licenses. A commercial license gives its holder no special rights to propose, review or approve changes to the registry.
+
+While the Editorial Board is forming, Van Lindberg decides which changes to include and approves beta releases.
 
 ## licensing.responsibility
 
@@ -2188,7 +2212,7 @@ Find answers about the registry’s scope, framework coverage, compliance, corre
 
 ## meta.licensing
 
-Read the AI Risk Registry’s CC BY-NC 4.0 license and additional permissions, including attribution and commercial licensing terms.
+See when you need a commercial license, annual fees by revenue tier, the three-year price guarantee and the registry’s CC BY-NC 4.0 license and additional permissions.
 
 ## meta.releases
 

@@ -789,12 +789,31 @@ class TestSite(unittest.TestCase):
             self.assertIn('href="/data/202612.0/LICENSE.txt"', page)
             self.assertNotIn("Publication and redistribution terms are pending", page)
             self.assertIn("What you want to do", page)
-            self.assertIn("AI Risk Registry Contributors", page)
             markdown = (
                 self.site / (prefix + "/use/licensing.md").lstrip("/")
             ).read_text()
-            self.assertIn("AI Risk Registry Contributors", markdown)
+            authors = "Van Lindberg and the AI Risk Registry Contributors"
+            self.assertIn(f"<blockquote>{authors}. ", page)
+            self.assertIn(f"> {authors}. ", markdown)
+            for tier, fee in (
+                ("Under $1M", "Free"),
+                ("$1M to under $10M", "$2,000"),
+                ("$10M to under $100M", "$5,000"),
+                ("$100M to under $1B", "$10,000"),
+                ("$1B and above", "$25,000"),
+            ):
+                self.assertIn(f"<td>{tier}</td>\n<td>{fee}</td>", page)
+                self.assertIn(f"| {tier} | {fee} |", markdown)
             for document in (page, markdown):
+                self.assertIn(f"credit {authors}.", document)
+                self.assertIn("Three-year price guarantee", document)
+                self.assertIn("Annual self-attestation", document)
+                self.assertIn("No usage reporting", document)
+                self.assertIn("Model Monster", document)
+                self.assertIn("Van Lindberg", document)
+                self.assertIn(
+                    "The Editorial Board has no role in setting prices", document
+                )
                 self.assertIn("licensing(at)riskregistry.ai", document)
                 self.assertNotIn("licensing@riskregistry.ai", document)
                 self.assertNotIn("mailto:licensing", document)
@@ -806,6 +825,26 @@ class TestSite(unittest.TestCase):
             twin = read_json(self.site / (prefix + "/use/licensing.json").lstrip("/"))
             self.assertEqual(twin["additional_permissions"], download)
         self.check_documents(self.site)
+
+    def test_beta_02_notice_is_omitted_only_from_the_page(self):
+        version = "202701.1-beta.02"
+        grant = (
+            "# Additional permissions\n\n*Version 1.0*\n\n"
+            "© 2026 [AI Risk Registry Contributors]"
+            "(https://github.com/riskregistry-ai/registry/blob/main/CONTRIBUTORS.md)\n\n"
+            "## 1. Terms\n\nOriginal grant."
+        )
+        self.build(make_release(self.release, version, permissions=grant))
+        download = self.site / "data" / version / "ADDITIONAL-PERMISSIONS.md"
+        self.assertEqual(download.read_text(), grant)
+        for root in (self.site, self.site / "releases" / version):
+            for extension in ("html", "md"):
+                page = (root / "use" / f"licensing.{extension}").read_text()
+                self.assertNotIn("© 2026", page)
+                self.assertIn("Original grant.", page)
+                self.assertIn(
+                    "Van Lindberg and the AI Risk Registry Contributors", page
+                )
 
     def test_partial_license_does_not_render(self):
         make_release(self.release, permissions="# Additional permissions")
@@ -823,6 +862,7 @@ class TestSite(unittest.TestCase):
         self.build(pin)
         page = self.page("/use/licensing")
         self.assertIn("Publication and redistribution terms are pending", page)
+        self.assertNotIn("Three-year price guarantee", page)
         self.assertNotIn("Unpublished words.", page)
         self.assertNotIn("ADDITIONAL-PERMISSIONS.md", page)
 

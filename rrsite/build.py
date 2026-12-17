@@ -722,6 +722,14 @@ def build(args, *, semantic_dir=None):
             if not licensing.issubset(manifest["files"]):
                 raise ValueError("Incomplete licensing files in the distribution")
             source = (release / "ADDITIONAL-PERMISSIONS.md").read_text(encoding="utf-8")
+            # Retire this display exception with beta.02. Its signed download is unchanged.
+            if version == "202701.1-beta.02":
+                source = source.replace(
+                    "© 2026 [AI Risk Registry Contributors]"
+                    "(https://github.com/riskregistry-ai/registry/blob/main/CONTRIBUTORS.md)\n\n",
+                    "",
+                    1,
+                )
             env.globals["permissions"] = render_guide(source, baselevel=2)[0]
         archive = site / "releases" / version
         shutil.copytree(PACKAGE / "assets", archive / "assets")

@@ -66,6 +66,7 @@
   </section>
   {% endif %}
   <section id="responsibility"><h2>{{ text('licensing.responsibility_title') }}</h2>
+    {% if permissions %}{{ block('licensing.disclosure') }}{% endif %}
     <p>{{ inline('licensing.responsibility', about=prefix ~ '/about/', governance=prefix ~ '/governance/') }}</p>
   </section>
   <section id="contribute"><h2>{{ text('common.correction') }}</h2>

@@ -95,6 +95,10 @@ class TestDiscovery(unittest.TestCase):
             self.assertEqual(about["mainEntity"]["founder"]["name"], "Van Lindberg")
             dataset = metadata(view / "data/index.html")[1]["mainEntity"]
             self.assertEqual(dataset["@type"], "Dataset")
+            author, contributors = dataset["creator"]
+            self.assertEqual(author, about["mainEntity"]["founder"])
+            self.assertEqual(contributors["@type"], "Organization")
+            self.assertEqual(contributors["name"], "AI Risk Registry Contributors")
             self.assertEqual(dataset["version"], version)
             self.assertEqual(
                 dataset["license"], "https://creativecommons.org/licenses/by-nc/4.0/"
