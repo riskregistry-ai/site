@@ -57,7 +57,7 @@ Downloads, API and MCP
 
 ## browse.intro
 
-Open a class to explore its domains, patterns and individual risks. Search for a pattern by its full name to find the risks it contains. Select an identifier to read its full definition.
+Open a class to explore its domains, patterns and risks. Search for a pattern by its full name to find all its risks, or describe an incident to find related risks.
 
 ## browse.class
 
@@ -1441,6 +1441,10 @@ No matching records. Try another phrase or clear the filters.
 ## js.registry_results
 
 Registry ({{ count }})
+
+## js.related
+
+Related risks ({{ count }})
 
 ## js.framework_results
 

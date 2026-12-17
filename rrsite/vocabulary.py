@@ -39,6 +39,15 @@ IGNORE = [
     "you",
     "your",
     "their",
+    "how",
+    "who",
+    "where",
+    "when",
+    "why",
+    "what",
+    "do",
+    "does",
+    "did",
     "s",
 ]
 
@@ -94,15 +103,17 @@ def load_terms(catalog, root):
 
 
 def compile_terms(catalog, root):
-    """A separate posting target per expression prevents matches across examples."""
+    """Keep expression matches separate and group words per record for BM25F."""
     targets = []
     terms = defaultdict(list)
+    examples = defaultdict(list)
     for uid, value in load_terms(catalog, root):
         text = value.lower().replace("’", "").replace("'", "")
+        examples[uid].append(text)
         tokens = sorted(set(re.findall(r"[^\W_]+", text)).difference(IGNORE))
         if not tokens:
             raise ValueError(f"Empty search expression for {uid}: {value!r}")
         for token in tokens:
             terms[token].append(len(targets))
         targets.append((uid, len(tokens)))
-    return {"ignore": IGNORE, "targets": targets, "terms": terms}
+    return {"ignore": IGNORE, "targets": targets, "terms": terms}, examples

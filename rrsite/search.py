@@ -18,12 +18,14 @@ FIELDS = {
     "protective_regime": 1.5,
     "protected_subject": 1.5,
     "concern": 1,
+    "hints": 1,
 }
 
 
 def postings(risks):
-    """Store each term's score contribution once, in integer millionths."""
+    """Score each term once. Keep hint-only words out of full-text matching."""
     frequencies = defaultdict(Counter)
+    hint_only = defaultdict(set)
     for field, weight in FIELDS.items():
         counts = {
             risk["id"]: Counter(re.findall(r"[^\W_]+", risk[field].lower()))
@@ -37,17 +39,25 @@ def postings(risks):
             if row:
                 length = 1 - B + B * row.total() / average
                 for term, count in row.items():
+                    # Hints are the last field. Only words absent from the risk
+                    # itself need to be held back for the suggestion pass.
+                    if field == "hints" and uid not in frequencies[term]:
+                        hint_only[term].add(uid)
                     frequencies[term][uid] += weight * count / length
 
-    result = {}
+    result, extra = defaultdict(dict), defaultdict(dict)
+    common = []
     for term, docs in frequencies.items():
+        # A partial match needs some evidence beyond generic words such
+        # as "AI" and "model". Full-text matching still uses these words.
+        if len(docs) > max(1, len(risks) / 4):
+            common.append(term)
         # Document frequency is the number of risks in this posting list.
         idf = math.log1p((len(risks) - len(docs) + 0.5) / (len(docs) + 0.5))
-        result[term] = {
-            uid: round(1_000_000 * idf * (1 + K1) * tf / (K1 + tf))
-            for uid, tf in docs.items()
-        }
-    return result
+        for uid, tf in docs.items():
+            target = extra if uid in hint_only.get(term, ()) else result
+            target[term][uid] = round(1_000_000 * idf * (1 + K1) * tf / (K1 + tf))
+    return result, extra, common
 
 
 def build_index(catalog, search_dir=None):
@@ -89,9 +99,20 @@ def build_index(catalog, search_dir=None):
                     "text": key if label == node["name"] else f"{key} {node['name']}",
                 }
             )
+    vocabulary, examples = (
+        compile_terms(catalog, search_dir) if search_dir else (None, {})
+    )
+    primary, extra, common = postings(
+        [
+            {**risk, "hints": " ".join(examples.get(risk["id"], []))}
+            for risk in catalog.core["risks"]
+        ]
+    )
     return {
         "release": catalog.version,
         "records": records,
-        "vocabulary": compile_terms(catalog, search_dir) if search_dir else None,
-        "postings": postings(catalog.core["risks"]),
+        "vocabulary": vocabulary,
+        "postings": primary,
+        "hint_postings": extra,
+        "common": common,
     }

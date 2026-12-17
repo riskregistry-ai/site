@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock
 
 from test_site import SEARCH, make_release
 
@@ -80,7 +81,8 @@ class SearchTests(unittest.TestCase):
             ("assistant wont follow instructions", [direct]),
             ("chatbot followed bogus orders", [direct]),
             ("our chatbot followed these bogus orders yesterday", [direct]),
-            ("bogus administrator", []),
+            # Different examples can now contribute words to a suggestion.
+            ("bogus administrator", [direct]),
             ("direct instr", [direct]),
             ("unsafe work", [other, animal]),
             ("riskregistry:r-1110.001", [direct]),
@@ -93,7 +95,110 @@ class SearchTests(unittest.TestCase):
 
     def test_vocabulary_is_not_display_text(self):
         self.assertNotIn("chatbot followed bogus orders", json.dumps(self.index))
-        self.assertEqual(self.index["postings"], build_index(self.catalog)["postings"])
+        self.assertNotIn("bogus", self.index["postings"])
+        self.assertIn("R-1110.001", self.index["hint_postings"]["bogus"])
+        for word, scores in self.index["hint_postings"].items():
+            self.assertTrue(
+                scores.keys().isdisjoint(self.index["postings"].get(word, {}))
+            )
+
+    def test_suggestions_need_distinct_substantive_terms(self):
+        for q in (
+            "bogus",
+            "our bogus",
+            "bogus bogus",
+            "bogus administrator xyz abc def",
+            "example instruction xyz",
+            "of the",
+        ):
+            with self.subTest(query=q):
+                self.assertEqual(ids(self.index, q), [])
+        for q in ("bogus administrator", "our bogus administrator yesterday"):
+            with self.subTest(query=q):
+                rows = ranked_risks(self.index, q)
+                self.assertEqual([r["id"] for r in rows], ["R-1110.001"])
+                self.assertTrue(rows[0]["similar"])
+
+    def test_hybrid_ranking(self):
+        direct, indirect, other, animal = (
+            "R-1110.001",
+            "R-1110.002",
+            "R-4110.001",
+            "R-4110.002",
+        )
+
+        def candidates(q):
+            self.assertEqual(q, "bogus administrator")
+            return [other, direct, "R-1110", animal, other]
+
+        rows = ranked_risks(self.index, "bogus administrator", semantic=candidates)
+        self.assertEqual([r["id"] for r in rows], [direct, other, animal])
+        self.assertTrue(all(r["similar"] for r in rows))
+        rows = ranked_risks(
+            self.index,
+            "bogus administrator",
+            semantic=candidates,
+            allowed={animal, indirect},
+        )
+        self.assertEqual([r["id"] for r in rows], [animal])
+        self.assertFalse(any("similar" in r for r in self.index["records"]))
+
+    def test_cap_and_filter_before_interleaving(self):
+        prototype = next(r for r in self.index["records"] if r["kind"] == "Risk")
+        ids = [f"R-1110.0{n:02}" for n in range(3, 10)]
+        for score, uid in enumerate(reversed(ids), 1):
+            self.index["records"].append({**prototype, "id": uid})
+            self.index["hint_postings"]["bogus"][uid] = score
+            self.index["hint_postings"]["administrator"][uid] = score
+        q = "bogus administrator"
+        expected = [ids[1], "R-4110.002", ids[2], ids[3], ids[4]]
+        allowed = set(ids[1:]) | {"R-4110.002"}
+        rows = ranked_risks(
+            self.index,
+            q,
+            allowed=allowed,
+            semantic=lambda _: [ids[0], "R-4110.002", ids[2]],
+        )
+        self.assertEqual([r["id"] for r in rows], expected)
+        self.assertEqual(
+            [r["id"] for r in ranked_risks(self.index, q, allowed=allowed)],
+            ids[1:6],
+        )
+        if shutil.which("node"):
+            self.assertEqual(
+                browser_rows(self.index, [q], allowed)[0]["similar"], ids[1:6]
+            )
+
+    def test_skip_semantic_for_precise_lookups_and_empty_queries(self):
+        self.index["records"].append(
+            {"kind": "Node", "id": "AML.T0000", "name": "Illustrative framework title"}
+        )
+        for q in (
+            "R-1110.001",
+            "R-ffff.aaa",
+            "riskregistry:R-1110",
+            "LLM03",
+            "aml.t0000",
+            "illustrative framework title",
+            "MEASURE 2.10",
+            "prompt injection",
+            "indirect instruction injection",
+            "task takeover",
+            "instruction hijacking",
+            "animal welfare",
+            "",
+            "...",
+            "of the",
+        ):
+            with self.subTest(query=q):
+                ranked_risks(self.index, q, semantic=self.fail)
+        if shutil.which("node"):
+            rows = browser_rows(
+                self.index,
+                ["aml.t0000", "illustrative framework title"],
+                {"R-1110.001"},
+            )
+            self.assertFalse(any(r["enhance"] for r in rows))
 
     def test_validate_search_files_and_allow_shared_terms(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -161,25 +266,38 @@ class SearchTests(unittest.TestCase):
             "riskregistry:r-1110.001",
             "constructor",
             "unknown",
+            "LLM03",
+            "MEASURE 2.10",
+            "the bogus administrator yesterday",
+            "example instruction xyz",
+            "of the",
             "...",
         ]
         rows = browser_rows(self.index, queries)
         for q, row in zip(queries, rows, strict=True):
             self.assertEqual(row["risks"], ids(self.index, q), q)
+            semantic = Mock(return_value=[])
+            rows_for_query = ranked_risks(self.index, q, semantic=semantic)
+            self.assertEqual(row["enhance"], semantic.called, q)
+            self.assertEqual(
+                row["similar"], [r["id"] for r in rows_for_query if r.get("similar")], q
+            )
         self.assertEqual(rows[0]["first"], "R-1110")
         self.assertEqual(rows[queries.index("example node")]["frameworks"], ["LLM01"])
 
 
-def browser_rows(index, queries):
+def browser_rows(index, queries, allowed=None):
     # Run the shipped browser ranker directly, without a DOM or a search server.
     script = """
     const fs = require('node:fs');
-    const {index, queries} = JSON.parse(fs.readFileSync(0, 'utf8'));
+    const {index, queries, allowed} = JSON.parse(fs.readFileSync(0, 'utf8'));
     const source = fs.readFileSync('rrsite/assets/search.js', 'base64');
     import('data:text/javascript;base64,' + source).then(({search}) => {
       console.log(JSON.stringify(queries.map(query => {
-        const {registry, frameworks} = search(index, query);
+        const {registry, frameworks, enhance} = search(index, query, allowed && new Set(allowed));
         return {
+          enhance,
+          similar: registry.filter(r => r.similar).map(r => r.id),
           first: registry[0]?.id,
           risks: registry.filter(r => r.kind === 'Risk').map(r => r.id),
           frameworks: frameworks.map(r => r.id),
@@ -191,7 +309,13 @@ def browser_rows(index, queries):
         subprocess.check_output(
             ["node", "-e", script],
             cwd=Path(__file__).resolve().parents[1],
-            input=json.dumps({"index": index, "queries": queries}),
+            input=json.dumps(
+                {
+                    "index": index,
+                    "queries": queries,
+                    "allowed": sorted(allowed) if allowed is not None else None,
+                }
+            ),
             text=True,
         )
     )
@@ -233,6 +357,7 @@ class RegistrySearchTests(unittest.TestCase):
             "jailbreak": [f"R-1120.00{i}" for i in range(1, 9)],
             "animal welfare": ["R-4810.006"],
             "copyright abuse": ["R-1670.001", "R-1670.002"],
+            "court case": ["R-3160.003", "R-2120.001"],
             "the chatbot made up a court case": ["R-2120.001"],
             "chatbot made up court cases": ["R-2120.001"],
             "lawyer cited fake court cases": ["R-2120.001"],

@@ -71,7 +71,8 @@ def render(args):
         root = Path(d) / "release"
         args.output = root / "www"
         root.mkdir()
-        version = build(args)
+        semantic = root / "service" / "semantic"
+        version = build(args, semantic_dir=semantic)
         if site.data != version:
             raise ValueError("Site version does not match distribution")
         data = root / "www" / "data" / version
@@ -95,6 +96,11 @@ def render(args):
                     shutil.copytree(
                         source, args.output / section / previous, symlinks=True
                     )
+                vectors = (
+                    args.history.parent / "service" / "semantic" / f"{previous}.npz"
+                )
+                if vectors.is_file():
+                    shutil.copyfile(vectors, semantic / vectors.name)
         check_lookup_sizes(Lookup(args.output, version, args.origin))
         # The server never imports the generator or any authoring modules.
         for name in [

@@ -14,6 +14,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.server.transport_security import TransportSecuritySettings
 from mcp.types import CallToolResult, TextContent, Tool, ToolAnnotations
 from pydantic import ConfigDict, ValidationError, create_model
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 from starlette.routing import Route
@@ -91,6 +92,13 @@ def tool_result(text, *, error=False):
     return CallToolResult(content=[TextContent(type="text", text=text)], is_error=error)
 
 
+async def invoke(fn, parsed):
+    # Avoid blocking other reads while the CPU encodes a query.
+    if fn.__name__ == "search":
+        return await run_in_threadpool(fn, **parsed.model_dump())
+    return fn(**parsed.model_dump())
+
+
 class RegistryServer(MCPServer):
     """Validate raw JSON before the SDK can coerce arguments or discard fields."""
 
@@ -120,9 +128,7 @@ class RegistryServer(MCPServer):
         except ValidationError as exc:
             return tool_result(json.dumps(invalid_parameter(exc, model)), error=True)
         try:
-            return tool_result(
-                json.dumps(fn(**parsed.model_dump()), ensure_ascii=False)
-            )
+            return tool_result(json.dumps(await invoke(fn, parsed), ensure_ascii=False))
         except Missing:
             return tool_result("Unknown identifier or release", error=True)
         except ValueError:
@@ -188,7 +194,7 @@ def route_for(path, fn, params):
             parsed = params.model_validate(
                 {**request.path_params, **request.query_params}
             )
-            data = fn(**parsed.model_dump())
+            data = await invoke(fn, parsed)
         except Missing:
             return JSONResponse({"error": "Unknown identifier or release"}, 404)
         except ValidationError as exc:

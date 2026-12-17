@@ -1,15 +1,16 @@
-// Risk ranking mirrors rrquery/search.py. The build scores the risk text
-// and indexes the vocabulary separately.
+// Risk ranking mirrors rrquery/search.py, up to optional semantic retrieval.
+const suggestionLimit = 5;
+const code = /^(?:r-[0-9a-f.]+(?:@\S+)?|[a-z]*[ -]?[0-9][a-z0-9./-]*)$/u;
+
 function words(text) {
   return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
 }
 
 // Score each synonym or incident phrase separately. Complete pattern
 // matches may find all its risks, partial ones only the pattern itself.
-function vocabularyMatches(vocabulary, tokens) {
+function vocabularyMatches(vocabulary, query) {
   const best = new Map();
   if (!vocabulary) return best;
-  const query = new Set(tokens.filter((t) => !vocabulary.ignore.includes(t)));
   const counts = new Map();
   for (const token of query) {
     if (!Object.hasOwn(vocabulary.terms, token)) continue;
@@ -30,6 +31,32 @@ function vocabularyMatches(vocabulary, tokens) {
   return best;
 }
 
+function keywordSuggestions(index, keywords, candidates) {
+  const scores = new Map();
+  for (const word of keywords) {
+    const specific = !index.common?.includes(word);
+    for (const source of [index.postings, index.hint_postings]) {
+      for (const [id, value] of Object.entries(source?.[word] || {})) {
+        if (!candidates.has(id)) continue;
+        const hit = scores.get(id) || {
+          item: candidates.get(id),
+          priority: 0,
+          score: 0,
+          overlap: 0,
+        };
+        hit.score += value;
+        hit.overlap++;
+        if (specific) hit.specific = true;
+        scores.set(id, hit);
+      }
+    }
+  }
+  return [...scores.values()].filter(
+    ({ overlap, specific }) =>
+      specific && overlap >= (keywords.size <= 4 ? 2 : 3),
+  );
+}
+
 export function search(index, query, allowed = null) {
   const text = query
     .trim()
@@ -38,23 +65,31 @@ export function search(index, query, allowed = null) {
   const tokens = words(text);
   const phrase = " " + tokens.join(" ") + " ";
   const postings = [...new Set(tokens)].map((t) => index.postings[t]);
-  const hints = vocabularyMatches(
-    index.vocabulary,
-    words(text.replace(/['’]/gu, "")),
+  const keywords = new Set(
+    words(text.replace(/['’]/gu, "")).filter(
+      (word) => !index.vocabulary?.ignore.includes(word),
+    ),
   );
+  const hints = vocabularyMatches(index.vocabulary, keywords);
   const registry = [];
   const frameworks = [];
+  const candidates = new Map();
+  let exactRecord = false;
 
   for (const item of index.records) {
     const risk = item.kind === "Risk";
-    if (allowed && !risk) continue;
-    const title = words(item.name);
     const id = item.id.toLowerCase();
+    if (!risk && (id === text || item.name.toLowerCase() === text))
+      exactRecord = true;
+    if (allowed && !risk) continue;
+    if (risk && (!allowed || allowed.has(item.id)))
+      candidates.set(item.id, item);
+    const title = words(item.name);
     let priority;
     let score = 0;
     if (!text || id.startsWith(text)) {
       priority = id === text ? -1 : 0;
-    } else if (!tokens.length) {
+    } else if (!keywords.size) {
       continue;
     } else if (title.join(" ") === tokens.join(" ")) {
       priority = 1;
@@ -107,12 +142,26 @@ export function search(index, query, allowed = null) {
   }
   // Decide whether to add loose suggestions before applying the same
   // class and edition filters as the query service.
-  const precise = registry.some(
-    ({ item, priority }) => item.kind === "Risk" && priority <= 4,
+  const best = registry.reduce(
+    (min, { item, priority }) =>
+      item.kind === "Risk" ? Math.min(min, priority) : min,
+    8,
   );
   const matches = registry.filter(
     ({ item, priority }) =>
-      (!precise || priority !== 7) && (!allowed || allowed.has(item.id)),
+      (best > 4 || priority !== 7) && (!allowed || allowed.has(item.id)),
   );
-  return { registry: ranked(matches), frameworks: ranked(frameworks) };
+  const result = ranked(matches);
+  const suggest =
+    best > 4 && !exactRecord && keywords.size > 0 && !code.test(text);
+  if (suggest && keywords.size >= 2) {
+    for (const item of result) candidates.delete(item.id);
+    const extra = ranked(keywordSuggestions(index, keywords, candidates));
+    for (const item of extra.slice(0, suggestionLimit)) {
+      result.push({ ...item, similar: true });
+    }
+  }
+  const enhance =
+    suggest && best > 6 && (keywords.size > 1 || [...keywords][0].length >= 4);
+  return { registry: result, frameworks: ranked(frameworks), enhance };
 }

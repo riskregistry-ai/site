@@ -25,6 +25,8 @@ python bundle.py --release "$RELEASE_DIR" --manifest-sha256 "$MANIFEST_SHA256" \
   --output "$OUTPUT"
 ```
 
+The first bundle build downloads the pinned [MiniLM encoder](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and tokenizer. The builder verifies both SHA-256 hashes and caches them in `.site-cache/`. The model, its Apache 2.0 license and the [search vectors](SITE.md#search) ship in `service/semantic/`. The browser never downloads the model. A standalone `python -m rrsite build` produces the static site with lexical search only.
+
 For an official build after `202701.1.1`, add `--history <previous verified bundle>/www` to retain older official pages and data. The release workflow filters out withdrawn entries before this step. The bundle manifest identifies the generator, distribution, service, indexes and all static files. Save the printed SHA-256 separately for selection by the host. A template change alone needs only a new site version.
 
 ## Signed GitHub releases
@@ -73,6 +75,8 @@ The archive contains `www/`, `service/` with its dependency lock and `bundle.jso
 ## Serving
 
 The host verifies the bundle, serves only `www/` as static content with directory indexes and extensionless HTML URLs, and routes the API origin's `/openapi.json`, `/v1/*` and both origins' `/mcp` to the following process. The service uses the public data installed inside the bundle.
+
+Include `numpy`, `onnxruntime` and `tokenizers` from the bundle's dependency lock in the lookup Python environment for hybrid search. The service encodes queries on the CPU and needs no network access to a model provider. If those packages are missing, startup logs a warning and search uses the lexical index alone.
 
 ```sh
 (cd "$OUTPUT/service" && python -B -m rrquery --port 8846)

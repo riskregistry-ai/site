@@ -141,6 +141,20 @@ class LookupTests(unittest.TestCase):
         self.assertEqual(page["results"], full["results"][1:])
         self.assertEqual(page["total"], 2)
 
+        # A model result must come from the requested release. The client
+        # still gets the pinned record URL and can identify suggestions.
+        q = "unfamiliar incident description"
+        self.app.state.lookup.semantic["202612.0"] = lambda _: [threat, harm]
+        response = search(q, class_id="4")
+        self.assertEqual(
+            [(r["id"], r["similar"]) for r in response["results"]], [(harm, True)]
+        )
+        self.assertTrue(response["results"][0]["url"].endswith("/202612.0/" + harm))
+        self.assertEqual(search(q, offset=1, limit=1)["results"], response["results"])
+        self.assertEqual(search(q, status="deprecated")["total"], 0)
+        self.assertEqual(search(q, release="202611.0")["total"], 0)
+        self.assertNotIn("similar", search(threat)["results"][0])
+
     def test_mcp(self):
         tools = self.rpc("tools/list", {})["tools"]
         edition, node = next(iter(self.app.state.lookup.current.nodes))

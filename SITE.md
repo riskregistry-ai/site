@@ -71,9 +71,15 @@ The release page uses the signed manifest's notes by default. To clarify the pub
 
 The generator writes one `search-index.json` per release and copies the active release's index to the site root. The browser fetches it on the first query. HTTP and MCP load each release's pinned index at startup. Neither needs a separate search server.
 
-[The index builder](rrsite/search.py) computes BM25F scores for each word in each risk. It normalizes lengths within each field and gives the name the most weight, followed by the description, the two defining fields and the concern. The two defining fields for harms are the regime and protected subject. Keeping each word's contribution as an integer lets both clients sum the same scores. Ties use the risk ID.
+[The index builder](rrsite/search.py) computes BM25F scores for each word in each risk. It normalizes lengths within each field and gives the name the most weight, followed by the description, the two defining fields, then the concern and search hints. The two defining fields for harms are the regime and protected subject. Keeping each word's contribution as an integer lets both clients sum the same scores. Ties use the risk ID.
 
 Identifiers and exact titles take priority. A complete pattern name retrieves its children. Extra words must match the risk's title to receive this priority, so “direct prompt injection” finds Direct Instruction Manipulation under Prompt Injection. A partial pattern name confers no such priority. Ordinary keyword matches require all words. An unfinished phrase can still match the start of a word in a risk title.
+
+Related risks can match words from different fields or examples. For instance, “court case” can find Hallucination and Misinformation even when the words occur in separate examples. Short searches need two distinct words in common. Searches with more than four meaningful words need three. At least one must occur in at most a quarter of the risks.
+
+For queries without a strong match, the browser asks the registry API for additional suggestions after a pause in typing. The local matches stay available if the request fails. The [bundle builder](rrsite/embeddings.py) embeds each risk name with its hints and each of its hints separately. The [lookup service](rrquery/semantic.py) uses the same MiniLM encoder for the query and averages two cosine similarities, one for the risk as a whole and one for its closest example. A score must reach 0.35 and fall within 0.10 of the best score. These thresholds are search heuristics.
+
+The service alternates lexical and vector suggestions, starting with lexical matches for short queries and vector matches for longer ones. It keeps up to five distinct suggestions after filtering. The site groups them under “Related risks”. HTTP and MCP mark them with `similar: true`. A release without vectors uses lexical search alone.
 
 ### Edit search terms
 

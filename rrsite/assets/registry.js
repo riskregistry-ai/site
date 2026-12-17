@@ -155,16 +155,17 @@
     return link;
   }
 
-  function showGroup(items, title, moreLabel) {
-    if (!items.length) return;
+  function showGroup(items, title, moreLabel, before = null) {
+    if (!items.length) return null;
     const section = node("section");
-    if (results.childElementCount) section.className = "space";
     const label = message(title, { count: items.length });
     const list = node("ol", null, "contents");
     const more = node("button", moreLabel, "button");
     more.type = "button";
     section.append(node("h2", label), list, more);
-    results.append(section);
+    results.insertBefore(section, before);
+    if (section.previousElementSibling) section.className = "space";
+    if (before) before.className = "space";
     let cursor = 0;
     function show() {
       for (const item of items.slice(cursor, cursor + 30)) {
@@ -187,6 +188,7 @@
     }
     more.addEventListener("click", show);
     show();
+    return section;
   }
 
   async function loadIndex() {
@@ -197,29 +199,94 @@
     return data;
   }
 
+  async function relatedRisks(data, text, allowed, direct, signal) {
+    const url = new URL(results.dataset.endpoint);
+    url.search = new URLSearchParams({ q: text, release: version, limit: 100 });
+    const names = { class: "class_id", framework: "edition", status: "status" };
+    for (const field of filters)
+      if (field.value) url.searchParams.set(names[field.id], field.value);
+    const response = await fetch(url, {
+      signal: AbortSignal.any([signal, AbortSignal.timeout(4000)]),
+    });
+    if (!response.ok) return [];
+    const payload = await response.json();
+    if (payload.release !== version) return [];
+
+    // Use only the service's ordering. Titles, links and descriptions stay
+    // with the local release, including when browsing an archived version.
+    const risks = new Map();
+    for (const row of data.records)
+      if (row.kind === "Risk" && (!allowed || allowed.has(row.id)))
+        risks.set(row.id, row);
+    for (const row of direct) risks.delete(row.id);
+    const related = [];
+    for (const { id, similar } of payload.results) {
+      if (similar !== true || !risks.has(id)) continue;
+      related.push(risks.get(id));
+      risks.delete(id);
+    }
+    return related;
+  }
+
   let index;
-  let revision = 0;
-  async function search(text, allowed, request) {
+  let pending;
+  async function search(text, allowed, signal) {
     count.textContent = messages.searching;
     results.replaceChildren();
     try {
       index ||= Promise.all([import("./search.js" + assetQuery), loadIndex()]);
       const [engine, data] = await index;
-      if (request !== revision) return;
-      const { registry, frameworks } = engine.search(data, text, allowed);
-      const total = registry.length + frameworks.length;
-      count.textContent = message(total === 1 ? "result" : "results", {
-        count: total,
-      });
-      if (!total) {
-        results.append(node("p", messages.no_results, "notice"));
-        return;
+      if (signal.aborted) return;
+      const { registry, frameworks, enhance } = engine.search(
+        data,
+        text,
+        allowed,
+      );
+      const direct = registry.filter((row) => !row.similar);
+      const local = registry.filter((row) => row.similar);
+      showGroup(direct, "registry_results", messages.more_registry);
+      const refs = showGroup(
+        frameworks,
+        "framework_results",
+        messages.more_frameworks,
+      );
+      let suggestions;
+      function showRelated(items) {
+        const total = direct.length + items.length + frameworks.length;
+        count.textContent = message(total === 1 ? "result" : "results", {
+          count: total,
+        });
+        if (!total) results.append(node("p", messages.no_results, "notice"));
+        suggestions?.remove();
+        suggestions = showGroup(items, "related", messages.more_registry, refs);
       }
-      showGroup(registry, "registry_results", messages.more_registry);
-      showGroup(frameworks, "framework_results", messages.more_frameworks);
+      const found = registry.length || frameworks.length;
+      if (found || !enhance) showRelated(local);
+      if (!enhance) return;
+
+      // Show local results immediately. Wait for a pause in typing before
+      // asking the registry for suggestions, and keep local matches offline.
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      if (signal.aborted) return;
+      const related = await relatedRisks(
+        data,
+        text,
+        allowed,
+        direct,
+        signal,
+      ).catch(() => []);
+      if (signal.aborted) return;
+      if (found && !related.length) return;
+      if (
+        related.length &&
+        related.length === local.length &&
+        related.every((row, i) => row.id === local[i].id)
+      )
+        return;
+      showRelated(related);
     } catch {
       index = null;
-      if (request !== revision) return;
+      if (signal.aborted) return;
       results.append(node("p", messages.search_error, "notice"));
       count.textContent = messages.unavailable;
       tree.hidden = false;
@@ -228,7 +295,8 @@
   }
 
   function update() {
-    revision++;
+    pending?.abort();
+    clearTimeout(debounce);
     const text = boundedValue(q).trim();
     const active = filters.some((field) => field.value);
     const next = new URLSearchParams();
@@ -263,7 +331,8 @@
     results.hidden = !text;
     controls.hidden = Boolean(text);
     if (text) {
-      search(text.toLowerCase(), active ? allowed : null, revision);
+      pending = new AbortController();
+      search(text, active ? allowed : null, pending.signal);
     } else {
       count.textContent = message(allowed.size === 1 ? "risk" : "risks", {
         count: allowed.size,
@@ -272,13 +341,13 @@
   }
   let debounce;
   q.addEventListener("input", () => {
+    pending?.abort();
     clearTimeout(debounce);
     debounce = setTimeout(update, 150);
   });
   form.addEventListener("submit", (event) => {
     if (event.defaultPrevented) return;
     event.preventDefault();
-    clearTimeout(debounce);
     update();
   });
   update();

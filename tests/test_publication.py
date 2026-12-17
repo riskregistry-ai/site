@@ -102,6 +102,7 @@ class Publication(unittest.TestCase):
         with (
             patch("subprocess.run", self.commands),
             patch("rrsite.build.SEARCH_DIR", SEARCH),
+            patch("rrsite.embeddings.build_vectors"),
         ):
             package("v" + version, "a" * 40, self.output)
         archive = self.output / f"site-{version}.tar.gz"

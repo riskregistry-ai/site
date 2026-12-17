@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from collections import deque
 from pathlib import Path
@@ -63,6 +64,22 @@ class Lookup:
                 raise ValueError("Mismatched search index release")
             self.search_index[version] = index
         self.current = self.catalogs[active]
+        self.semantic = {}
+        folder = root.parent / "service" / "semantic"
+        if folder.is_dir():
+            try:
+                from .semantic import Encoder, VectorIndex
+            except ImportError:
+                logging.getLogger(__name__).warning(
+                    "MiniLM dependencies unavailable. Using lexical search only.",
+                    exc_info=True,
+                )
+            else:
+                encoder = Encoder(folder)
+                for version in self.catalogs:
+                    vectors = folder / f"{version}.npz"
+                    if vectors.exists():
+                        self.semantic[version] = VectorIndex(encoder, vectors)
 
     def version(self, release):
         if release is None:
@@ -133,22 +150,31 @@ class Lookup:
         offset: Offset = 0,
         release: Release | None = None,
     ) -> dict:
-        """Search risks by ID, name, pattern, keywords or incident description. Filter by class, crosswalk or status."""
+        """Search risks by ID, name, pattern, keywords or incident description. Related suggestions carry similar=true."""
         c = self.version(release)
         if edition and edition not in c.editions:
             raise Missing(f"Unavailable edition {edition}")
+        allowed = None
+        if class_id or status or edition:
+            allowed = {
+                risk["id"]
+                for risk in c.core["risks"]
+                if (not class_id or risk["id"][2] == class_id)
+                and (not status or risk["status"] == status)
+                and (not edition or edition in c.edition_ids(risk["id"]))
+            }
         results = []
-        for item in ranked_risks(self.search_index[c.version], q):
-            uid = item["id"]
-            if class_id and uid[2] != class_id:
-                continue
-            if status and c.records[uid]["status"] != status:
-                continue
-            if edition and edition not in c.edition_ids(uid):
-                continue
-            results.append(
-                {**overview(c.records[uid]), "url": self.url(c, item["url"])}
-            )
+        for item in ranked_risks(
+            self.search_index[c.version],
+            q,
+            semantic=self.semantic.get(c.version),
+            allowed=allowed,
+        ):
+            row = overview(c.records[item["id"]])
+            row["url"] = self.url(c, item["url"])
+            if item.get("similar"):
+                row["similar"] = True
+            results.append(row)
         return self.answer(c, "/browse", **page(results, limit, offset))
 
     def relationships(

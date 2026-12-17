@@ -507,7 +507,7 @@ class Renderer:
         )
 
 
-def build(args):
+def build(args, *, semantic_dir=None):
     dest = args.output
     if dest.exists() and (not dest.is_dir() or any(dest.iterdir())):
         raise ValueError(f"Choose a new or empty output directory: {dest}")
@@ -535,6 +535,10 @@ def build(args):
         )
         search_dir = getattr(args, "search_dir", None) or SEARCH_DIR
         write_json(archive / "search-index.json", build_index(catalog, search_dir))
+        if semantic_dir is not None:
+            from .embeddings import build_vectors
+
+            build_vectors(catalog, search_dir, semantic_dir)
         shutil.copyfile(archive / "search-index.json", site / "search-index.json")
         site_version = getattr(args, "site_version", None)
         env.globals["asset_version"] = site_version or preview_asset_version(archive)

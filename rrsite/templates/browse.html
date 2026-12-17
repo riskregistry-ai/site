@@ -23,7 +23,7 @@
     <p id="count" role="status" aria-live="polite" class="fine">{{ text('common.risk_count', count=rr.core.risks|length) }}</p>
     <div class="actions" hidden id="open-control"><button class="plain" id="expand">{{ text('browse.expand') }}</button><button class="plain" id="collapse">{{ text('browse.collapse') }}</button></div>
   </div>
-  <div id="search-results" hidden></div>
+  <div id="search-results" data-endpoint="{{ api }}/v1/search" hidden></div>
   <div id="tree">
     {% for cls in rr.core.classes %}
     <details class="tree class" data-class="{{ cls.id }}" open>
