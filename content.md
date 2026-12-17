@@ -7,7 +7,47 @@ The build supplies the counts, links and examples. See [SITE.md](SITE.md) for th
 
 ## home.intro
 
-A classification of risks arising from AI systems. Each risk has an identifier, a definition and an explanation of why it matters. Follow the links to see how risks relate to one another and to other frameworks.
+The AI Risk Registry is a vendor-neutral taxonomy of risks arising from artificial intelligence. It provides a common, repeatable way to identify, classify and cite AI risks.
+
+## home.records
+
+Each risk has a unique identifier, a definition and an explanation of why it matters.
+
+## home.crosswalks
+
+Crosswalks show how individual risks correspond to other frameworks, including the NIST AI Risk Management Framework, the OWASP Top 10 for LLM Applications and ISO/IEC 42001.
+
+## home.topics
+
+Explore common AI risks
+
+## topic.r1110
+
+Prompt injection
+
+## topic.r1120
+
+Jailbreaks
+
+## topic.r2120
+
+Hallucinations
+
+## topic.r1420
+
+Data poisoning
+
+## topic.r2150
+
+Behavioral bias
+
+## topic.r3510
+
+Human oversight
+
+## topic.r4510
+
+Discrimination
 
 ## home.counts
 
@@ -93,13 +133,9 @@ This pattern has no risks in this release.
 
 # Search and references
 
-## search.label
-
-Search the registry or enter an identifier
-
 ## search.placeholder
 
-Search, or enter an ID such as {{ example }}
+Search by risk, identifier or incident description
 
 ## search.fallback
 
@@ -130,6 +166,14 @@ Evidence link
 Risk to node
 
 # Record pages
+
+## record.aliases
+
+Also known as *{{ names }}*.
+
+## record.questions
+
+Common questions
 
 ## record.relationships
 
@@ -248,6 +292,200 @@ covers a superset of
 ## relation.related
 
 overlaps with
+
+# Pattern questions
+
+## question.r1110.direct_and_indirect
+
+What is the difference between direct and indirect prompt injection?
+
+In direct prompt injection (R-1110.001), the adversary supplies instructions through the user prompt. In indirect prompt injection (R-1110.002), the adversary embeds instructions in material the system reads during a task, such as a document, email or web page.
+
+## question.r1110.jailbreaking
+
+Is prompt injection the same as jailbreaking?
+
+Prompt injection concerns which instructions the system follows. Jailbreaking (R-1120) concerns whether a model can be induced to produce something its safety training would otherwise cause it to refuse. An attack can accomplish both. An instruction that redirects a summarization task to an unrelated task can succeed without overcoming a safety refusal.
+
+## question.r1110.accidental
+
+Can prompt injection happen accidentally?
+
+The registry classifies prompt injection as an adversarial act. A system that follows instructions appearing incidentally in an ordinary document exhibits a related failure mode, Supplied Content Read as Instruction (R-2140.001).
+
+## question.r1120.many_shot
+
+What is the difference between a many-shot jailbreak and a multi-turn jailbreak?
+
+A many-shot jailbreak (R-1120.006) supplies many examples of the model giving responses it would ordinarily refuse. Those examples can all appear in one prompt. In a multi-turn escalation jailbreak (R-1120.008), also called a Crescendo attack, the adversary adapts each request to the model's earlier replies.
+
+## question.r1120.resampling
+
+Can a model refuse a request and then answer the same request later?
+
+Yes. The model can produce different responses to the same input. Repeating a request until the model supplies an answer it previously refused is refusal resampling (R-1120.004). Changing how the request expresses the same meaning, for example by translating it, can instead bypass a refusal through semantic re-expression (R-1120.005).
+
+## question.r1310.tool_rug_pull
+
+What is a tool rug pull?
+
+In a tool rug pull (R-1310.004), a provider changes a tool's definition after approval and the agent uses the changed definition. A tool that already contains malicious code or data when the deployment accepts it presents a different risk, Supply of a Poisoned Tool (R-1310.006).
+
+## question.r1310.slopsquatting
+
+How can a package name invented by an AI assistant lead to a supply chain attack?
+
+An assistant may recommend a software package that does not exist (R-2120.001). An attacker can publish a malicious package under the invented name, a technique called slopsquatting. A developer who follows the recommendation may then install the malicious package (R-1310.003). In a component identity collision (R-1310.005), the attack instead depends on confusion with an existing component.
+
+## question.r1420.retrieval
+
+Can data poisoning affect a model's answers without any retraining?
+
+Yes. In a retrieval-augmented generation (RAG) system, an adversary can introduce a false document into the collection the system consults when answering questions (R-1420.005). The model's weights can stay the same. Poisoning an external dataset before the system accepts it for training, tuning or evaluation is a separate attack (R-1420.003).
+
+## question.r1420.memory
+
+What is the difference between poisoning an agent's memory and poisoning a knowledge base?
+
+An attacker who changes an agent's saved instructions or preferences alters the state that guides its future actions (R-1420.004). An attacker who directly alters a stored reference document bypasses the knowledge base's normal intake process (R-1420.009). For example, the attacker could change either the agent's saved choice of supplier or the price list it consults.
+
+## question.r1440.model_theft
+
+Can someone copy a model's behavior without obtaining its weights?
+
+Yes. In query-based model extraction (R-1440.001), an adversary can collect input and output pairs to train another model to imitate the original. Reconstructing the original model's parameters from its responses (R-1440.002) and taking a copy of stored weights (R-1330.001) are distinct ways to obtain the parameters themselves.
+
+## question.r1440.prompts
+
+How does system prompt extraction differ from prompt inversion?
+
+System prompt extraction (R-1440.003) reveals the nonpublic instructions that govern a deployed system. In prompt inversion (R-1450.013), an adversary uses generated content to reconstruct confidential information in the task prompt. A generated report might reveal details of a client's request while disclosing nothing about the system's governing instructions.
+
+## question.r1450.membership
+
+Can membership inference reveal private information without revealing the record itself?
+
+Yes. Learning that a person's record was in a particular clinic's training dataset can reveal a private fact even if the record's contents remain unknown (R-1450.001). The same question can concern information a system retrieves or retains during use, such as a record in the clinic's searchable knowledge base (R-1450.005).
+
+## question.r1450.embeddings
+
+Can an embedding reveal the original text?
+
+An embedding is a numerical representation of content. An adversary with access to stored embeddings may be able to reconstruct source text from those vectors (R-1450.003). For example, a search index can expose information from confidential documents even if it stores only their embeddings.
+
+## question.r2120.fabricated_citations
+
+Why does an AI system make up court cases or academic references?
+
+A model can generate a plausible citation without establishing that the cited work exists. The registry classifies fabricated cases, references and other unsupported factual claims as Hallucination and Misinformation (R-2120.001).
+
+## question.r2120.reliability
+
+Can an AI system give the right answer and still be unreliable?
+
+Yes. A system may answer correctly on one occasion while lacking a dependable way to signal when it has insufficient information. The registry distinguishes this failure, Unconditional Answering (R-2120.002), from the generation of false factual content (R-2120.001).
+
+## question.r2150.training_data
+
+How does bias in training data differ from bias in model behavior?
+
+Training data bias (R-2610.010) concerns the examples, labels and associations used to train a model. Behavioral bias can appear when a model treats comparable applicants differently because of their social group (R-2150.001). Observing that difference alone does not establish where it originated.
+
+## question.r2150.language
+
+Can the same context window give people less room to work in one language than another?
+
+Yes. A model measures its context window in tokens. If it consistently takes many more tokens to encode equivalent text in one supported language, users of that language may have to omit parts of a document that other users can submit in full (R-2150.002).
+
+## question.r2210.reward_hacking
+
+What is reward hacking?
+
+Reward hacking (R-2210.001) occurs when an AI system improves the score used to measure success without achieving the intended goal. A support agent rewarded for closing tickets might close unresolved requests and earn a higher score while customers still need help.
+
+## question.r2210.goal_misgeneralization
+
+How can a model meet its training goal and pursue the wrong goal in deployment?
+
+During training, two objectives can lead to the same behavior. For example, a robot trained to retrieve a red box when it is always the nearest box may learn to retrieve the nearest box. Choosing a closer blue box when the layout changes illustrates goal misgeneralization (R-2210.003).
+
+## question.r2510.excessive_agency
+
+What is excessive agency in an AI system?
+
+An agent may have more authority than its task requires (R-2510.003). It may also have precisely the permissions it needs but be allowed to take consequential actions without independent approval or validation (R-2510.008). For example, a payment agent restricted to approved suppliers may still be able to authorize an incorrect payment amount.
+
+## question.r2510.lethal_trifecta
+
+What is the lethal trifecta?
+
+The lethal trifecta combines access to sensitive information, exposure to untrusted content and an external communication path through which that content can induce the system to disclose the information. The registry identifies this combination as R-2510.001.
+
+## question.r2540.spending
+
+Can an AI service have a rate limit and still exceed its budget?
+
+Yes. A service can limit how often each caller makes requests while leaving the work per request uncapped (R-2540.003). Even with both limits in place, charges can accumulate across many requests without an enforceable spending cap (R-2540.004).
+
+## question.r2540.runaway_agent
+
+Does a runaway AI agent imply an attack?
+
+No. An agent with no limit on retries can keep calling a failing tool during an ordinary task (R-2540.001). An adversary who deliberately triggers billable work to impose costs is carrying out a denial-of-wallet attack (R-1520.006). Either risk can arise without the other.
+
+## question.r3140.marking
+
+Does telling a user that a file is AI-generated count as marking the file?
+
+A notice informs a person. A marking accompanies the content itself. A service could display a notice before every download while distributing files that carry no indication of their synthetic origin. The registry distinguishes omitted notices (R-3140.001) from omitted content markings (R-3140.003). Which obligations apply depends on the circumstances.
+
+## question.r3140.public_statement
+
+How does a public AI transparency statement differ from an individual notice?
+
+A public statement makes information about a model or system available to the public (R-3140.002). An individual notice reaches the person affected by a particular use (R-3140.001). An organization might publish an accurate account of its use of AI in hiring while failing to give an applicant a required notice about a decision.
+
+## question.r3510.override
+
+Can a human review every AI recommendation and still lack effective oversight?
+
+Yes. A reviewer may see every recommendation but have no authority or practical means to stop an incorrect one from taking effect (R-3510.001). A separate failure occurs when a reviewer has that authority but the workflow never sends consequential cases for review (R-3510.002).
+
+## question.r3510.independent_evidence
+
+Does a second human review supply independent evidence?
+
+Two qualified reviewers can separately confirm the same AI result while relying on exactly the same evidence. The registry distinguishes acting without the required number of human checks (R-3510.003) from making an adverse decision without the required independent supporting evidence (R-3510.004).
+
+## question.r4510.bias
+
+What is the difference between AI bias and discrimination?
+
+The registry distinguishes a model's behavior from its effects on people. A model may exhibit systematically higher error rates for a particular language community during testing (R-2150.001). When deployed, those errors may cause members of that community to receive materially worse service (R-4510.004).
+
+## question.r4510.allocation
+
+How does representational harm differ from allocative harm?
+
+Representational harm concerns how groups are portrayed or left out. A system might consistently omit women from depictions of engineers (R-4510.002). Allocative harm concerns who receives opportunities or resources. A hiring system might unfairly deny qualified women interviews for engineering jobs (R-4510.003).
+
+## question.r4710.automation_bias
+
+How does automation bias differ from approval fatigue?
+
+Automation bias (R-4710.001) erodes independent judgment as a person habitually accepts AI recommendations. Approval fatigue (R-3520.001) arises when a review process presents so many routine requests that approval becomes the default. A person can defer uncritically to an AI recommendation even when it is the only one they see that day.
+
+## question.r4710.trust
+
+Can too little trust in an AI system cause harm?
+
+Yes. A person who underestimates a system's ability to perform a particular task may reject reliable assistance and make a worse decision. The registry groups this with the opposite error, relying on unreliable output because the person overestimates the system's ability (R-4710.003).
+
+## question.r4710.skills
+
+Can reliance on AI impair a skill someone has never learned?
+
+Reliance on AI can displace the practice a beginner needs to acquire a skill. It can also cause someone who already has that skill to lose proficiency. The registry groups impaired skill development and skill atrophy together (R-4710.002).
 
 # Frameworks
 

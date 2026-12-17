@@ -41,7 +41,12 @@ def write_discovery(site: Path, env):
         values["preview_key"] + ".version" if values["preview"] else "common.release",
         version=rr.version,
     )
-    intro = f"# {text('site.title')}\n\n> {text('home.intro')}\n\n{version}"
+    records = text("home.records")
+    if rr.editions:
+        records += " " + text("home.crosswalks")
+    intro = (
+        f"# {text('site.title')}\n\n> {text('home.intro')}\n>\n> {records}\n\n{version}"
+    )
     if rr.prerelease:
         intro += "\n\n" + text("beta.cite", archive=rr.prerelease)
 

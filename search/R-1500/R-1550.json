@@ -1,8 +1,10 @@
 {
   "R-1550": {
+    "aliases": [
+      "C2"
+    ],
     "synonyms": [
       "command and control",
-      "C2",
       "remote agent control"
     ],
     "phrases": [

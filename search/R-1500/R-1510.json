@@ -67,8 +67,10 @@
     ]
   },
   "R-1510.006": {
+    "aliases": [
+      "cross-tool data theft"
+    ],
     "synonyms": [
-      "cross-tool data theft",
       "agent data exfiltration",
       "tool-assisted data leakage"
     ],

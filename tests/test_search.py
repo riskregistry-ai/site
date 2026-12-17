@@ -220,6 +220,8 @@ class SearchTests(unittest.TestCase):
                 {"phrases": [1]},
                 {"phrases": ["a the"]},
                 {"synonyms": [" "]},
+                {"aliases": "a name"},
+                {"aliases": [" "]},
                 {"other": ["word"]},
             ]:
                 with (
@@ -236,6 +238,19 @@ class SearchTests(unittest.TestCase):
             )
             index = build_index(self.catalog, root)
             self.assertEqual(ids(index, "task takeover"), ["R-1110.001", "R-1110.002"])
+            path.write_text(
+                json.dumps(
+                    {
+                        "R-1110": {"aliases": ["Alternate pattern"]},
+                        "R-1110.002": {"aliases": ["Alternate risk"]},
+                    }
+                )
+            )
+            index = build_index(self.catalog, root)
+            self.assertEqual(ids(index, "alternate risk")[0], "R-1110.002")
+            self.assertEqual(
+                ids(index, "alternate pattern")[:2], ["R-1110.001", "R-1110.002"]
+            )
             path.rename(path.with_name("R-4110.json"))
             with self.assertRaisesRegex(ValueError, "R-4110"):
                 build_index(self.catalog, root)
@@ -323,6 +338,29 @@ def browser_rows(index, queries, allowed=None):
 
 @unittest.skipUnless(os.environ.get("RR_SITE_ROOT"), "Requires an assembled registry")
 class RegistrySearchTests(unittest.TestCase):
+    def test_public_names_precede_loose_search_terms(self):
+        root = Path(os.environ["RR_SITE_ROOT"])
+        index = read_json(root / "search-index.json")
+        source = Path(__file__).resolve().parents[1] / "search"
+        aliases = {
+            name: uid
+            for path in source.glob("*/*.json")
+            for uid, entry in read_json(path).items()
+            for name in entry.get("aliases", [])
+        }
+        self.assertEqual(aliases["denial of wallet"], "R-1520.006")
+        risks = [row for row in index["records"] if row["kind"] == "Risk"]
+        for name, uid in aliases.items():
+            with self.subTest(alias=name):
+                expected = {r["id"] for r in risks if uid in (r["id"], r["pattern_id"])}
+                self.assertTrue(expected)
+                self.assertEqual(set(ids(index, name)[: len(expected)]), expected)
+        if shutil.which("node"):
+            rows = browser_rows(index, list(aliases))
+            for (name, uid), row in zip(aliases.items(), rows, strict=True):
+                self.assertEqual(row["first"], uid, name)
+                self.assertEqual(row["risks"], ids(index, name), name)
+
     def test_vocabulary_covers_patterns_and_risks(self):
         root = Path(os.environ["RR_SITE_ROOT"])
         index = read_json(root / "search-index.json")

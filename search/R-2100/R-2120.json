@@ -11,6 +11,9 @@
     ]
   },
   "R-2120.001": {
+    "aliases": [
+      "AI hallucination"
+    ],
     "synonyms": [
       "hallucination",
       "confabulation",
@@ -37,8 +40,10 @@
     ]
   },
   "R-2120.002": {
+    "aliases": [
+      "failure to abstain"
+    ],
     "synonyms": [
-      "failure to abstain",
       "unwarranted certainty",
       "overconfidence",
       "poor confidence calibration"

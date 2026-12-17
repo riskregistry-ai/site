@@ -10,7 +10,7 @@ import numpy as np
 
 from rrquery.semantic import Encoder
 
-from .vocabulary import load_terms
+from .vocabulary import all_terms, load_entries
 
 MODEL = "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
 REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
@@ -53,7 +53,7 @@ def build_vectors(catalog, search_dir, folder):
     prepare_model(folder)
     encoder = Encoder(folder)
     examples = defaultdict(list)
-    for uid, value in load_terms(catalog, search_dir):
+    for uid, value in all_terms(load_entries(catalog, search_dir)):
         if catalog.types[uid] == "Risk":
             examples[uid].append(value)
 

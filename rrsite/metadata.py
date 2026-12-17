@@ -97,6 +97,16 @@ def page_metadata(values, prefix, path, template, title, context):
             "url": url,
             "inDefinedTermSet": base + "/#taxonomy",
         }
+        if aliases := context["alternate_names"]:
+            page["mainEntity"]["alternateName"] = aliases
+            # Keep acronyms intact and use only the preferred alias in the title.
+            alias = " ".join(
+                word
+                if word in {"and", "in", "of", "to"}
+                else word[:1].upper() + word[1:]
+                for word in aliases[0].split()
+            )
+            name = f"{title} ({alias}) · {uid}"
         parents = [(text("nav.browse"), "/browse")]
         parents.extend((p["name"], record_path(p["id"])) for p in context["parents"])
     elif template in ("edition", "node", "link"):

@@ -1,7 +1,9 @@
 {
   "R-1530": {
+    "aliases": [
+      "elevation of privilege"
+    ],
     "synonyms": [
-      "elevation of privilege",
       "identity and privilege abuse",
       "authorization bypass"
     ],

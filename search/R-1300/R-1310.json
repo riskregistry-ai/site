@@ -24,8 +24,10 @@
     ]
   },
   "R-1310.002": {
+    "aliases": [
+      "supply chain prompt injection"
+    ],
     "synonyms": [
-      "supply chain prompt injection",
       "compromised agent skill",
       "agent goal hijack"
     ],
@@ -46,8 +48,10 @@
     ]
   },
   "R-1310.004": {
+    "aliases": [
+      "tool rug pull"
+    ],
     "synonyms": [
-      "tool rug pull",
       "MCP rug pull",
       "tool definition drift"
     ],

@@ -1,7 +1,9 @@
 {
   "R-2330": {
+    "aliases": [
+      "knowledge distillation failure"
+    ],
     "synonyms": [
-      "knowledge distillation failure",
       "teacher student mismatch"
     ],
     "phrases": [

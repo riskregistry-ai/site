@@ -1,7 +1,9 @@
 {
   "R-2640": {
+    "aliases": [
+      "preprocessing defects"
+    ],
     "synonyms": [
-      "preprocessing defects",
       "data cleaning gaps",
       "ETL errors"
     ],

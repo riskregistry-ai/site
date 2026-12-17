@@ -22,10 +22,12 @@
     ]
   },
   "R-4220.002": {
+    "aliases": [
+      "emotional overreliance"
+    ],
     "synonyms": [
       "chatbot dependency",
-      "parasocial attachment",
-      "emotional overreliance"
+      "parasocial attachment"
     ],
     "phrases": [
       "can't make decisions without my AI companion",

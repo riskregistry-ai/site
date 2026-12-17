@@ -61,7 +61,7 @@ def unique_keys(pairs):
     return result
 
 
-def load_terms(catalog, root):
+def load_entries(catalog, root):
     """Check placement against the selected release, without inferring it from digits."""
     if not root.is_dir():
         raise ValueError(f"Missing search directory: {root}")
@@ -90,7 +90,7 @@ def load_terms(catalog, root):
             if (
                 not isinstance(fields, dict)
                 or not fields
-                or fields.keys() - {"synonyms", "phrases"}
+                or fields.keys() - {"aliases", "synonyms", "phrases"}
             ):
                 raise ValueError(f"{path}: invalid search fields for {uid}")
             for name, values in fields.items():
@@ -99,7 +99,15 @@ def load_terms(catalog, root):
                 for value in values:
                     if not isinstance(value, str) or not value.strip():
                         raise ValueError(f"{path}: invalid {name} for {uid}")
-                    yield uid, value
+            yield uid, fields
+
+
+def all_terms(entries):
+    """Both search engines include public names as well as search-only hints."""
+    for uid, fields in entries:
+        for values in fields.values():
+            for value in values:
+                yield uid, value
 
 
 def compile_terms(catalog, root):
@@ -107,7 +115,11 @@ def compile_terms(catalog, root):
     targets = []
     terms = defaultdict(list)
     examples = defaultdict(list)
-    for uid, value in load_terms(catalog, root):
+    entries = dict(load_entries(catalog, root))
+    aliases = {
+        uid: fields["aliases"] for uid, fields in entries.items() if "aliases" in fields
+    }
+    for uid, value in all_terms(entries.items()):
         text = value.lower().replace("’", "").replace("'", "")
         examples[uid].append(text)
         tokens = sorted(set(re.findall(r"[^\W_]+", text)).difference(IGNORE))
@@ -116,4 +128,9 @@ def compile_terms(catalog, root):
         for token in tokens:
             terms[token].append(len(targets))
         targets.append((uid, len(tokens)))
-    return {"ignore": IGNORE, "targets": targets, "terms": terms}, examples
+    return {
+        "ignore": IGNORE,
+        "targets": targets,
+        "terms": terms,
+        "aliases": aliases,
+    }, examples

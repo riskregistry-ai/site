@@ -55,6 +55,12 @@ def ranked_risks(index, query, *, semantic=None, allowed=None):
     phrase = " " + " ".join(tokens) + " "
     postings = [index["postings"].get(t, {}) for t in set(tokens)]
     vocabulary = index.get("vocabulary") or {}
+    # A published name outranks the same phrase used as a hint elsewhere.
+    aliases = {
+        uid
+        for uid, names in vocabulary.get("aliases", {}).items()
+        if any(words(name) == tokens for name in names)
+    }
     keywords = set(words(text.replace("’", "").replace("'", "")))
     keywords.difference_update(vocabulary.get("ignore", ()))
     hints = vocabulary_matches(vocabulary, keywords)
@@ -78,10 +84,11 @@ def ranked_risks(index, query, *, semantic=None, allowed=None):
             priority = 0
         elif not keywords:
             continue
-        elif title == tokens:
+        elif title == tokens or uid in aliases:
             priority = 1
-        elif parent in phrase and all(
-            word in title for word in phrase.replace(parent, " ", 1).split()
+        elif item["pattern_id"] in aliases or (
+            parent in phrase
+            and all(word in title for word in phrase.replace(parent, " ", 1).split())
         ):
             # An entire pattern may supply part of the query. Any qualifiers
             # must occur in the risk name, not just in an incidental mention.

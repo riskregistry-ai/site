@@ -78,6 +78,9 @@
     ]
   },
   "R-2220.007": {
+    "aliases": [
+      "CBRN uplift"
+    ],
     "synonyms": [
       "CBRN risk",
       "hazardous materials uplift",

@@ -1,8 +1,10 @@
 {
   "R-2830": {
+    "aliases": [
+      "channel confidentiality failure"
+    ],
     "synonyms": [
       "insecure communications",
-      "channel confidentiality failure",
       "insecure inter-agent communication"
     ],
     "phrases": [

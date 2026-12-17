@@ -10,6 +10,8 @@ Keep placeholder names unchanged. The build supplies their values for the page b
 
 Use plain text for headings, labels and browser messages. Body paragraphs support Markdown emphasis, inline code and links. The contribution steps are a Markdown list. Templates use `text` for plain text, `inline` for a single Markdown paragraph and `block` for a Markdown block. The build inserts browser messages into the static script. No browser or query service needs the source file.
 
+Use `topic.r1110` for a home page link to R-1110. Topics appear in file order. Add a pattern question under a key such as `question.r1110.direct_and_indirect`. Write the question on one line, leave a blank line and give a one-paragraph answer in plain text. The last part of the key supplies the link fragment, here `#direct-and-indirect`. Cite records in the answer by ID. The builder links them to the matching current or pinned view and includes the answers in Markdown. A small test catalog can omit patterns and answers whose references are unavailable. The full site tests check that every entry appears.
+
 The Releases page and its JSON counterpart show the first official release as pending until that version is built. `release.first` must match the first official version `202701.1`. Use `beta.*` for public beta labels and `preview.*` for local previews. Cite a beta record with its full data version and the matching signed GitHub prerelease. Site links and lookup pins for a beta expire when the data version changes. Official releases retain earlier official citations unless withdrawn.
 
 ## Framework and rule labels
@@ -85,7 +87,11 @@ The service alternates lexical and vector suggestions, starting with lexical mat
 
 ### Edit search terms
 
-Edit one file per pattern in `search/<domain>/<pattern>.json` and rebuild the site. [R-1670](search/R-1600/R-1670.json) is a short example. Use the pattern ID and each risk ID as keys. Put alternate names and abbreviations in `synonyms` and short examples of what someone might type in `phrases`. Use the pattern for language that fits the whole group. For example, “copyright abuse” finds both risks, while “DRM circumvention” points to the second.
+Edit one file per pattern in `search/<domain>/<pattern>.json` and rebuild the site. Use the pattern ID and each risk ID as keys. [R-1110](search/R-1100/R-1110.json) shows all three fields.
+
+Use `aliases` only for an alternative name a professional would recognize as referring to substantially the same risk or pattern. Write the term as it should appear after “Also known as”, preserving proper names and acronyms. The first alias appears in the page title. All aliases appear on the record, in Markdown and in the term's `alternateName` metadata. An exact alias has the same search priority as a record name. The registry's published name, definition and identifier stay unchanged.
+
+Keep broader categories, narrower techniques, examples and possible consequences in `synonyms` or `phrases`. For example, “direct prompt injection” names R-1110.001, while “model theft” can refer to copying stored weights or extracting behavior through queries. Use `phrases` for short examples of what someone might type. Put each term in just one field per record. All three fields contribute to search.
 
 The same wording can help people find several risks. These examples make no claim that an incident occurred or that a framework maps to a particular risk. Prefer framework titles over codes that change meaning between editions. The [compiler](rrsite/vocabulary.py) checks the IDs against the release and puts words and their associations in the public index. The source files stay in this repository. The examples appear neither on record pages nor in the registry distribution.
 

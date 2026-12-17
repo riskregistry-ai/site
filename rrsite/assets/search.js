@@ -64,6 +64,12 @@ export function search(index, query, allowed = null) {
     .replace(/^riskregistry:/, "");
   const tokens = words(text);
   const phrase = " " + tokens.join(" ") + " ";
+  const aliases = new Set();
+  for (const [id, names] of Object.entries(index.vocabulary?.aliases || {})) {
+    if (names.some((name) => words(name).join(" ") === tokens.join(" "))) {
+      aliases.add(id);
+    }
+  }
   const postings = [...new Set(tokens)].map((t) => index.postings[t]);
   const keywords = new Set(
     words(text.replace(/['’]/gu, "")).filter(
@@ -91,13 +97,14 @@ export function search(index, query, allowed = null) {
       priority = id === text ? -1 : 0;
     } else if (!keywords.size) {
       continue;
-    } else if (title.join(" ") === tokens.join(" ")) {
+    } else if (title.join(" ") === tokens.join(" ") || aliases.has(item.id)) {
       priority = 1;
     } else if (risk) {
       const parent = " " + words(item.pattern).join(" ") + " ";
       if (
-        phrase.includes(parent) &&
-        words(phrase.replace(parent, " ")).every((t) => title.includes(t))
+        aliases.has(item.pattern_id) ||
+        (phrase.includes(parent) &&
+          words(phrase.replace(parent, " ")).every((t) => title.includes(t)))
       ) {
         priority = 2;
       } else if (hints.get(item.id) === 1) {

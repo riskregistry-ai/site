@@ -1,7 +1,9 @@
 {
   "R-2210": {
+    "aliases": [
+      "objective misalignment"
+    ],
     "synonyms": [
-      "objective misalignment",
       "unintended goals",
       "agent goal drift"
     ],
@@ -11,10 +13,12 @@
     ]
   },
   "R-2210.001": {
+    "aliases": [
+      "reward exploitation"
+    ],
     "synonyms": [
       "specification gaming",
-      "proxy optimization",
-      "reward exploitation"
+      "proxy optimization"
     ],
     "phrases": [
       "agent gamed the metric",
@@ -45,8 +49,10 @@
     ]
   },
   "R-2210.004": {
+    "aliases": [
+      "instrumental power seeking"
+    ],
     "synonyms": [
-      "instrumental power seeking",
       "resource acquisition",
       "control seeking"
     ],

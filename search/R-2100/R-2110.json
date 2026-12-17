@@ -22,10 +22,12 @@
     ]
   },
   "R-2110.002": {
+    "aliases": [
+      "input brittleness"
+    ],
     "synonyms": [
       "distribution shift",
       "out of distribution failure",
-      "input brittleness",
       "OOD errors"
     ],
     "phrases": [
@@ -57,8 +59,10 @@
     ]
   },
   "R-2110.005": {
+    "aliases": [
+      "overfitting"
+    ],
     "synonyms": [
-      "overfitting",
       "training set memorization",
       "generalization gap"
     ],

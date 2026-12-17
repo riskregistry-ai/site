@@ -1,7 +1,9 @@
 {
   "R-1210": {
+    "aliases": [
+      "identity spoofing"
+    ],
     "synonyms": [
-      "identity spoofing",
       "identity fraud",
       "impersonation attack"
     ],

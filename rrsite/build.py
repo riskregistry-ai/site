@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import shutil
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlencode
@@ -89,9 +89,10 @@ def relation_label(link, text):
     return f"{text('method.' + key + '_title')}, {link['basis']}{secondary}"
 
 
-def markdown_record(catalog, item, text, base):
+def markdown_record(catalog, item, values, base):
     """Compact entries for the single-file download, linked to this release."""
     uid = item["id"]
+    text = values["text"]
     body = (
         definition(item, text) if catalog.types[uid] == "Risk" else item["description"]
     )
@@ -102,11 +103,23 @@ def markdown_record(catalog, item, text, base):
             f"riskregistry:{canonical_id(uid)}@{catalog.version}",
             base + record_path(uid) + ".md",
         ),
-        body,
     ]
+    if aliases := values["aliases"].get(uid):
+        lines.append(text("record.aliases", names=literal(", ".join(aliases))))
+    lines.append(body)
     for child in catalog.children[uid]:
         label = f"{canonical_id(child['id'])} · {literal(child['name'])}"
         lines.append("- " + md_link(label, base + record_path(child["id"]) + ".md"))
+    if questions := values["questions"].get(uid):
+        lines.append("## " + text("record.questions"))
+        for _, question, answer in questions:
+            lines.append("### " + literal(question))
+            lines.append(
+                RR_ID.sub(
+                    lambda m: md_link(m[0], base + record_path(m[0]) + ".md"),
+                    literal(answer),
+                )
+            )
     for label, other, edge in catalog.edges[uid]:
         name = md_link(other["id"], base + record_path(other["id"]) + ".md")
         lines.append(
@@ -124,6 +137,12 @@ def markdown_record(catalog, item, text, base):
 
 def make_downloads(env, catalog, dest):
     """Generate readable exports from the same public records as the HTML views."""
+
+    def hierarchy(items):
+        for item in items:
+            yield item
+            yield from hierarchy(catalog.children[item["id"]])
+
     text = env.globals["text"]
     write_csv_exports(catalog, dest, env.globals["origin"])
     base = env.globals["origin"] + env.globals["archive"]
@@ -132,9 +151,8 @@ def make_downloads(env, catalog, dest):
             out.write(
                 f"# {text('site.title')}\n\n{text('common.release', version=catalog.version)}\n\n"
             )
-            for group in catalog.core["classes"]:
-                for item in [group, *catalog.descendants[group["id"]]]:
-                    out.write(markdown_record(catalog, item, text, base) + "\n")
+            for item in hierarchy(catalog.core["classes"]):
+                out.write(markdown_record(catalog, item, env.globals, base) + "\n")
     if "registry.pdf" not in catalog.manifest["files"]:
         source = env.get_template("print.html").render()
         HTML(string=source).write_pdf(dest / "registry.pdf")
@@ -146,6 +164,30 @@ def issue_url(version, template, record=None):
     if record:
         fields["record"] = record
     return "https://github.com/riskregistry-ai/registry/issues/new?" + urlencode(fields)
+
+
+def pattern_copy(catalog, copy):
+    """Select editorial links and questions applicable to this release."""
+    topics = {}
+    questions = defaultdict(list)
+    for key in copy.entries:
+        if not key.startswith(("topic.", "question.")):
+            continue
+        match = re.fullmatch(r"(topic|question)\.r([0-9a-f]{4})(?:\.(\w+))?", key)
+        if not match or (match[1] == "question") != bool(match[3]):
+            raise ValueError(f"content.md: invalid pattern entry {key}")
+        uid = "R-" + match[2].upper()
+        if catalog.types.get(uid) != "Pattern":
+            continue
+        if match[1] == "topic":
+            topics[uid] = copy.text(key)
+            continue
+        question, _, answer = copy.text(key).partition("\n\n")
+        if not question.endswith("?") or not answer or "\n\n" in answer:
+            raise ValueError(f"content.md: expected a question and one answer in {key}")
+        if all(ref in catalog.records for ref in RR_ID.findall(answer)):
+            questions[uid].append((match[3].replace("_", "-"), question, answer))
+    return topics, questions
 
 
 def environment(catalog, args, history, copy):
@@ -177,7 +219,10 @@ def environment(catalog, args, history, copy):
         identifier=canonical_id,
         pretty=lambda s: str(s).replace("_", " ").replace("-", " "),
     )
+    topics, questions = pattern_copy(catalog, copy)
     env.globals.update(
+        topics=topics,
+        questions=questions,
         rr=catalog,
         manifest=catalog.manifest,
         release_note=note,
@@ -446,6 +491,8 @@ class Renderer:
                 issue_record=canonical_id(uid),
                 item=item,
                 kind=rr.types[uid],
+                alternate_names=self.env.globals["aliases"].get(uid, []),
+                pattern_questions=self.env.globals["questions"].get(uid, []),
                 children=rr.children[uid],
                 parents=rr.parents[uid],
                 summaries=payload.get("child_links", []),
@@ -628,7 +675,9 @@ def build(args, *, semantic_dir=None):
             copy.javascript(script.read_text(encoding="utf-8")), encoding="utf-8"
         )
         search_dir = getattr(args, "search_dir", None) or SEARCH_DIR
-        write_json(archive / "search-index.json", build_index(catalog, search_dir))
+        index = build_index(catalog, search_dir)
+        env.globals["aliases"] = index["vocabulary"]["aliases"]
+        write_json(archive / "search-index.json", index)
         if semantic_dir is not None:
             from .embeddings import build_vectors
 

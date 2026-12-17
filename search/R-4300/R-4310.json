@@ -10,10 +10,12 @@
     ]
   },
   "R-4310.001": {
+    "aliases": [
+      "loss of informational privacy"
+    ],
     "synonyms": [
       "PII disclosure",
-      "personal data leak",
-      "loss of informational privacy"
+      "personal data leak"
     ],
     "phrases": [
       "chatbot showed someone else's medical records",
@@ -21,10 +23,12 @@
     ]
   },
   "R-4310.002": {
+    "aliases": [
+      "commercial identity appropriation"
+    ],
     "synonyms": [
       "loss of publicity rights",
-      "voice cloning",
-      "commercial identity appropriation"
+      "voice cloning"
     ],
     "phrases": [
       "my cloned voice was used in an ad without permission",
@@ -32,6 +36,9 @@
     ]
   },
   "R-4310.003": {
+    "aliases": [
+      "synthetic intimate image abuse"
+    ],
     "synonyms": [
       "intimate image abuse",
       "nonconsensual deepfake",

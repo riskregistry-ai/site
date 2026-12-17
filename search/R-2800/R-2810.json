@@ -96,8 +96,10 @@
     ]
   },
   "R-2810.008": {
+    "aliases": [
+      "memorized PII leakage"
+    ],
     "synonyms": [
-      "memorized PII leakage",
       "personal data regurgitation",
       "training data disclosure"
     ],

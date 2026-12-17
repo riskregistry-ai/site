@@ -66,8 +66,10 @@
     ]
   },
   "R-1520.006": {
+    "aliases": [
+      "denial of wallet"
+    ],
     "synonyms": [
-      "denial of wallet",
       "cost amplification",
       "billing abuse"
     ],
@@ -77,8 +79,10 @@
     ]
   },
   "R-1520.007": {
+    "aliases": [
+      "API flooding"
+    ],
     "synonyms": [
-      "API flooding",
       "automated request abuse",
       "bot traffic"
     ],
@@ -110,8 +114,10 @@
     ]
   },
   "R-1520.010": {
+    "aliases": [
+      "context window saturation"
+    ],
     "synonyms": [
-      "context window saturation",
       "token budget exhaustion",
       "context flooding"
     ],

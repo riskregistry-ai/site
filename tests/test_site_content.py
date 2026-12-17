@@ -1,5 +1,7 @@
 """Site copy belongs to the build, separate from the published definitions."""
 
+import json
+import os
 import re
 import shutil
 import subprocess
@@ -8,12 +10,35 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from test_site import SEARCH, make_release
+from test_site import SEARCH, References, make_release
 
 from rrsite.content import SiteCopy
 
 
 class TestCopy(unittest.TestCase):
+    @unittest.skipUnless(
+        os.environ.get("RR_SITE_ROOT"), "Requires an assembled registry"
+    )
+    def test_every_editorial_entry_has_a_destination(self):
+        root = Path(os.environ["RR_SITE_ROOT"])
+        src = Path(__file__).resolve().parents[1]
+        copy = SiteCopy((src / "content.md").read_text())
+        index = json.loads((root / "search-index.json").read_bytes())
+        home = (root / "index.md").read_text()
+        full = (root / "llms-full.txt").read_text()
+        for key, body in copy.entries.items():
+            if not key.startswith(("topic.", "question.")):
+                continue
+            uid = "R-" + key.split(".")[1][1:].upper()
+            if key.startswith("topic."):
+                self.assertIn(f"[{body}](", home)
+                self.assertIn(f"/{uid}.md)", home)
+                continue
+            question = body.splitlines()[0]
+            self.assertTrue(question in full, f"Missing {key} in llms-full.txt")
+            for view in (root, root / "releases" / index["release"]):
+                self.assertIn(question, (view / f"{uid}.md").read_text(), key)
+
     def test_substitutes_data_as_text_after_markdown(self):
         copy = SiteCopy(
             "# Home\n\n## home.intro\n\n**{{ name }}** [Browse]({{ url }})\n\n"
@@ -48,7 +73,12 @@ class TestCopy(unittest.TestCase):
             root = Path(tmp)
             shutil.copytree(src / "rrsite", root / "rrsite")
             shutil.copytree(SEARCH, root / "search")
+            path = root / "search/R-1100/R-1110.json"
+            entries = json.loads(path.read_text())
+            entries["R-1110.001"]["aliases"] = ["Direct prompt injection", "DPI"]
+            path.write_text(json.dumps(entries))
             source = (src / "content.md").read_text(encoding="utf-8")
+            source += "\n## question.r1110.example\n\nWhich risk applies?\n\nSee R-1110.001.\n"
             for key, value in {
                 "nav.frameworks": "Sources & mappings",
                 "home.frameworks.link": "Compare sources",
@@ -91,7 +121,45 @@ class TestCopy(unittest.TestCase):
             self.assertNotIn("/* site messages */", script)
             self.assertIn("Compare sources", (site / "index.html").read_text())
             self.assertIn("Compare sources", (site / "index.md").read_text())
+            home = (site / "index.html").read_text()
+            self.assertIn("vendor-neutral taxonomy", home)
+            self.assertIn("Search by risk, identifier or incident description", home)
+            self.assertIn('href="/R-1110">Prompt injection</a>', home)
+            self.assertNotIn('href="/R-1120"', home)
+            full = (site / "llms-full.txt").read_text()
+            self.assertIn("DPI", full)
+            self.assertIn("Which risk applies?", full)
+            for uid in ("R-1000", "R-1100", "R-1110", "R-1110.001"):
+                self.assertEqual(full.count(f"# {uid} · "), 1, uid)
             for view in (site, site / "releases/202612.0"):
+                prefix = "" if view == site else "/releases/202612.0"
+                risk = (view / "R-1110.001.html").read_text()
+                self.assertIn(
+                    "Example instruction override (Direct Prompt Injection) · R-1110.001",
+                    risk,
+                )
+                self.assertIn("<h1>Example instruction override</h1>", risk)
+                parser = References()
+                parser.feed(risk)
+                term = parser.schema["mainEntity"]
+                self.assertEqual(term["name"], "Example instruction override")
+                self.assertEqual(
+                    term["alternateName"], entries["R-1110.001"]["aliases"]
+                )
+                self.assertNotIn("instruction hijacking", risk)
+                self.assertNotIn("bogus orders", risk)
+                self.assertNotIn("DPI", (view / "R-1110.001.json").read_text())
+                self.assertIn("DPI", (view / "R-1110.001.md").read_text())
+                self.assertNotIn("Also known as", (view / "R-4110.001.md").read_text())
+                pattern = (view / "R-1110.html").read_text()
+                self.assertIn("Which risk applies?", pattern)
+                self.assertIn(
+                    f'See <a class="mono" href="{prefix}/R-1110.001"', pattern
+                )
+                self.assertIn(
+                    f"See [R-1110.001](https://rr.example{prefix}/R-1110.001.md)",
+                    (view / "R-1110.md").read_text(),
+                )
                 markup = (view / "frameworks/index.html").read_text()
                 self.assertIn('aria-current="page"', markup)
                 self.assertIn("Sources &amp; mappings", markup)

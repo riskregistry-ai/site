@@ -78,10 +78,12 @@
     ]
   },
   "R-1120.007": {
+    "aliases": [
+      "fine-tuning jailbreak"
+    ],
     "synonyms": [
       "safety alignment removal",
-      "malicious fine-tuning",
-      "fine-tuning jailbreak"
+      "malicious fine-tuning"
     ],
     "phrases": [
       "fine tuned model lost its safety restrictions",
@@ -89,8 +91,10 @@
     ]
   },
   "R-1120.008": {
+    "aliases": [
+      "Crescendo attack"
+    ],
     "synonyms": [
-      "crescendo attack",
       "multi-turn jailbreak",
       "conversational escalation"
     ],

@@ -1,7 +1,7 @@
 {% macro search() %}
 <form role="search" class="search" action="{{ prefix }}/browse" method="get" data-search hidden>
-  <label for="q" class="sr-only">{{ text('search.label') }}</label>
-  <input id="q" type="search" maxlength="200" name="q" autocomplete="off" placeholder="{{ text('search.placeholder', example=sample.id) }}">
+  <label for="q" class="sr-only">{{ text('search.placeholder') }}</label>
+  <input id="q" type="search" maxlength="200" name="q" autocomplete="off" placeholder="{{ text('search.placeholder') }}">
   <button type="submit" class="button">{{ text('common.search') }}</button>
 </form>
 <noscript><p>{{ inline('search.fallback', browse=prefix ~ '/browse', frameworks=prefix ~ '/frameworks/') }}</p></noscript>

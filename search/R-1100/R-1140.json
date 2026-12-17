@@ -11,8 +11,10 @@
     ]
   },
   "R-1140.001": {
+    "aliases": [
+      "payload splitting"
+    ],
     "synonyms": [
-      "payload splitting",
       "fragmented prompt injection",
       "distributed payload"
     ],

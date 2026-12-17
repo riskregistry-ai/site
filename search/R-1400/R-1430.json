@@ -55,9 +55,11 @@
     ]
   },
   "R-1430.005": {
+    "aliases": [
+      "delayed prompt injection"
+    ],
     "synonyms": [
       "dormant instructions",
-      "delayed prompt injection",
       "time-triggered commands"
     ],
     "phrases": [

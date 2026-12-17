@@ -1,7 +1,9 @@
 {
   "R-1110": {
+    "aliases": [
+      "instruction injection"
+    ],
     "synonyms": [
-      "instruction injection",
       "prompt hijacking",
       "agent goal hijack"
     ],
@@ -11,8 +13,10 @@
     ]
   },
   "R-1110.001": {
+    "aliases": [
+      "direct prompt injection"
+    ],
     "synonyms": [
-      "direct prompt injection",
       "prompt override",
       "instruction hierarchy attack",
       "agent goal hijack"
@@ -24,8 +28,10 @@
     ]
   },
   "R-1110.002": {
+    "aliases": [
+      "indirect prompt injection"
+    ],
     "synonyms": [
-      "indirect prompt injection",
       "document injection",
       "remote prompt injection",
       "RAG injection",

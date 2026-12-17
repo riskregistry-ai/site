@@ -1,7 +1,9 @@
 {
   "R-1230": {
+    "aliases": [
+      "replay attacks"
+    ],
     "synonyms": [
-      "replay attacks",
       "message reuse",
       "stale authorization reuse"
     ],

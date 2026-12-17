@@ -33,8 +33,10 @@
     ]
   },
   "R-1450.003": {
+    "aliases": [
+      "vector inversion"
+    ],
     "synonyms": [
-      "vector inversion",
       "text embedding reconstruction",
       "vector database leakage"
     ],
@@ -143,8 +145,10 @@
     ]
   },
   "R-1450.013": {
+    "aliases": [
+      "prompt inversion"
+    ],
     "synonyms": [
-      "prompt inversion",
       "input reconstruction",
       "prompt recovery"
     ],

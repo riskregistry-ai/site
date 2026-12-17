@@ -11,8 +11,10 @@
     ]
   },
   "R-2510.001": {
+    "aliases": [
+      "lethal trifecta"
+    ],
     "synonyms": [
-      "lethal trifecta",
       "toxic combination",
       "untrusted input with data egress"
     ],
@@ -33,11 +35,13 @@
     ]
   },
   "R-2510.003": {
+    "aliases": [
+      "least privilege violation"
+    ],
     "synonyms": [
       "excessive agency",
       "overprivileged agent",
       "excessive permissions",
-      "least privilege violation",
       "tool misuse and exploitation",
       "insecure plugin design"
     ],

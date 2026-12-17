@@ -9,7 +9,13 @@
 <article>
   <div class="actions"><span class="mono record-id">{{ uid|identifier }}</span>{{ tag(item.status) }}<span class="eyebrow">{{ kind }}</span></div>
   <h1>{{ item.name }}</h1>
+  {% if alternate_names %}
+  <p class="muted">{{ inline('record.aliases', names=alternate_names|join(', ')) }}</p>
+  {% endif %}
   <p class="lead">{{ prose(item.description) }}</p>
+  {% if pattern_questions %}
+  <p class="small"><a href="#questions">{{ text('record.questions') }}</a></p>
+  {% endif %}
   {% if kind=='Risk' %}
   <dl class="pair">{% for label,value in labels(item) %}
     <div><dt class="eyebrow">{{ label }}</dt><dd>{{ value }}</dd></div>
@@ -42,6 +48,15 @@
       {% endfor %}
       </ul>
     </section>
+    {% if pattern_questions %}
+    <section class="questions" id="questions">
+      <h2>{{ text('record.questions') }}</h2>
+      {% for anchor,question,answer in pattern_questions %}
+      <h3 id="{{ anchor }}">{{ question }}</h3>
+      <p>{{ prose(answer) }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
     {% if summaries %}
     <section><h2>{{ text('record.links') }}</h2>
     <p class="small muted">{{ inline('record.links_scope') }}</p>

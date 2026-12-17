@@ -1,7 +1,9 @@
 {
   "R-2550": {
+    "aliases": [
+      "cascading failures"
+    ],
     "synonyms": [
-      "cascading failures",
       "error amplification",
       "containment gap"
     ],

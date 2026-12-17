@@ -22,9 +22,11 @@
     ]
   },
   "R-1130.002": {
+    "aliases": [
+      "image prompt injection"
+    ],
     "synonyms": [
       "visual prompt injection",
-      "image prompt injection",
       "steganographic prompt"
     ],
     "phrases": [

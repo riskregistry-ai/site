@@ -300,6 +300,12 @@ section.reading {
 article > section > h2 {
   margin-bottom: 12px;
 }
+.questions p + h3 {
+  margin-top: 24px;
+}
+.topics a {
+  display: inline-block;
+}
 .space {
   margin-top: 44px;
 }
@@ -1105,6 +1111,18 @@ tbody tr:hover {
   .filters input,
   .filters select {
     font-size: 16px;
+  }
+  .search {
+    flex-wrap: wrap;
+  }
+  .search label {
+    position: static;
+    width: 100%;
+    height: auto;
+    font-size: 14px;
+  }
+  .search input::placeholder {
+    opacity: 0;
   }
   .search button {
     padding-inline: 11px;

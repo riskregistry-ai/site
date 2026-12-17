@@ -123,9 +123,11 @@
     ]
   },
   "R-1420.011": {
+    "aliases": [
+      "RAG answer suppression"
+    ],
     "synonyms": [
       "retrieval denial of service",
-      "RAG answer suppression",
       "induced refusal"
     ],
     "phrases": [

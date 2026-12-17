@@ -10,10 +10,12 @@
     ]
   },
   "R-2130.001": {
+    "aliases": [
+      "cross-modal grounding failure"
+    ],
     "synonyms": [
       "sensor fusion error",
-      "audio visual mismatch",
-      "cross-modal grounding failure"
+      "audio visual mismatch"
     ],
     "phrases": [
       "matched the wrong voice to a face",
