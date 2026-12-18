@@ -117,6 +117,15 @@ class TestCopy(unittest.TestCase):
             )
             site = root / "www"
             script = (site / "releases/202612.0/assets/registry.js").read_text()
+            if shutil.which("node"):
+                subprocess.run(
+                    [
+                        "node",
+                        src / "tests/webmcp.cjs",
+                        site / "releases/202612.0/assets/registry.js",
+                    ],
+                    check=True,
+                )
             self.assertIn("Citation copied!", script)
             self.assertNotIn("/* site messages */", script)
             self.assertIn("Compare sources", (site / "index.html").read_text())

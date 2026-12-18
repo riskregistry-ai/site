@@ -155,3 +155,17 @@ The check parses the JSON, follows local page and asset paths, verifies alternat
 - [The catalog](rrsite/catalog.py) creates the hierarchy and reverse lookup used by the generator and the query service.
 - [The renderer](rrsite/build.py) produces the static records and reading formats. Edit [templates](rrsite/templates/) for presentation and navigation, and [assets](rrsite/assets/) for styling and progressive enhancement.
 - [The site tests](tests/test_site.py) exercise the public command. Neither the build nor the tests require the editorial checkout.
+
+## WebMCP
+
+On browsers that expose `document.modelContext.registerTool`, each page offers
+five read-only tools. `search_risks` uses the same hybrid search as the public
+lookup service. `get_record` and `relationships` accept a registry ID.
+Use `editions` to find a framework ID and `get_node` to inspect its mappings.
+Calls go to the configured API origin, pin the page's data release and return
+the corresponding JSON result, including its citation. Registration makes no
+lookup requests. The site and separate HTTP MCP server work without WebMCP.
+
+To check a supporting browser, open the site and run
+`await document.modelContext.getTools()` in the console. Try a search and
+compare the returned release and risk IDs with the same query on `/v1/search`.

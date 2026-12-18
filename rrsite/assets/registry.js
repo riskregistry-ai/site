@@ -352,3 +352,102 @@
   });
   update();
 })();
+
+// Optional browser tools share the public lookup API and the page's release.
+(() => {
+  const context = document.modelContext;
+  if (!context?.registerTool) return;
+  const { api, version } = document.body.dataset;
+  const id = { type: "string", minLength: 1, maxLength: 160 };
+  const edition = { ...id, description: "Framework ID returned by editions" };
+  const page = {
+    limit: { type: "integer", minimum: 1, maximum: 100 },
+    offset: { type: "integer", minimum: 0, maximum: 100000 },
+  };
+
+  async function register(name, description, path, properties, required = []) {
+    await context.registerTool({
+      name,
+      description,
+      annotations: { readOnlyHint: true },
+      inputSchema: {
+        type: "object",
+        properties,
+        required,
+        additionalProperties: false,
+      },
+      async execute(input, { signal } = {}) {
+        const url = new URL(
+          "/v1/" +
+            path.replace(/\{(\w+)\}/g, (_, key) => {
+              const value = input[key];
+              if (
+                typeof value !== "string" ||
+                !value ||
+                /^(?:\.|\.\.)$|[/\\]/.test(value)
+              )
+                throw Error("Invalid registry identifier");
+              return encodeURIComponent(value);
+            }),
+          api,
+        );
+        for (const key of Object.keys(properties)) {
+          if (input[key] != null && !path.includes("{" + key + "}"))
+            url.searchParams.set(key, input[key]);
+        }
+        url.searchParams.set("release", version);
+        const response = await fetch(url, { signal, credentials: "omit" });
+        if (!response.ok)
+          throw Error("Registry lookup failed (" + response.status + ")");
+        const result = await response.json();
+        if (result.release !== version)
+          throw Error("Unexpected registry release");
+        return result;
+      },
+    });
+  }
+
+  // A browser can expose the API but decline an individual registration.
+  function tool(...args) {
+    register(...args).catch(() => {});
+  }
+  tool(
+    "search_risks",
+    "Search AI Risk Registry risks by name, ID or incident description. Similar results are suggestions.",
+    "search",
+    {
+      q: { type: "string", minLength: 1, maxLength: 200 },
+      class_id: { type: "string", enum: ["1", "2", "3", "4"] },
+      edition,
+      ...page,
+    },
+    ["q"],
+  );
+  tool(
+    "get_record",
+    "Look up an AI Risk Registry ID such as R-1110.001, including its definition and framework links.",
+    "records/{id}",
+    { id },
+    ["id"],
+  );
+  tool(
+    "relationships",
+    "Find illustrative causal links to and from a registry risk.",
+    "relationships/{id}",
+    { id, depth: { type: "integer", minimum: 1, maximum: 3 } },
+    ["id"],
+  );
+  tool(
+    "editions",
+    "List framework editions and their IDs and coverage in the AI Risk Registry.",
+    "editions",
+    {},
+  );
+  tool(
+    "get_node",
+    "Read a framework node and the rationale for its registry mappings.",
+    "editions/{edition}/{node}",
+    { edition, node: id, ...page },
+    ["edition", "node"],
+  );
+})();
