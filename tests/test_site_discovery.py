@@ -177,6 +177,21 @@ class TestDiscovery(unittest.TestCase):
         self.assertIn("https://api.example/openapi.json", index)
         self.assertIn(f"release={version}", index)
         self.assertIn("https://rr.example/mcp", index)
+        self.assertIn("[WebMCP](https://rr.example/data/#webmcp)", index)
+        for prefix in ("", "/releases/" + version):
+            view = site / prefix.lstrip("/")
+            footer = (view / "index.html").read_text().split("<footer>")[1]
+            self.assertIn(f'href="{prefix}/data/#webmcp">WebMCP</a>', footer)
+            self.assertIn('id="webmcp"', (view / "data/index.html").read_text())
+            docs = (view / "data.md").read_text().split("## WebMCP")[1]
+            for tool in (
+                "search_risks",
+                "get_record",
+                "relationships",
+                "editions",
+                "get_node",
+            ):
+                self.assertIn(f"`{tool}`", docs)
         paths = set(re.findall(r"\]\(https://rr\.example/([^)]*)\)", index))
         for path in (
             "index.md",
@@ -202,7 +217,7 @@ class TestDiscovery(unittest.TestCase):
             "llms-full.txt",
         ):
             self.assertIn(path, paths)
-        for path in paths - {"mcp"}:
+        for path in paths - {"mcp", "data/#webmcp"}:
             self.assertTrue((site / path).is_file(), path)
 
     def test_full_text_includes_guidance_and_registry_once_with_crosswalk_links(self):

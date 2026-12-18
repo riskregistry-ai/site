@@ -1221,6 +1221,26 @@ Resolve an identifier with `get_record`, navigate with `browse` and `search`, or
 
 MCP
 
+## data.webmcp
+
+WebMCP
+
+## data.browser_tools
+
+In a browser that supports WebMCP, an AI assistant can discover five read-only tools on any registry page. Each tool uses the release you are viewing.
+
+## data.tool_examples
+
+Try asking your assistant, “Which risks involve prompt injection, and how does OWASP describe them?”
+
+- `search_risks` finds risks by name, identifier or incident description.
+- `get_record` returns a definition and its framework links.
+- `relationships` follows possible causal links between risks.
+- `editions` lists framework editions and their identifiers.
+- `get_node` explains how an item in a framework maps to registry risks.
+
+If your assistant connects directly to a server, use the [MCP endpoint]({{ mcp }}).
+
 ## data.formats
 
 Record formats

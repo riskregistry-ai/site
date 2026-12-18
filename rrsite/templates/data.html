@@ -65,6 +65,11 @@
     <pre><code>{{ origin }}/mcp</code></pre>
     <p>{{ inline('data.operations') }}</p>
   </section>
+  <section id="webmcp">
+    <h2>{{ text('data.webmcp') }}</h2>
+    <p>{{ inline('data.browser_tools') }}</p>
+    {{ block('data.tool_examples', mcp='#mcp') }}
+  </section>
 </article>
 <aside class="panel">
   <h2 class="eyebrow">{{ text('common.reference') }}</h2>
@@ -74,6 +79,7 @@
       <li><a href="#csv">{{ text('data.csv') }}</a></li>
       <li><a href="#api">{{ text('data.query_api') }}</a></li>
       <li><a href="#mcp">{{ text('data.mcp') }}</a></li>
+      <li><a href="#webmcp">{{ text('data.webmcp') }}</a></li>
     </ul>
   </section>
   <section><h3>{{ text('data.formats') }}</h3>

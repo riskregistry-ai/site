@@ -98,6 +98,7 @@ def write_discovery(site: Path, env):
         entry("discovery.manifest", f"{data}/manifest.json"),
         f"- [{text('discovery.openapi')}]({values['api']}/openapi.json) "
         + text("discovery.query", version=rr.version),
+        entry("data.webmcp", "/data/#webmcp") + " " + text("data.browser_tools"),
         entry("data.mcp", "/mcp") + " " + text("data.operations"),
     ]
     (site / "llms.txt").write_text("\n".join(index) + "\n", encoding="utf-8")
