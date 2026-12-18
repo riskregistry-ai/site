@@ -795,6 +795,11 @@ class TestSite(unittest.TestCase):
             authors = "Van Lindberg and the AI Risk Registry Contributors"
             self.assertIn(f"<blockquote>{authors}. ", page)
             self.assertIn(f"> {authors}. ", markdown)
+            governance = read_json(
+                self.site / (prefix + "/governance.json").lstrip("/")
+            )
+            handoff = governance["intro"]
+            self.assertIn("Until all five founding members are seated", handoff)
             for tier, fee in (
                 ("Under $1M", "Free"),
                 ("$1M to under $10M", "$2,000"),
@@ -806,6 +811,11 @@ class TestSite(unittest.TestCase):
                 self.assertIn(f"| {tier} | {fee} |", markdown)
             for document in (page, markdown):
                 self.assertIn(f"credit {authors}.", document)
+                self.assertIn(handoff, document)
+                self.assertLess(
+                    document.index("an ad-supported service"),
+                    document.index("Do I need a commercial license?"),
+                )
                 self.assertIn("Three-year price guarantee", document)
                 self.assertIn("Annual self-attestation", document)
                 self.assertIn("No usage reporting", document)

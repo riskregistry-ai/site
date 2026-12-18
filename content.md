@@ -1373,6 +1373,8 @@ The AI Risk Registry is free to use in almost all circumstances, including withi
 
 You need a separate license only when you incorporate the registry into a commercial product or service that enables others to assess or monitor risks. Developing and distributing open-source software is expressly permitted.
 
+A service can be commercial even when users pay nothing. For example, an ad-supported service that lets customers assess risks using the registry requires a commercial license.
+
 ## licensing.uses_link
 
 When you need a license
@@ -1400,7 +1402,7 @@ Do I need a commercial license?
 
 ## licensing.attribution_note
 
-Attribution requirements apply when sharing registry content. A service can be commercial even if users are not charged directly. See [commercial license pricing]({{ pricing }}).
+Attribution requirements apply when sharing registry content. See [commercial license pricing]({{ pricing }}).
 
 ## licensing.license_title
 
@@ -1508,11 +1510,11 @@ Editorial independence
 
 ## licensing.disclosure
 
-Van Lindberg, the registry’s founder and primary author, issues commercial licenses. He also founded Model Monster, which provides hosting and infrastructure for the registry. The same terms and fees apply to Model Monster as to every other licensee.
+Van Lindberg issues commercial licenses. He also founded Model Monster, which provides hosting and infrastructure for the registry. The same terms and fees apply to Model Monster as to every other licensee.
 
 The Editorial Board has no role in setting prices or granting licenses. A commercial license gives its holder no special rights to propose, review or approve changes to the registry.
 
-While the Editorial Board is forming, Van Lindberg decides which changes to include and approves beta releases.
+{{ governance_intro }}
 
 ## licensing.responsibility
 
@@ -1600,7 +1602,7 @@ Governance
 
 ## governance.intro
 
-The Editorial Board is forming. Van Lindberg, the founder and primary author, currently decides which changes to include and approves beta releases.
+The Editorial Board is forming. Until all five founding members are seated, Van Lindberg, the registry’s founder and primary author, decides which changes to include and approves beta releases.
 
 ## governance.review_title
 
