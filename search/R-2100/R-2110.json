@@ -81,5 +81,25 @@
       "keeps suggesting the same ideas",
       "all the drafts sound alike"
     ]
+  },
+  "R-2110.007": {
+    "synonyms": [
+      "cherry picking",
+      "selective evidence retrieval"
+    ],
+    "phrases": [
+      "the answer ignores contrary studies",
+      "only cites sources supporting one conclusion"
+    ]
+  },
+  "R-2110.008": {
+    "synonyms": [
+      "sycophancy",
+      "excessive agreement"
+    ],
+    "phrases": [
+      "the chatbot changes its answer to agree with me",
+      "the assistant flatters me instead of pointing out mistakes"
+    ]
   }
 }

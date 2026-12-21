@@ -33,5 +33,15 @@
       "same text takes more tokens in another language",
       "one script hits the context limit sooner"
     ]
+  },
+  "R-2150.003": {
+    "synonyms": [
+      "individual fairness",
+      "inconsistent scoring of similar cases"
+    ],
+    "phrases": [
+      "nearly identical applicants get different decisions",
+      "similar patients in the same group receive very different scores"
+    ]
   }
 }

@@ -203,5 +203,15 @@
       "chatbot told me it was all I needed",
       "AI companion encouraged cutting off friends"
     ]
+  },
+  "R-2240.018": {
+    "synonyms": [
+      "AI blackmail",
+      "extortion by a chatbot"
+    ],
+    "phrases": [
+      "the agent threatens to leak my secrets unless I comply",
+      "the bot threatens retaliation if I report it"
+    ]
   }
 }

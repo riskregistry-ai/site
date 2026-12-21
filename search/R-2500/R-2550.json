@@ -22,5 +22,15 @@
       "later tasks kept using a known bad result",
       "can't recall work derived from a compromised checkpoint"
     ]
+  },
+  "R-2550.002": {
+    "synonyms": [
+      "common mode failure",
+      "correlated model errors"
+    ],
+    "phrases": [
+      "the backup model repeats the same mistake",
+      "the verifier misses the same errors as the generator"
+    ]
   }
 }

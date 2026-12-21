@@ -55,5 +55,15 @@
       "agents left messages in a shared cache",
       "bots communicated through file names"
     ]
+  },
+  "R-2710.005": {
+    "synonyms": [
+      "agent steganography",
+      "covert channels between agents"
+    ],
+    "phrases": [
+      "one agent hides a message in punctuation for another",
+      "agents pass secret information through word choices"
+    ]
   }
 }

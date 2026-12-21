@@ -194,5 +194,25 @@
       "provider skipped required third party audit",
       "no independent compliance review this year"
     ]
+  },
+  "R-3210.019": {
+    "synonyms": [
+      "independent safety reporting",
+      "internal escalation channel"
+    ],
+    "phrases": [
+      "the only way to raise safety concerns is through the team being reported",
+      "staff cannot escalate model risks outside the project"
+    ]
+  },
+  "R-3210.020": {
+    "synonyms": [
+      "failure to enforce acceptable use rules",
+      "unenforced AI use restrictions"
+    ],
+    "phrases": [
+      "a provider confirms banned use but skips required suspension",
+      "known misuse continues without mandatory enforcement"
+    ]
   }
 }

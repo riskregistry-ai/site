@@ -53,5 +53,15 @@
       "never says it doesn't know",
       "gives confident answers to nonsense"
     ]
+  },
+  "R-2120.003": {
+    "synonyms": [
+      "poor probability calibration",
+      "model overconfidence"
+    ],
+    "phrases": [
+      "predictions rated ninety percent confident are right half the time",
+      "confidence scores systematically understate accuracy"
+    ]
   }
 }

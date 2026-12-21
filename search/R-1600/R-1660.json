@@ -53,5 +53,15 @@
       "someone planted fake sources to make the answer convincing",
       "attacker made the chatbot cite misleading evidence"
     ]
+  },
+  "R-1660.005": {
+    "synonyms": [
+      "explanation evasion",
+      "deceptive model explanations"
+    ],
+    "phrases": [
+      "the model uses different rules when the explainer probes it",
+      "the audit explains a different decision rule"
+    ]
   }
 }

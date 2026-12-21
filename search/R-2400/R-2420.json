@@ -66,5 +66,15 @@
       "production scores use a different scale",
       "sampling changed so trends no longer compare"
     ]
+  },
+  "R-2420.006": {
+    "synonyms": [
+      "test set reuse",
+      "benchmark selection bias"
+    ],
+    "phrases": [
+      "we picked the best model on the same test used to report accuracy",
+      "the team tuned prompts on the final benchmark"
+    ]
   }
 }
