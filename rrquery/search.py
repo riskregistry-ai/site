@@ -128,13 +128,10 @@ def ranked_risks(index, query, *, semantic=None, allowed=None):
         len(keywords) > 1 or any(len(word) >= 4 for word in keywords)
     )
     related = semantic(query) if semantic and enhance else []
-    # Short keyword queries favour term overlap. For longer descriptions
-    # give the first suggestion to the meaning of the full sentence.
-    first, second = (lexical, related) if len(keywords) <= 4 else (related, lexical)
     remaining = SUGGESTION_LIMIT
     for pair in zip_longest(
-        (uid for uid in first if uid in candidates),
-        (uid for uid in second if uid in candidates),
+        (uid for uid in lexical if uid in candidates),
+        (uid for uid in related if uid in candidates),
     ):
         for uid in pair:
             if uid in candidates:

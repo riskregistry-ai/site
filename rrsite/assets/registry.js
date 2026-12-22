@@ -89,12 +89,15 @@
     const rows = all("tr[data-fit]");
     const coverage = get("#coverage");
     get("[data-node-filter]").hidden = false;
+    const action = get("[data-gap-action]");
     function filterNodes() {
       const term = boundedValue(findNode).trim().toLowerCase();
       let count = 0;
       for (const row of rows) {
         row.hidden = Boolean(
-          (coverage.value && row.dataset.fit !== coverage.value) ||
+          (coverage.value === "gaps"
+            ? !["partial", "none"].includes(row.dataset.fit)
+            : coverage.value && row.dataset.fit !== coverage.value) ||
           !row.cells[0].textContent
             .toLowerCase()
             .includes(term),
@@ -107,7 +110,29 @@
       });
     }
     findNode.addEventListener("input", filterNodes);
-    coverage.addEventListener("change", filterNodes);
+    coverage.addEventListener("change", () => {
+      if (action && (coverage.value === "gaps" || location.hash === "#gaps"))
+        history.replaceState(null, "", location.pathname + location.search +
+          (coverage.value === "gaps" ? "#gaps" : ""));
+      filterNodes();
+    });
+    if (action) {
+      action.hidden = false;
+      function showGaps() {
+        findNode.value = "";
+        coverage.value = "gaps";
+        filterNodes();
+      }
+      action.querySelector("a").addEventListener("click", showGaps);
+      window.addEventListener("hashchange", () => {
+        if (location.hash === "#gaps") showGaps();
+        else if (coverage.value === "gaps") {
+          coverage.value = "";
+          filterNodes();
+        }
+      });
+      if (location.hash === "#gaps") showGaps();
+    }
     filterNodes();
   }
 
@@ -276,14 +301,10 @@
         signal,
       ).catch(() => []);
       if (signal.aborted) return;
-      if (found && !related.length) return;
-      if (
-        related.length &&
-        related.length === local.length &&
-        related.every((row, i) => row.id === local[i].id)
-      )
-        return;
-      showRelated(related);
+      // Semantic results may extend the list, but never move a visible hit.
+      const shown = new Set(local.map((row) => row.id));
+      const extra = related.filter((row) => !shown.has(row.id));
+      if (!found || extra.length) showRelated([...local, ...extra]);
     } catch {
       index = null;
       if (signal.aborted) return;

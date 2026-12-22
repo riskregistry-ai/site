@@ -375,7 +375,7 @@ class RegistrySearchTests(unittest.TestCase):
         root = Path(os.environ["RR_SITE_ROOT"])
         index = read_json(root / "search-index.json")
         release = index["release"]
-        pinned = root / "releases" / release / "search-index.json"
+        pinned = root / "releases" / release.split("-beta.")[0] / "search-index.json"
         self.assertEqual(index, read_json(pinned))
         core = read_json(root / "data" / release / "core.json")
         for pattern in core["patterns"]:
@@ -385,6 +385,14 @@ class RegistrySearchTests(unittest.TestCase):
             with self.subTest(pattern=pattern["name"]):
                 top = ids(index, pattern["name"])[: len(children)]
                 self.assertEqual(set(top), children)
+
+    def test_refund_policy(self):
+        index = read_json(Path(os.environ["RR_SITE_ROOT"]) / "search-index.json")
+        query = "chatbot made up a refund policy and the airline had to honor it."
+        expected = ["R-2120.001", "R-4650.001"]
+        self.assertEqual(browser_rows(index, [query])[0]["risks"][:2], expected)
+        rows = ranked_risks(index, query, semantic=lambda _: ["R-1120.004"])
+        self.assertEqual([r["id"] for r in rows[:2]], expected)
 
     def test_registry_queries(self):
         index = read_json(Path(os.environ["RR_SITE_ROOT"]) / "search-index.json")
