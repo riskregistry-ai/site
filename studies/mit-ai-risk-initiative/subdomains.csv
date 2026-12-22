@@ -1,0 +1,34 @@
+code,risk_label,mitigation_label,risks,mitigations,combinations
+,,,0,87,
+1.1,Unfair discrimination and misrepresentation,Unfair Discrimination & Misrepresentation,219,57,12483
+1.2,Exposure to toxic content,Exposure to Toxic Content,263,49,12887
+1.3,Unequal performance across groups,Unequal Performance across Groups,30,6,180
+1.X,Discrimination & Toxicity not elsewhere classified,Discrimination & Toxicity not elsewhere classified,3,15,
+2.1,Compromise of privacy by leaking or correctly inferring sensitive information,"Compromise of Privacy by Obtaining, Leaking, or Correctly Inferring Sensitive Information",241,105,25305
+2.2,AI system security vulnerabilities and attacks,AI System Security Vulnerabilities & Attacks,348,316,109968
+2.X,Privacy & Security not elsewhere classified,Privacy & Security not elsewhere classified,5,84,
+3.1,False or misleading information,False or Misleading Information,153,83,12699
+3.2,Pollution of information ecosystem and loss of consensus reality,Pollution of Information Ecosystem & Loss of Consensus Reality,50,8,400
+3.X,Misinformation not elsewhere classified,Misinformation not elsewhere classified,1,8,
+4.1,"Disinformation, surveillance, and influence at scale","Disinformation, Surveillance, & Influence at Scale",165,8,1320
+4.2,"Cyberattacks, weapon development or use, and mass harm","Cyberattacks, Weapons Development or Use, & Mass Harm",142,33,4686
+4.3,"Fraud, scams, and targeted manipulation","Fraud, Scams, & Targeted Manipulation",178,6,1068
+4.X,Malicious Actors & Misuse not elsewhere classified,Malicious Actors & Misuse not elsewhere classified,14,107,
+5.1,Overreliance and unsafe use,Overreliance & Unsafe Use,124,28,3472
+5.2,Loss of human agency and autonomy,Loss of Human Agency & Autonomy,74,28,2072
+5.X,Human-Computer Interaction not elsewhere classified,Human-Computer Interaction not elsewhere classified,1,5,
+6.1,Power centralization and unfair distribution of benefits,Power Centralization & Unfair Distribution of Benefits,79,7,553
+6.2,Increased inequality and decline in employment quality,Increased Inequality & Decline in Employment Quality,106,7,742
+6.3,Economic and cultural devaluation of human effort,Economic & Cultural Devaluation of Human Effort,85,12,1020
+6.4,Competitive dynamics,Competitive Dynamics,23,8,184
+6.5,Governance failure,Governance Failure,110,403,44330
+6.6,Environmental harm,Environmental Harm,96,12,1152
+6.X,Socioeconomic & Environmental not elsewhere classified,Socioeconomic & Environmental not elsewhere classified,18,11,
+7.1,AI pursuing its own goals in conflict with human goals or values,AI Pursuing Its Own Goals in Conflict with Human Goals or Values,141,77,10857
+7.2,AI possessing dangerous capabilities,AI Possessing Dangerous Capabilities,91,300,27300
+7.3,Lack of capability or robustness,Lack of Capability or Robustness,243,128,31104
+7.4,Lack of transparency or interpretability,Lack of Transparency or Interpretability,123,108,13284
+7.5,AI welfare and rights,,7,0,0
+7.6,Multi-agent risks,Multi-agent Risks,58,17,986
+7.X,"AI System Safety, Failures, & Limitations not elsewhere classified",AI System Safety Failures and Limitations not elsewhere classified,16,82,
+X.1,Subdomain not coded,Subdomain not coded,193,1,

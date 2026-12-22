@@ -203,6 +203,7 @@ class TestDiscovery(unittest.TestCase):
             "decisions.md",
             "data.md",
             "use.md",
+            "use/walkthrough.md",
             "use/faq.md",
             "use/licensing.md",
             "releases.md",

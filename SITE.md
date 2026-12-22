@@ -36,6 +36,10 @@ The homepage and FAQ link to the comparisons page when at least one article is a
 
 The generator counts distinct risk IDs with primary direct mappings. It resolves every cited entry against the same release and displays the relationship from the risk to the entry. Check each example against the situations in both decisions when the source changes. Two entries can share a risk without describing the same event.
 
+## Corpus studies
+
+Add one folder per study under `studies/<slug>/` containing `study.md`, `adjudications.csv`, `subdomains.csv` and `sources.csv`. Use one relationship and pair count per line in `correspondence_rows`, separated by a vertical bar. The optional `citations` section pairs each author-year label with a URL using the same separator. Labels match the semicolon-separated `primary_sources` in the decisions CSV. The loader checks table columns, non-negative counts and expected row totals before checking the selected release, then publishes `/studies/` and `/studies/<slug>/` alongside a generated PDF and UTF-8 CSV downloads under `/data/<release>/studies/<slug>/` whenever all `required_records` exist in the release. Every cited `R-` identifier must resolve in that release. Keep study tables outside the core `Dataset` distribution metadata when their licensing differs from the registry release.
+
 ## About, governance and contributions
 
 Edit the `about.*`, `governance.*` and `help.*` entries in [content.md](content.md). The five board profile placeholders sit under a single-hash editor heading and stay out of the published pages. As members are seated, put their details in `about.board`. Keep the charter marked as a draft until the board adopts it. Keep both contact addresses in the plain-text `(at)` format.

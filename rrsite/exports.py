@@ -74,12 +74,57 @@ def mapping_rows(rr, edition, origin):
             )
 
 
-def write_csv_exports(rr, directory, origin):
+def study_adjudication_rows(rr, study, origin):
+    for row in study["adjudications"]:
+        uid = row["risk_id"]
+        yield (
+            study["evaluated_release"],
+            rr.version,
+            row["case_id"],
+            row["outcome"],
+            uid,
+            row["risk_name"],
+            row["mit_risk_ids"],
+            row["mit_mitigation_ids"],
+            row["primary_sources"],
+            " ".join(ref["url"] for ref in row["references"] if ref["url"]),
+            row["summary"],
+            origin + record_path(uid) if uid else "",
+        )
+
+
+def study_subdomain_rows(study):
+    for row in study["subdomains"]:
+        yield (
+            row["code"],
+            row["risk_label"],
+            row["mitigation_label"],
+            row["risks"],
+            row["mitigations"],
+            "" if row["combinations"] is None else row["combinations"],
+        )
+
+
+def study_source_rows(study):
+    for row in study["sources"]:
+        yield (
+            row["mitigation_ref"],
+            row["risk_ref"],
+            row["status"],
+            row["basis"],
+            row["mitigation_title"],
+            row["risk_title"],
+        )
+
+
+def write_csv_exports(rr, directory, origin, studies=()):
     def write(filename, columns, rows):
         if filename in rr.manifest["files"]:
             return
+        target = directory / filename
+        target.parent.mkdir(parents=True, exist_ok=True)
         # Include a UTF-8 signature for spreadsheets that otherwise assume ANSI.
-        with (directory / filename).open("x", encoding="utf-8-sig", newline="") as out:
+        with target.open("x", encoding="utf-8-sig", newline="") as out:
             writer = csv.writer(out)
             writer.writerow(columns.split())
             writer.writerows(rows)
@@ -104,4 +149,22 @@ def write_csv_exports(rr, directory, origin):
             "node_axis node_coverage risk_id risk_name relation basis secondary "
             "named_example rationale url",
             mapping_rows(rr, edition, origin),
+        )
+    for study in studies:
+        files = study["downloads"]
+        write(
+            files["adjudications"],
+            "evaluated_release site_release case_id outcome risk_id risk_name "
+            "mit_risk_ids mit_mitigation_ids primary_sources source_urls summary url",
+            study_adjudication_rows(rr, study, origin),
+        )
+        write(
+            files["subdomains"],
+            "code risk_label mitigation_label risks mitigations combinations",
+            study_subdomain_rows(study),
+        )
+        write(
+            files["sources"],
+            "mitigation_ref risk_ref status basis mitigation_title risk_title",
+            study_source_rows(study),
         )

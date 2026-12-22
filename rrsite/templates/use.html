@@ -14,6 +14,7 @@
   </section>
   <section><h2>{{ text('use.framework_title') }}</h2>
     <p>{{ inline('use.framework', frameworks=prefix ~ '/frameworks/') }}</p>
+    <p><a href="{{ prefix }}/use/walkthrough">{{ text('walkthrough.title') }}</a></p>
   </section>
   <section><h2>{{ text('common.cite') }}</h2>
     <p>{{ inline('beta.cite', archive=rr.prerelease) if rr.prerelease else inline('use.cite') }}</p>
@@ -22,6 +23,25 @@
   <section><h2>{{ text('use.tools_title') }}</h2>
     <p>{{ inline('use.tools', data=prefix ~ '/data/') }}</p>
   </section>
+{% elif path=='/use/walkthrough' %}
+  {% set edition = 'nist_rmf' %}
+  {% set code = 'PLAYBOOK-MANAGE-4.1' %}
+  {% set example = rr.nodes.get((edition, code)) %}
+  {% set links = example.mappings|map(attribute='risk_id')|list if example else [] %}
+  {% if 'R-3320.006' in links and 'R-3190.002' in links and 'R-3310.007' in links %}
+    <p class="lead">{{ inline('walkthrough.start', node=prefix ~ npath(edition,code) ~ '/#claim-1') }}</p>
+    <p>{{ inline('walkthrough.read') }}</p>
+    <section><h2>{{ text('walkthrough.owners') }}</h2>
+    {% for topic, risk in [('monitor','R-3320.006'),('appeal','R-3190.002'),('retire','R-3310.007')] %}
+      <p>{{ inline('walkthrough.' ~ topic, mapping=prefix ~ lpath(edition,code,risk)) }}</p>
+    {% endfor %}
+    </section>
+    <section><h2>{{ text('walkthrough.follow') }}</h2>
+      <p>{{ inline('walkthrough.end', risk=prefix ~ rpath('R-3320.006')) }}</p>
+    </section>
+  {% else %}
+    <p>{{ inline('walkthrough.generic', frameworks=prefix ~ '/frameworks/') }}</p>
+  {% endif %}
 {% elif path=='/use/faq' %}
   <section><h2>{{ text('faq.coverage_question') }}</h2><p>{{ inline('faq.coverage') }}</p></section>
   <section>
@@ -53,6 +73,12 @@
       </table>
     </div>
     <p>{{ inline('faq.labels_note') }}</p>
+    <h3>{{ text('faq.review_title') }}</h3>
+    <p>{{ inline('faq.review') }}</p>
+  </section>
+  <section id="links"><h2>{{ text('faq.links_title') }}</h2>
+    {{ block('faq.links') }}
+    <a href="{{ prefix }}/use/walkthrough">{{ text('walkthrough.title') }}</a>
   </section>
   <section><h2>{{ text('faq.changes_question') }}</h2><p>{{ inline('faq.changes', spec=prefix ~ '/spec') }}</p></section>
   <section><h2>{{ text('faq.correction_question') }}</h2><p>{{ inline('faq.correction', correction=correction) }}</p></section>

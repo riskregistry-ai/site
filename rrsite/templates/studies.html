@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs" aria-label="{{ text('common.breadcrumb') }}"><a href="{{ prefix }}/frameworks/">{{ text('nav.frameworks') }}</a></nav>
+<article class="reading">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ text('studies.intro') }}</p>
+  <section id="published">
+    <h2>{{ text('studies.published_title') }}</h2>
+    {% for item in corpus_studies %}
+    <h3><a href="{{ prefix }}{{ item.path }}/">{{ item.title }}</a></h3>
+    <p class="fine">{{ text('studies.meta_line', baseline=item.baseline_release, evaluated=item.evaluated_release, license=item.license_label) }}</p>
+    <p>{{ item.intro }}</p>
+    <div class="actions">
+      <a class="button" download="{{ item.slug }}.pdf" href="{{ data }}/{{ item.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
+      <a class="button" download="{{ item.slug }}-adjudications.csv" href="{{ data }}/{{ item.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
+      <a class="button" download="{{ item.slug }}-subdomains.csv" href="{{ data }}/{{ item.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
+      <a class="button" download="{{ item.slug }}-sources.csv" href="{{ data }}/{{ item.downloads.sources }}">{{ text('studies.download_sources') }}</a>
+    </div>
+    {% endfor %}
+  </section>
+  {% if highlights %}
+  <section id="examples">
+    <h2>{{ text('studies.findings_title') }}</h2>
+    <dl class="rule-index">
+    {% for item in highlights %}
+      <dt>{{ item.point }}</dt>
+      <dd><a href="{{ item.path }}">{{ item.question }}</a></dd>
+    {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  <section id="purpose">
+    <h2>{{ text('studies.why_index_title') }}</h2>
+    {{ block('studies.purpose', frameworks=prefix ~ '/frameworks/') }}
+  </section>
+</article>
+{% endblock %}

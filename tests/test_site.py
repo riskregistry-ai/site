@@ -438,6 +438,7 @@ class TestSite(unittest.TestCase):
         for url in (
             "/browse",
             "/use",
+            "/use/walkthrough",
             "/use/faq",
             "/use/licensing",
             "/spec",
@@ -989,6 +990,8 @@ class TestSite(unittest.TestCase):
                 body = (root / name).read_text()
                 self.assertIn("Only here.", body)
                 self.assertIn("Examples with a coverage gap", body)
+                self.assertIn("Where coverage falls short", body)
+                self.assertIn("#claim-1", body)
             self.assertIn(
                 'Part 1</strong><span class="chip partial">Partial',
                 self.page(folder + "E01"),

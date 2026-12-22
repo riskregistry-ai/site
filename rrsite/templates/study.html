@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="crumbs" aria-label="{{ text('common.breadcrumb') }}">
+  <a href="{{ prefix }}/frameworks/">{{ text('nav.frameworks') }}</a>
+  <a href="{{ prefix }}/studies/">{{ text('studies.title') }}</a>
+</nav>
+<div class="split">
+<article class="reading">
+  <h1>{{ title }}</h1>
+  <p class="fine">{{ text('studies.meta_line', baseline=study.baseline_release, evaluated=study.evaluated_release, license=study.license_label) }} · {{ study.published }}</p>
+  <p class="lead">{{ study.intro }}</p>
+  <div class="actions" id="downloads">
+    <a class="button primary" download="{{ study.slug }}.pdf" href="{{ data }}/{{ study.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
+    <a class="button" download="{{ study.slug }}-adjudications.csv" href="{{ data }}/{{ study.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
+    <a class="button" download="{{ study.slug }}-subdomains.csv" href="{{ data }}/{{ study.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
+    <a class="button" download="{{ study.slug }}-sources.csv" href="{{ data }}/{{ study.downloads.sources }}">{{ text('studies.download_sources') }}</a>
+  </div>
+
+  <section id="scope">
+    <h2>{{ text('studies.why_title') }}</h2>
+    {{ study.why_study|md }}
+  </section>
+
+  <section id="method">
+    <h2>{{ text('studies.method_title') }}</h2>
+    {{ study.methodology|md }}
+  </section>
+
+  <section id="results">
+    <h2>{{ text('studies.results_title') }}</h2>
+    {{ study.screening_intro|md }}
+    <div class="table" role="region" aria-label="{{ text('studies.results_title') }}" tabindex="0">
+      <table class="study-table">
+        <thead><tr>
+          <th scope="col">{{ text('studies.col_category') }}</th>
+          <th scope="col" class="num">{{ text('studies.col_mit_risks') }}</th>
+          <th scope="col" class="num">{{ text('studies.col_mit_mitigations') }}</th>
+          <th scope="col">{{ text('studies.col_meaning') }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in study.screening_rows %}
+          <tr>
+            <th scope="row">{{ row.category }}</th>
+            <td class="num mono">{{ "{:,}".format(row.risks) }}</td>
+            <td class="num mono">{{ "{:,}".format(row.mitigations) }}</td>
+            <td>{{ row.description }}</td>
+          </tr>
+        {% endfor %}
+          <tr>
+            <th scope="row">{{ text('studies.col_total') }}</th>
+            <td class="num mono"><strong>{{ "{:,}".format(study.totals.risks) }}</strong></td>
+            <td class="num mono"><strong>{{ "{:,}".format(study.totals.mitigations) }}</strong></td>
+            <td>{{ text('studies.screening_total_note') }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {{ study.screening_caveat|md }}
+  </section>
+
+  <section id="examples">
+    <h2>{{ text('compare.examples') }}</h2>
+    {% for case in study.cases %}
+    <section id="{{ case.id }}">
+      <h3>{{ case.title }}</h3>
+      {{ case.body|md }}
+      <div class="table" role="region" aria-label="{{ case.title }}" tabindex="0">
+        <table class="decisions">
+          <thead><tr>
+            <th scope="col">{{ text('common.id') }}</th>
+            <th scope="col">{{ text('common.risk') }}</th>
+          </tr></thead>
+          <tbody>
+          {% for rec in case.records %}
+            <tr>
+              <th scope="row"><a class="mono" href="{{ prefix }}{{ rpath(rec.id) }}">{{ rec.id }}</a></th>
+              <td><a href="{{ prefix }}{{ rpath(rec.id) }}">{{ rec.name }}</a></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endfor %}
+  </section>
+
+  <section id="dispositions">
+    <h2>{{ text('studies.dispositions_title') }}</h2>
+    {{ study.adjudications_intro|md }}
+    <div class="table" role="region" aria-label="{{ text('studies.dispositions_title') }}" tabindex="0">
+      <table class="study-table">
+        <thead><tr>
+          <th scope="col">{{ text('studies.col_case') }}</th>
+          <th scope="col">{{ text('studies.col_outcome') }}</th>
+          <th scope="col">{{ text('common.risk') }}</th>
+          <th scope="col">{{ text('studies.col_mit_records') }}</th>
+          <th scope="col">{{ text('studies.col_rationale') }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in study.adjudications %}
+          <tr>
+            <th scope="row" class="mono">{{ row.case_id }}</th>
+            <td><span class="chip">{{ text('studies.outcome_' ~ row.outcome) }}</span></td>
+            <td>{% if row.risk_id %}<a href="{{ prefix }}{{ rpath(row.risk_id) }}"><span class="mono">{{ row.risk_id }}</span> {{ row.risk_name }}</a>{% else %}–{% endif %}</td>
+            <td class="mono">{% if row.mit_risk_ids %}{{ row.mit_risk_ids }}{% endif %}{% if row.mit_risk_ids and row.mit_mitigation_ids %}; {% endif %}{% if row.mit_mitigation_ids %}{{ row.mit_mitigation_ids }}{% endif %}</td>
+            <td>{{ prose(row.summary) }} <span class="fine">({% for ref in row.references %}{% if ref.url %}<a href="{{ ref.url }}">{{ ref.label }}</a>{% else %}{{ ref.label }}{% endif %}{{ ', ' if not loop.last }}{% endfor %})</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bridging">
+    <h2>{{ text('studies.bridging_title') }}</h2>
+    {{ study.bridging|md }}
+    <div class="table" role="region" aria-label="{{ text('studies.bridging_title') }}" tabindex="0">
+      <table class="study-table">
+        <thead><tr>
+          <th scope="col">{{ text('studies.col_comparison') }}</th>
+          <th scope="col" class="num">{{ text('studies.col_primary') }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in study.correspondence_rows %}
+          <tr>
+            <th scope="row">{{ row.subject }}</th>
+            <td class="num mono">{{ "{:,}".format(row.pairs) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="subdomains">
+    <h2>{{ text('studies.subdomains_title') }}</h2>
+    {{ study.subdomains_intro|md }}
+    <div class="table" role="region" aria-label="{{ text('studies.subdomains_title') }}" tabindex="0">
+      <table class="study-table">
+        <thead><tr>
+          <th scope="col">{{ text('studies.col_code') }}</th>
+          <th scope="col">{{ text('studies.col_risk_label') }}</th>
+          <th scope="col">{{ text('studies.col_mitigation_label') }}</th>
+          <th scope="col" class="num">{{ text('studies.col_mit_risks') }}</th>
+          <th scope="col" class="num">{{ text('studies.col_mit_mitigations') }}</th>
+          <th scope="col" class="num">{{ text('studies.col_pairs') }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in study.subdomains %}
+          <tr>
+            <th scope="row" class="mono">{{ row.code if row.code else '–' }}</th>
+            <td>{{ row.risk_label if row.risk_label else '–' }}</td>
+            <td>{{ row.mitigation_label if row.mitigation_label else '–' }}</td>
+            <td class="num mono">{{ "{:,}".format(row.risks) }}</td>
+            <td class="num mono">{{ "{:,}".format(row.mitigations) }}</td>
+            <td class="num mono">{{ "{:,}".format(row.combinations) if row.combinations is not none else '–' }}</td>
+          </tr>
+        {% endfor %}
+          <tr>
+            <th scope="row">{{ text('studies.col_total') }}</th>
+            <td>–</td>
+            <td>–</td>
+            <td class="num mono"><strong>{{ "{:,}".format(study.totals.risks) }}</strong></td>
+            <td class="num mono"><strong>{{ "{:,}".format(study.totals.mitigations) }}</strong></td>
+            <td class="num mono"><strong>{{ "{:,}".format(study.totals.combinations) }}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>{{ text('studies.sources_title') }}</h2>
+    {{ study.sources_intro|md }}
+    <div class="table" role="region" aria-label="{{ text('studies.sources_title') }}" tabindex="0">
+      <table class="study-table">
+        <thead><tr>
+          <th scope="col">{{ text('studies.col_mitigation_title') }}</th>
+          <th scope="col">{{ text('studies.col_risk_title') }}</th>
+          <th scope="col">{{ text('common.status') }}</th>
+          <th scope="col">{{ text('studies.col_basis') }}</th>
+        </tr></thead>
+        <tbody>
+        {% for row in study.sources %}
+          <tr>
+            <th scope="row"><span class="mono">{{ row.mitigation_ref }}</span><br>{{ row.mitigation_title }}</th>
+            <td><span class="mono">{{ row.risk_ref }}</span><br>{{ row.risk_title }}</td>
+            <td>{{ row.status|capitalize }}</td>
+            <td>{{ row.basis_label }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="attribution">
+    <h2>{{ text('studies.attribution_title') }}</h2>
+    {{ study.attribution|md }}
+    <p><a href="{{ prefix }}/use/licensing">{{ text('studies.registry_license_link') }}</a></p>
+  </section>
+</article>
+
+<aside class="panel">
+  <h2 class="eyebrow">{{ text('common.contents') }}</h2>
+  <ul class="stack">
+    <li><a href="#scope">{{ text('studies.why_title') }}</a></li>
+    <li><a href="#method">{{ text('studies.method_title') }}</a></li>
+    <li><a href="#results">{{ text('studies.results_title') }}</a></li>
+    <li><a href="#examples">{{ text('compare.examples') }}</a></li>
+    <li><a href="#dispositions">{{ text('studies.dispositions_title') }}</a></li>
+    <li><a href="#bridging">{{ text('studies.bridging_title') }}</a></li>
+    <li><a href="#subdomains">{{ text('studies.subdomains_title') }}</a></li>
+    <li><a href="#sources">{{ text('studies.sources_title') }}</a></li>
+    <li><a href="#attribution">{{ text('studies.attribution_title') }}</a></li>
+  </ul>
+  <section>
+    <h3>{{ text('common.downloads') }}</h3>
+    <ul class="stack">
+      <li><a download="{{ study.slug }}.pdf" href="{{ data }}/{{ study.downloads.pdf }}">{{ text('studies.download_pdf') }}</a></li>
+      <li><a download="{{ study.slug }}-adjudications.csv" href="{{ data }}/{{ study.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a></li>
+      <li><a download="{{ study.slug }}-subdomains.csv" href="{{ data }}/{{ study.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a></li>
+      <li><a download="{{ study.slug }}-sources.csv" href="{{ data }}/{{ study.downloads.sources }}">{{ text('studies.download_sources') }}</a></li>
+    </ul>
+  </section>
+  <section>
+    <h3>{{ text('studies.upstream_title') }}</h3>
+    <ul class="stack">
+    {% for src in study.source_links %}
+      <li><a href="{{ src.url }}">{{ src.label }}</a></li>
+    {% endfor %}
+    </ul>
+  </section>
+  <section>
+    <h3>{{ text('studies.license_heading') }}</h3>
+    <p class="fine"><a href="{{ study.license_url }}">{{ study.license_label }}</a> ({{ text('studies.license_scope') }})</p>
+  </section>
+</aside>
+</div>
+{% endblock %}

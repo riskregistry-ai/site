@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ study.title }} · {{ text('site.title') }}</title>
+<style>
+@page {
+  size: A4;
+  margin: 17mm 16mm 18mm;
+  @top-left {
+    content: '{{ text('site.title') }} · {{ study.short_title }} ({{ study.evaluated_release }})';
+    font: 8.5pt sans-serif;
+    color: #4A5160;
+  }
+  @bottom-left {
+    content: '{{ study.license_label }} · {{ origin }}{{ study.path }}/';
+    font: 8pt sans-serif;
+    color: #5E6573;
+  }
+  @bottom-right {
+    content: counter(page);
+    font: 8.5pt monospace;
+    color: #4A5160;
+  }
+}
+body {
+  overflow-wrap: anywhere;
+  font: 9.6pt/1.38 sans-serif;
+  color: #16181D;
+}
+h1, h2, h3 {
+  color: #16181D;
+  break-after: avoid;
+}
+h1 {
+  font-size: 18pt;
+  line-height: 1.2;
+  margin: 0 0 4pt;
+}
+h2 {
+  font-size: 13pt;
+  margin: 12pt 0 5pt;
+  padding-top: 6pt;
+  border-top: 1pt solid #DADDE3;
+}
+h3 {
+  font-size: 10.5pt;
+  margin: 10pt 0 4pt;
+}
+p, li {
+  margin: 5pt 0;
+}
+ul, ol {
+  margin: 6pt 0;
+  padding-left: 16pt;
+}
+a {
+  color: #0B5CAD;
+  text-decoration: none;
+}
+code, .mono {
+  font-family: monospace;
+  font-size: 8.5pt;
+}
+.meta {
+  font-size: 8.5pt;
+  color: #4A5160;
+  margin-bottom: 8pt;
+}
+.lead {
+  font-size: 10.5pt;
+  color: #2A2F38;
+  margin-bottom: 10pt;
+}
+.case-card {
+  break-inside: avoid;
+  margin: 10pt 0;
+  padding: 8pt 10pt;
+  background: #F6F7F9;
+  border-left: 2.5pt solid #0B5CAD;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0 10pt;
+  font-size: 8pt;
+  line-height: 1.35;
+}
+thead {
+  display: table-header-group;
+}
+tr {
+  break-inside: avoid;
+}
+th, td {
+  border-bottom: 0.6pt solid #DADDE3;
+  padding: 4pt 5pt;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  border-bottom: 1pt solid #16181D;
+  font-weight: 700;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.nowrap {
+  white-space: nowrap;
+}
+th { overflow-wrap: normal; }
+tr:last-child { break-before: avoid; }
+.subdomains th:first-child { white-space: nowrap; }
+.sources th:first-child, .sources th:nth-child(2) { width: 37%; }
+.sources .mono { font-size: 7.5pt; color: #4A5160; }
+.decisions td:nth-child(4) { width: 23%; font-size: 7pt; }
+.decisions td:nth-child(3) { width: 22%; }
+.decisions th:nth-child(2) { white-space: nowrap; }
+</style></head>
+<body>
+<h1>{{ study.title }}</h1>
+<p class="meta">{{ text('site.title') }} · {{ text('studies.meta_line', baseline=study.baseline_release, evaluated=study.evaluated_release, license=study.license_label) }} · {{ study.published }} · <a href="{{ origin }}{{ study.path }}/">{{ origin }}{{ study.path }}/</a></p>
+<p class="lead">{{ study.intro }}</p>
+
+<h2>{{ text('studies.why_title') }}</h2>
+{{ study.why_study|md }}
+
+<h2>{{ text('studies.method_title') }}</h2>
+{{ study.methodology|md }}
+
+<h2>{{ text('studies.results_title') }}</h2>
+{{ study.screening_intro|md }}
+<table>
+  <thead><tr>
+    <th>{{ text('studies.col_category') }}</th>
+    <th class="num">{{ text('studies.col_mit_risks') }}</th>
+    <th class="num">{{ text('studies.col_mit_mitigations') }}</th>
+    <th>{{ text('studies.col_meaning') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for row in study.screening_rows %}
+    <tr>
+      <th>{{ row.category }}</th>
+      <td class="num mono">{{ "{:,}".format(row.risks) }}</td>
+      <td class="num mono">{{ "{:,}".format(row.mitigations) }}</td>
+      <td>{{ row.description }}</td>
+    </tr>
+  {% endfor %}
+    <tr>
+      <th>{{ text('studies.col_total') }}</th>
+      <td class="num mono"><strong>{{ "{:,}".format(study.totals.risks) }}</strong></td>
+      <td class="num mono"><strong>{{ "{:,}".format(study.totals.mitigations) }}</strong></td>
+      <td>{{ text('studies.screening_total_note') }}</td>
+    </tr>
+  </tbody>
+</table>
+{{ study.screening_caveat|md }}
+
+<h2>{{ text('compare.examples') }}</h2>
+{% for case in study.cases %}
+<div class="case-card">
+  <h3>{{ case.title }}</h3>
+  {{ case.body|md }}
+  <p><strong>{{ text('common.risks') }}:</strong>
+    {% for rec in case.records %}<a href="{{ origin }}{{ rpath(rec.id) }}"><code>{{ rec.id }}</code> {{ rec.name }}</a>{{ ' · ' if not loop.last }}{% endfor %}
+  </p>
+</div>
+{% endfor %}
+
+<h2>{{ text('studies.dispositions_title') }}</h2>
+{{ study.adjudications_intro|md }}
+<table class="decisions">
+  <thead><tr>
+    <th>{{ text('studies.col_case') }}</th>
+    <th>{{ text('studies.col_outcome') }}</th>
+    <th>{{ text('common.risk') }}</th>
+    <th>{{ text('studies.col_mit_records') }}</th>
+    <th>{{ text('studies.col_rationale') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for row in study.adjudications %}
+    <tr>
+      <th class="mono nowrap">{{ row.case_id }}</th>
+      <td class="nowrap">{{ text('studies.outcome_' ~ row.outcome) }}</td>
+      <td>{% if row.risk_id %}<a href="{{ origin }}{{ rpath(row.risk_id) }}"><code>{{ row.risk_id }}</code> {{ row.risk_name }}</a>{% else %}–{% endif %}</td>
+      <td class="mono">{% if row.mit_risk_ids %}{{ row.mit_risk_ids }}{% endif %}{% if row.mit_risk_ids and row.mit_mitigation_ids %}; {% endif %}{% if row.mit_mitigation_ids %}{{ row.mit_mitigation_ids }}{% endif %}</td>
+      <td>{{ row.summary }} ({% for ref in row.references %}{% if ref.url %}<a href="{{ ref.url }}">{{ ref.label }}</a>{% else %}{{ ref.label }}{% endif %}{{ ', ' if not loop.last }}{% endfor %})</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>{{ text('studies.bridging_title') }}</h2>
+{{ study.bridging|md }}
+<table>
+  <thead><tr>
+    <th>{{ text('studies.col_comparison') }}</th>
+    <th class="num">{{ text('studies.col_primary') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for row in study.correspondence_rows %}
+    <tr>
+      <th>{{ row.subject }}</th>
+      <td class="num mono">{{ "{:,}".format(row.pairs) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>{{ text('studies.subdomains_title') }}</h2>
+{{ study.subdomains_intro|md }}
+<table class="subdomains">
+  <thead><tr>
+    <th>{{ text('studies.col_code') }}</th>
+    <th>{{ text('studies.col_risk_label') }}</th>
+    <th>{{ text('studies.col_mitigation_label') }}</th>
+    <th class="num">{{ text('studies.col_mit_risks') }}</th>
+    <th class="num">{{ text('studies.col_mit_mitigations') }}</th>
+    <th class="num">{{ text('studies.col_pairs') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for row in study.subdomains %}
+    <tr>
+      <th class="mono">{{ row.code if row.code else '–' }}</th>
+      <td>{{ row.risk_label if row.risk_label else '–' }}</td>
+      <td>{{ row.mitigation_label if row.mitigation_label else '–' }}</td>
+      <td class="num mono">{{ "{:,}".format(row.risks) }}</td>
+      <td class="num mono">{{ "{:,}".format(row.mitigations) }}</td>
+      <td class="num mono">{{ "{:,}".format(row.combinations) if row.combinations is not none else '–' }}</td>
+    </tr>
+  {% endfor %}
+    <tr>
+      <th>{{ text('studies.col_total') }}</th>
+      <td>–</td>
+      <td>–</td>
+      <td class="num mono"><strong>{{ "{:,}".format(study.totals.risks) }}</strong></td>
+      <td class="num mono"><strong>{{ "{:,}".format(study.totals.mitigations) }}</strong></td>
+      <td class="num mono"><strong>{{ "{:,}".format(study.totals.combinations) }}</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>{{ text('studies.sources_title') }}</h2>
+{{ study.sources_intro|md }}
+<table class="sources">
+  <thead><tr>
+    <th>{{ text('studies.col_mitigation_title') }}</th>
+    <th>{{ text('studies.col_risk_title') }}</th>
+    <th>{{ text('common.status') }}</th>
+    <th>{{ text('studies.col_basis') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for row in study.sources %}
+    <tr>
+      <td><span class="mono">{{ row.mitigation_ref }}</span><br>{{ row.mitigation_title }}</td>
+      <td><span class="mono">{{ row.risk_ref }}</span><br>{{ row.risk_title }}</td>
+      <td>{{ row.status|capitalize }}</td>
+      <td>{{ row.basis_label }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>{{ text('studies.attribution_title') }}</h2>
+{{ study.attribution|md }}
+</body></html>

@@ -66,6 +66,14 @@ def write_discovery(site: Path, env):
             entry("compare.title", "/compare.md"),
             *(f"- [{c['title']}]({origin}{c['path']}.md)" for c in comparisons),
         ]
+    studies = values["corpus_studies"]
+    study_entries = []
+    if studies:
+        study_entries = [
+            f"\n## {text('studies.title')}\n",
+            entry("studies.title", "/studies.md"),
+            *(f"- [{s['title']}]({origin}{s['path']}.md)" for s in studies),
+        ]
     index = [
         intro,
         f"\n## {text('nav.classification')}\n",
@@ -76,6 +84,7 @@ def write_discovery(site: Path, env):
         f"- [{example}]({origin}{record_path(example)}.md) {text('discovery.read')}",
         f"- [{citation}]({origin}{archive}{record_path(example)}.md) {text('discovery.cite')}",
         entry("nav.use", "/use.md"),
+        entry("walkthrough.title", "/use/walkthrough.md"),
         entry("faq.title", "/use/faq.md"),
         entry("nav.licensing", "/use/licensing.md"),
         entry("nav.releases", "/releases.md"),
@@ -89,6 +98,7 @@ def write_discovery(site: Path, env):
         entry("decisions.title", "/decisions.md"),
         entry("data.crosswalks", "/frameworks.md") + " " + text("discovery.crosswalks"),
         *articles,
+        *study_entries,
         f"\n## {text('home.data.title')}\n",
         entry("discovery.full", "/llms-full.txt"),
         entry("discovery.registry", f"{data}/registry.md"),
@@ -121,6 +131,8 @@ def write_discovery(site: Path, env):
             "decisions",
             *(["compare"] if comparisons else []),
             *(c["path"].lstrip("/") for c in comparisons),
+            *(["studies"] if studies else []),
+            *(s["path"].lstrip("/") for s in studies),
         ):
             guide = site / archive.lstrip("/") / f"{name}.md"
             full.write("\n" + guide.read_text(encoding="utf-8").strip() + "\n")

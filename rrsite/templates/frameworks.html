@@ -12,6 +12,12 @@
   {% for article in framework_comparisons %}<a href="{{ prefix }}{{ article.path }}/">{{ article.title }}</a>{% endfor %}
 </nav>
 {% endif %}
+{% if corpus_studies %}
+<nav class="actions" aria-label="{{ text('studies.title') }}">
+  <a href="{{ prefix }}/studies/">{{ text('studies.title') }}</a>
+  {% for item in corpus_studies %}<a href="{{ prefix }}{{ item.path }}/">{{ item.short_title }}</a>{% endfor %}
+</nav>
+{% endif %}
 {% if rr.editions %}
 {% set fits = coverage_types(rr.editions.values()) %}
 <div class="table" role="region" aria-label="{{ text('common.framework_coverage') }}" tabindex="0">

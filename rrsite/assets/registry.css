@@ -1008,6 +1008,10 @@ tbody tr:hover {
 .guide h2 {
   margin-top: 34px;
 }
+.study-table .num {
+  text-align: right;
+  white-space: nowrap;
+}
 @media (max-width: 1120px) {
   .split {
     grid-template-columns: minmax(0, 1fr) 260px;

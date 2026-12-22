@@ -37,8 +37,25 @@
     </details>
     {% endif %}
   </section>
+  {% if corpus_studies %}
+  <section id="studies">
+    <h2>{{ text('data.studies') }}</h2>
+    <p>{{ inline('data.studies_intro', studies=prefix ~ '/studies/') }}</p>
+    {% for item in corpus_studies %}
+    <h3><a href="{{ prefix }}{{ item.path }}/">{{ item.title }}</a></h3>
+    <p class="fine">{{ text('studies.meta_line', baseline=item.baseline_release, evaluated=item.evaluated_release, license=item.license_label) }}</p>
+    <div class="actions">
+      <a class="button" download="{{ item.slug }}.pdf" href="{{ data }}/{{ item.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
+      <a class="button" download="{{ item.slug }}-adjudications.csv" href="{{ data }}/{{ item.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
+      <a class="button" download="{{ item.slug }}-subdomains.csv" href="{{ data }}/{{ item.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
+      <a class="button" download="{{ item.slug }}-sources.csv" href="{{ data }}/{{ item.downloads.sources }}">{{ text('studies.download_sources') }}</a>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
   <section id="api">
     <h2>{{ text('data.query_api') }}</h2>
+    <p>{{ inline('data.relations', faq=prefix ~ '/use/faq#links') }}</p>
     <p>{{ inline('data.parameters', api=api, openapi=api ~ '/openapi.json', version=version) }}</p>
     <div class="table" tabindex="0" role="region" aria-label="{{ text('data.requests') }}">
       <table><thead><tr><th>{{ text('data.request') }}</th><th>{{ text('data.example') }}</th></tr></thead><tbody>
@@ -77,6 +94,7 @@
     <ul class="stack">
       <li><a href="#downloads">{{ text('common.downloads') }}</a></li>
       <li><a href="#csv">{{ text('data.csv') }}</a></li>
+      {% if corpus_studies %}<li><a href="#studies">{{ text('data.studies') }}</a></li>{% endif %}
       <li><a href="#api">{{ text('data.query_api') }}</a></li>
       <li><a href="#mcp">{{ text('data.mcp') }}</a></li>
       <li><a href="#webmcp">{{ text('data.webmcp') }}</a></li>

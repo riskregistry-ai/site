@@ -9,6 +9,8 @@
   {% for article in framework_comparisons if edition.id in (article.left.id, article.right.id) %}
   <p><a href="{{ prefix }}{{ article.path }}/">{{ article.title }}</a></p>
   {% endfor %}
+  {% if reviewed %}<p>{{ inline('edition.review', count=edition.nodes|length, method='#method') }}</p>{% endif %}
+  <p>{{ inline('edition.rating', faq=prefix ~ '/use/faq#coverage') }}</p>
   {% set fits = coverage_types([edition]) %}
   <div class="coverage">
     {% for fit in fits %}<div><span class="eyebrow">{{ text('frameworks.' ~ fit ~ '_title') }}</span><strong>{{ edition.counts[fit] }}</strong></div>{% endfor %}

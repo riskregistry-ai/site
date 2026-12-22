@@ -8,6 +8,16 @@
   <h1>{{ node_label(edition.id,node) }}</h1>
   <p class="fine">{{ node.axis|pretty|capitalize }} · {{ text('node.one_link') if node.mappings|length == 1 else text('node.link_count', count=node.mappings|length) }}</p>
   <p class="lead">{{ summary_text }}</p>
+  {% set gaps = parts|selectattr('status','in',['uncovered','partial'])|list %}
+  {% if gaps %}
+  <section id="gaps">
+    <h2>{{ text('node.gap_links') }}</h2>
+    <p>{{ inline('node.gap_intro') }}</p>
+    <div class="actions">{% for part in gaps %}
+      <a href="#claim-{{ part.number }}">{{ text('node.part', number=part.number) }} · {{ part.status|capitalize }}</a>
+    {% endfor %}</div>
+  </section>
+  {% endif %}
   <section id="links">
     <h2>{{ text('node.links') }}</h2>
     {% if node.mappings %}

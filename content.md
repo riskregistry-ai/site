@@ -527,7 +527,7 @@ Reading the table
 
 ## frameworks.coverage
 
-A node is one item in a particular edition, such as a threat, requirement or outcome. Coverage describes the situations linked to risks across the entire node. Several risks together can provide full coverage. A part of a node can still have a gap even when it links to several risks.
+A node is one item in a particular edition, such as a threat, requirement or outcome. Coverage describes the situations linked to risks across the entire node. Several risks together can provide full coverage. A part can still have a gap even when it links to several risks. Excluded material does not reduce coverage. The rating measures how much the registry covers, not how far the review has progressed.
 
 ## frameworks.full_title
 
@@ -543,7 +543,7 @@ Partial
 
 ## frameworks.partial
 
-Registry risks cover some situations within scope, leaving others uncovered.
+Registry risks cover some in-scope situations. At least one other in-scope situation has no matching risk. The review can be complete even when coverage is partial.
 
 ## frameworks.none_title
 
@@ -759,7 +759,7 @@ What the node contains
 
 ## node.parts
 
-Partial means some in-scope situations have a matching risk and others do not. Uncovered means none do. Excluded parts fall outside the registry’s scope and do not count against coverage.
+A **covered** part has a match for every in-scope situation. **Partial** means some have a match. **Uncovered** means none do. **Excluded** parts fall outside the registry’s scope. **Framing** supplies context. Neither exclusions nor framing reduce coverage.
 
 ## node.requirements
 
@@ -1007,7 +1007,7 @@ Every situation in the node fits the risk. The risk also covers other situations
 
 ## method.related_title
 
-Related
+Overlaps
 
 ## method.related
 
@@ -2350,7 +2350,7 @@ Selected examples
 
 ## compare.reading
 
-Read each [relationship]({{ method }}) from the registry risk to the framework entry. **Subset** means the risk is narrower. **Superset** means it is broader. **Related** means they overlap, and **Equivalent** means they cover the same situations. Follow a link to read the mapping decision. A dash means this example cites no decision on that side.
+Read each [relationship]({{ method }}) from the registry risk to the framework entry. **Subset** means the risk is narrower. **Superset** means it is broader. **Overlaps** means each covers some situations the other does not, and **Equivalent** means they cover the same situations. Follow a link to read the mapping decision. A dash means this example cites no decision on that side.
 
 ## compare.use
 
@@ -2363,3 +2363,305 @@ Crosswalks used
 ## compare.limit
 
 These examples illustrate the differences in scope. They do not establish a complete mapping between the two frameworks.
+
+# Reading a crosswalk
+
+## nav.walkthrough
+
+Using a framework
+
+## walkthrough.title
+
+From a framework requirement to a control owner
+
+## meta.walkthrough
+
+Use a NIST AI RMF example to identify risks, examine controls and decide who can take responsibility for each one.
+
+## walkthrough.start
+
+Suppose your organization uses the NIST AI Risk Management Framework. A lending team asks who owns post-deployment monitoring for a model that helps decide loan applications. Start with [MANAGE 4.1 in the NIST Playbook]({{ node }}). Its opening paragraph brings together monitoring, appeals, retirement and incident response. One person may own the plan while several teams carry it out.
+
+## walkthrough.read
+
+Open Part 1 to read the source. Then follow a link in the risk table to see exactly where the risk and the paragraph overlap. On the risk record, look for the **control** (what needs to happen) and its **object** (what it applies to). Ask who can make that control work and show that it did.
+
+## walkthrough.owners
+
+Three decisions in the same paragraph
+
+## walkthrough.monitor
+
+**Who notices a change in model performance?** [R-3320.006]({{ mapping }}) concerns monitoring the deployed system against defined baselines. The model operations lead might own the review of error rates across applicant groups. Ask to see the last review and what triggered an alert.
+
+## walkthrough.appeal
+
+**Who can reconsider a denial?** [R-3190.002]({{ mapping }}) concerns access to an appeal where applicable law requires one. The lending operations lead might own the route from a disputed decision to a human reviewer. A dashboard showing model accuracy cannot tell you whether an applicant can use that route.
+
+## walkthrough.retire
+
+**Who can take the model out of service?** [R-3310.007]({{ mapping }}) concerns orderly retirement. The service owner might be responsible for moving applications to a replacement process and checking that downstream systems have stopped calling the old model.
+
+## walkthrough.follow
+
+Follow the risk beyond the paragraph
+
+## walkthrough.end
+
+Open the [monitoring risk]({{ risk }}) and follow its causal links to explore what could follow a missed warning. Check its other framework links before assigning another team the same work. If two requirements concern the same control on the same system, the same owner may be able to explain both. Verify each requirement separately. The owners here are examples, and the mapping alone cannot establish compliance.
+
+## walkthrough.generic
+
+Choose an item from a [framework]({{ frameworks }}). Read its parts and follow a direct link to a risk. Identify the control and what it acts on. Ask who can carry out that control and show it worked. Follow the risk’s other framework links to see where the same work may apply.
+
+## edition.review
+
+Every published part of all {{ count }} items has a recorded review decision. See the [mapping method]({{ method }}) for which source material this edition includes.
+
+## edition.rating
+
+[Coverage]({{ faq }}) measures how much of the in-scope material matches registry risks. A partial rating can follow a complete review.
+
+## node.gap_links
+
+Where coverage falls short
+
+## node.gap_intro
+
+These parts contain in-scope situations without a match. Follow a part to read the decision and any examples.
+
+## faq.review_title
+
+Does Partial mean the review is unfinished?
+
+## faq.review
+
+No. Review asks whether the source material has been examined. Coverage asks whether the registry has a risk for each situation within scope. For example, if a paragraph contains two in-scope failures and only one has a match, coverage is **Partial**. If the other failure instead falls outside the scope of Rule 3, coverage is **Full**. An edition’s mapping method describes what the crosswalk includes. A decision for every published part does not establish that every paragraph in the original publication was included.
+
+## faq.links_title
+
+How do I read the labels on a mapping?
+
+## faq.links
+
+Read from the registry risk to the framework item. **Equivalent** means the same situations, **Subset** means the risk is narrower, **Superset** means it is broader and **Overlaps** means each includes situations the other leaves out.
+
+A **direct** link compares the risk with the item itself. **Evidence** links show how an item helps establish whether a requirement was met. **Companion** links give related context. Neither counts toward direct coverage. **Secondary** identifies an attack a control helps prevent. A **named example** is a specific example the source gives.
+
+## data.relations
+
+In crosswalk data, the relation values `equivalent`, `subset_of`, `superset_of` and `related` appear on the site as **Equivalent**, **Subset**, **Superset** and **Overlaps**. See [how to read a mapping]({{ faq }}).
+
+# Corpus studies
+
+## nav.crosswalks
+
+Crosswalks
+
+## nav.comparisons
+
+Comparisons
+
+## nav.studies
+
+Studies
+
+## data.studies
+
+Registry validation studies
+
+## data.studies_intro
+
+Download the [studies]({{ studies }}) as PDFs and their tables as CSV files. Each study lists its own license. The signed registry archive excludes these files.
+
+## studies.title
+
+Registry validation studies
+
+## studies.intro
+
+What does the registry miss? We compare it with independent collections of risks and mitigations, publish the results and explain which findings changed the registry.
+
+## studies.why_index_title
+
+When to use a study
+
+## studies.purpose
+
+Use a [framework crosswalk]({{ frameworks }}) to find the risks behind a particular requirement. Read a study to see how we tested the registry against published evidence, where the definitions fell short and why we accepted or set aside a proposed change.
+
+## studies.findings_title
+
+Selected findings
+
+## studies.published_title
+
+Published studies
+
+## studies.meta_line
+
+{{ baseline }} to {{ evaluated }} · {{ license }}
+
+## studies.download_pdf
+
+Study report .pdf
+
+## studies.download_adjudications
+
+Decisions .csv
+
+## studies.download_subdomains
+
+Subdomains .csv
+
+## studies.download_sources
+
+Sources .csv
+
+## studies.why_title
+
+A risk and its mitigation in different categories
+
+## studies.method_title
+
+How we reviewed the evidence
+
+## studies.results_title
+
+What the initial review found
+
+## studies.dispositions_title
+
+What changed in the registry
+
+## studies.bridging_title
+
+Which mitigations address which risks?
+
+## studies.subdomains_title
+
+Risks and mitigations by MIT subdomain
+
+## studies.sources_title
+
+Publications in both workbooks
+
+## studies.attribution_title
+
+Sources and licensing
+
+## studies.upstream_title
+
+MIT repositories
+
+## studies.license_heading
+
+Study license
+
+## studies.license_scope
+
+report and study CSVs
+
+## studies.registry_license_link
+
+AI Risk Registry licensing and additional permissions
+
+## studies.col_category
+
+Review result
+
+## studies.col_mit_risks
+
+MIT risks
+
+## studies.col_mit_mitigations
+
+MIT mitigations
+
+## studies.col_meaning
+
+Meaning
+
+## studies.col_total
+
+Total
+
+## studies.screening_total_note
+
+Each entry counts once.
+
+## studies.col_case
+
+Case
+
+## studies.col_outcome
+
+Decision
+
+## studies.col_mit_records
+
+MIT records
+
+## studies.col_rationale
+
+Reason and sources
+
+## studies.outcome_minted
+
+Added
+
+## studies.outcome_revised
+
+Revised
+
+## studies.outcome_held
+
+Open
+
+## studies.outcome_closed
+
+Closed
+
+## studies.col_comparison
+
+Relationship between entries
+
+## studies.col_primary
+
+Pairs
+
+## studies.col_code
+
+Code
+
+## studies.col_risk_label
+
+Risk workbook label
+
+## studies.col_mitigation_label
+
+Mitigation workbook label
+
+## studies.col_pairs
+
+Same-code pairs
+
+## studies.col_mitigation_key
+
+Mitigation key
+
+## studies.col_risk_key
+
+Risk key
+
+## studies.col_basis
+
+Match basis
+
+## studies.col_mitigation_title
+
+Mitigation workbook title
+
+## studies.col_risk_title
+
+Risk workbook title

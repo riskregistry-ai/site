@@ -137,6 +137,37 @@ def page_metadata(values, prefix, path, template, title, context):
                     for side in ("left", "right")
                 ],
             }
+    elif template in ("studies", "study"):
+        parents = [(text("nav.frameworks"), "/frameworks")]
+        description = text("studies.intro")
+        if template == "study":
+            study = context["study"]
+            description = study["intro"]
+            parents.append((text("studies.title"), "/studies"))
+            page["mainEntity"] = {
+                "@type": "ScholarlyArticle",
+                "headline": title,
+                "description": description,
+                "datePublished": study["published"],
+                "license": study["license_url"],
+                "url": url,
+                "author": [
+                    founder(text, base),
+                    {
+                        "@type": "Organization",
+                        "name": text("meta.contributors"),
+                        "url": "https://github.com/riskregistry-ai/registry/blob/main/CONTRIBUTORS.md",
+                    },
+                ],
+                "isBasedOn": [
+                    {
+                        "@type": "Dataset",
+                        "name": item["label"],
+                        "url": item["url"],
+                    }
+                    for item in study["source_links"]
+                ],
+            }
     elif template in ("edition", "node", "link"):
         edition = context["edition"]
         key = edition["id"]

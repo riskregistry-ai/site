@@ -37,8 +37,8 @@
   <div class="wrap top">
     <a href="{{ prefix }}/" class="wordmark" aria-label="{{ text('nav.home') }}"><span class="brand">{{ text('site.mark') }}</span>{{ text('site.wordmark') }}</a>
     <nav aria-label="{{ text('nav.main') }}" class="main-nav">
-    {% for key,url in [('browse','/browse'),('frameworks','/frameworks/'),('methodology','/methodology'),('releases','/releases/'),('data','/data/'),('use','/use/'),('about','/about/')] %}
-      <a {% if key == section %}aria-current="page"{% endif %} href="{{ ('' if key == 'releases' else prefix) ~ url }}">{{ text('nav.' ~ key) }}</a>
+    {% for key,url in [('browse','/browse'),('frameworks','/frameworks/')] + ([('studies','/studies/')] if corpus_studies else []) + [('methodology','/methodology'),('releases','/releases/'),('data','/data/'),('use','/use/'),('about','/about/')] %}
+      <a {% if key == ('studies' if path.startswith('/studies') else section) %}aria-current="page"{% endif %} href="{{ ('' if key == 'releases' else prefix) ~ url }}">{{ text('nav.' ~ key) }}</a>
     {% endfor %}
     </nav>
     <div class="tools">
@@ -55,14 +55,16 @@
     </div>
   </div>
 </header>
+{% set framework_tabs = ([('crosswalks','/frameworks/')] + ([('comparisons','/compare/')] if framework_comparisons else [])) if (framework_comparisons or corpus_studies) else None %}
 {% set tabs={
+  'frameworks': framework_tabs if not path.startswith('/studies') else None,
   'methodology': [('classification','/methodology'),('boundaries','/boundaries'),('decisions','/decisions'),('spec','/spec')],
-  'use': [('use','/use'),('faq','/use/faq'),('licensing','/use/licensing')],
+  'use': [('use','/use'),('walkthrough','/use/walkthrough'),('faq','/use/faq'),('licensing','/use/licensing')],
   'about': [('about','/about/'),('governance','/governance/'),('help','/help/')]
 }.get(section) %}
 {% if tabs %}
 <nav aria-label="{{ text('nav.' ~ section) }}" class="subnav"><div class="wrap">
-  {% for key,loc in tabs %}<a {% if path==loc.rstrip('/') %}aria-current="page" {% endif %}href="{{ prefix }}{{ loc }}">{{ text('nav.' ~ key) }}</a>{% endfor %}
+  {% for key,loc in tabs %}{% set base_loc=loc.rstrip('/') %}<a {% if (section=='frameworks' and (path==base_loc or path.startswith(base_loc ~ '/'))) or (section!='frameworks' and path==base_loc) %}aria-current="page" {% endif %}href="{{ prefix }}{{ loc }}">{{ text('nav.' ~ key) }}</a>{% endfor %}
 </div></nav>
 {% endif %}
 {% if prefix %}

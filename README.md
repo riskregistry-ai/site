@@ -6,6 +6,8 @@ Edit website wording in [content.md](content.md). The [editing guide](SITE.md#ed
 
 Edit [framework comparisons](SITE.md#framework-comparisons) in [comparisons/](comparisons/). Each article draws its counts and citations from two published crosswalks.
 
+Edit [corpus studies](SITE.md#corpus-studies) in [studies/](studies/). Each study pairs editorial analysis with verified CSV tables and renders when its required risk identifiers are present in the selected release.
+
 Edit [aliases and search terms](SITE.md#edit-search-terms) in [search/](search/). Each pattern has one file for the pattern and its risks. Only `aliases` supplies public alternative names.
 
 ## Local build

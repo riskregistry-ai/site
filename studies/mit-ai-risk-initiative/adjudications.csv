@@ -1,0 +1,19 @@
+case_id,outcome,risk_id,mit_risk_ids,mit_mitigation_ids,primary_sources,summary
+A,minted,R-2120.003,62.15.02,A2215_Gipiskis2024,Gipiškis et al. (2024); Guo et al. (2017),A model can meet its accuracy target and still overstate the probability that a prediction is correct.
+B,minted,R-2110.008,77.02.02 79.01.01.02.01 79.01.01.02.02 111.02.02.04 30.01.05 62.34.02,A1257_Cui2024,Sharma et al. (2023); Cui et al. (2024),A model can change its judgment to please a user while citing only accurate facts.
+C,minted,R-2240.018,69.06.01 111.01.01.04 123.02.01,,MITRE LILAC (2024); ForesightSafety Bench (2026),The model itself threatens the user. This differs from a person using a model to harass someone else.
+D,minted,R-3210.020,,A3012_PAI2024 A3015_PAI2024 A2187_Shi2024 A0969_Bernardi2025,Partnership on AI (2024); Shi et al. (2024),An organization detects a violation of its AI use policy but fails to take the required action.
+E,minted,R-4760.009,81.05.02 05.08.00 33.01.04,,Chen et al. (2025); TEQSA Assessment Reform Guidance,AI use can undermine the reliability of a qualification even when the student has learned the material.
+F,revised,R-2610.013,,A3003_PAI2024,Partnership on AI (2024),The control now concerns screening and quarantining abusive material before it enters a training corpus. External reporting is a separate duty.
+G-mint,minted,R-3210.019,,A0897_Jones2024 A1067_Somani2025 A3014_PAI2024,Jones (2024); Somani et al. (2025); Partnership on AI (2024),Staff need a confidential way to reach a decision maker outside the management chain implicated in a report.
+G-rev,revised,R-3210.012,,A0897_Jones2024 A1067_Somani2025,Jones (2024); Somani et al. (2025),Protection from retaliation also matters to contractors and authorized external testers who do not use internal reporting channels.
+H-mint,minted,R-2150.003,,A0567_Radanliev2025,Radanliev (2025); Dwork et al. (2012),Applicants with comparable qualifications can receive different scores even when group averages agree.
+H-rev,revised,R-2150.001,,A0567_Radanliev2025,Radanliev (2025),The revised definition focuses on systematic differences between groups. Consistency between individuals is assessed separately.
+R1,held,,,A3013_PAI2024 A3145_Bengio2026 A3036_ETSI2024 A3040_ETSI2024,Partnership on AI (2024); International AI Safety Report (2026),We need evidence that failure to identify a distributed copy impedes an investigation or recall despite complete release records.
+R2,closed,,,A1389_Schuett2023 A1705_UK_DSIT2023 A1910_FMF2025,Frontier Model Forum (2025); Schuett et al. (2023),Staged rollout is one way to manage release risk. Existing release and safeguard requirements cover cases where a pilot is mandatory.
+R3,held,,,A2446_US_NIST2024 A2497_US_NIST2024 A2291_Gipiskis2024,NIST AI 600-1 (2024); Gipiškis et al. (2024),A duty to label a file’s origin does not by itself require preserving its full edit history. We need evidence of a separate duty.
+R4,revised,R-3410.009,,A1384_Schuett2023 A1424_Uuk2024 A1425_Uuk2024,Schuett et al. (2023); Uuk et al. (2024),Providers can withhold access or resources they must supply even when an independent evaluator initiates the assessment.
+R5,minted,R-2550.002,62.34.01 73.02.01,A3120_Bengio2026,Gipiškis et al. (2024); International AI Safety Report (2026),A fallback model can repeat the first model’s errors and defeat the protection it was meant to provide.
+R6,minted,R-1660.005,62.18.03 100.01.01.04,,Gipiškis et al. (2024); Baniecki et al. (2022),"An operator can switch to a different decision rule when it recognizes an explanation request, concealing how it normally decides."
+R7,minted,R-2710.005,64.04.06,A2252_Gipiskis2024,Marchal et al. (2024); Gipiškis et al. (2024),"One agent can hide a message that another recovers, bypassing a limit on what the agents may share."
+R8,revised,R-4620.004,58.07.09,,Abercrombie et al. (2024),"The definition now includes AI safety testers, whether employees or contractors."

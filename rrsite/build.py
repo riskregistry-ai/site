@@ -43,11 +43,11 @@ from .frameworks import (
 )
 from .metadata import page_metadata
 from .search import build_index
+from .studies import RR_ID, load_studies
 from .versions import FIRST, prerelease_url
 
 PACKAGE = Path(__file__).parent
 SEARCH_DIR = PACKAGE.parent / "search"
-RR_ID = re.compile(r"(?<![\w.-])R-[0-9A-F]{4}(?:\.[0-9A-F]{3})?(?![\w-]|\.\d)")
 
 
 def preview_asset_version(archive):
@@ -146,7 +146,8 @@ def make_downloads(env, catalog, dest):
             yield from hierarchy(catalog.children[item["id"]])
 
     text = env.globals["text"]
-    write_csv_exports(catalog, dest, env.globals["origin"])
+    studies = env.globals["corpus_studies"]
+    write_csv_exports(catalog, dest, env.globals["origin"], studies)
     base = env.globals["origin"] + env.globals["archive"]
     if "registry.md" not in catalog.manifest["files"]:
         with (dest / "registry.md").open("w", encoding="utf-8") as out:
@@ -158,6 +159,13 @@ def make_downloads(env, catalog, dest):
     if "registry.pdf" not in catalog.manifest["files"]:
         source = env.get_template("print.html").render()
         HTML(string=source).write_pdf(dest / "registry.pdf")
+    for study in studies:
+        pdf_rel = study["downloads"]["pdf"]
+        if pdf_rel not in catalog.manifest["files"]:
+            pdf_target = dest / pdf_rel
+            pdf_target.parent.mkdir(parents=True, exist_ok=True)
+            source = env.get_template("study_print.html").render(study=study)
+            HTML(string=source).write_pdf(pdf_target)
 
 
 def issue_url(version, template, record=None):
@@ -224,6 +232,7 @@ def environment(catalog, args, history, copy):
     topics, questions = pattern_copy(catalog, copy)
     env.globals.update(
         framework_comparisons=load_comparisons(PACKAGE.parent / "comparisons", catalog),
+        corpus_studies=load_studies(PACKAGE.parent / "studies", catalog),
         topics=topics,
         questions=questions,
         rr=catalog,
@@ -412,6 +421,7 @@ class Renderer:
         self.records()
         self.frameworks()
         self.comparison_pages()
+        self.study_pages()
         self.guide_pages()
         self.project_pages()
 
@@ -553,6 +563,71 @@ class Renderer:
                 article=article,
             )
 
+    def study_pages(self):
+        studies = self.env.globals["corpus_studies"]
+        if not studies:
+            return
+        highlights = [
+            {
+                "point": case["highlight"],
+                "question": case["title"],
+                "path": f"{self.prefix}{study['path']}/#{case['id']}",
+            }
+            for study in studies
+            for case in study["cases"]
+            if case["highlight"]
+        ]
+        self.page(
+            "/studies",
+            self.text("studies.title"),
+            "studies",
+            "frameworks",
+            {
+                "release": self.rr.version,
+                "highlights": highlights,
+                "studies": [
+                    {
+                        "slug": study["slug"],
+                        "path": self.prefix + study["path"],
+                        "title": study["title"],
+                        "short_title": study["short_title"],
+                        "published": study["published"],
+                        "baseline_release": study["baseline_release"],
+                        "evaluated_release": study["evaluated_release"],
+                        "license_label": study["license_label"],
+                        "license_url": study["license_url"],
+                        "intro": study["intro"],
+                        "downloads": {
+                            k: f"{self.env.globals['data']}/{v}"
+                            for k, v in study["downloads"].items()
+                        },
+                    }
+                    for study in studies
+                ],
+            },
+            directory=True,
+            highlights=highlights,
+        )
+        for study in studies:
+            self.page(
+                study["path"],
+                study["title"],
+                "study",
+                "frameworks",
+                {
+                    "release": self.rr.version,
+                    **study,
+                    "path": self.prefix + study["path"],
+                    "downloads": {
+                        k: f"{self.env.globals['data']}/{v}"
+                        for k, v in study["downloads"].items()
+                    },
+                },
+                directory=True,
+                study=study,
+                issue_record=study["slug"],
+            )
+
     def frameworks(self):
         rr = self.rr
         self.page(
@@ -583,6 +658,13 @@ class Renderer:
                 },
                 directory=True,
                 edition=edition,
+                reviewed=bool(edition["nodes"]) and all(
+                    node["claims"] and all(
+                        part["kind"] in {"covered", "uncovered", "excluded", "framing"}
+                        for part in node["claims"]
+                    )
+                    for node in edition["nodes"]
+                ),
                 summary_text=edition_summary(self.text, edition),
                 issue_record=key,
             )
@@ -671,6 +753,7 @@ class Renderer:
             )
         for path, title in (
             ("/use", self.text("use.title")),
+            ("/use/walkthrough", self.text("walkthrough.title")),
             ("/use/faq", self.text("faq.title")),
             ("/use/licensing", self.text("nav.licensing")),
         ):

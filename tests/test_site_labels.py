@@ -183,6 +183,12 @@ class TestFrameworkViews(unittest.TestCase):
             for document in (page, markdown):
                 self.assertIn("identifies a gap in the registry", document)
                 self.assertIn("reflects a deliberate boundary", document)
+                self.assertIn("Does Partial mean the review is unfinished?", document)
+                self.assertIn("Overlaps", document)
+            self.assertIn("use/walkthrough", page)
+            api = (view / "data.md").read_text()
+            self.assertIn("`related`", api)
+            self.assertIn("Overlaps", api)
 
     def test_counts_legend_and_filters_only_use_present_categories(self):
         for fit, shown, hidden in (
