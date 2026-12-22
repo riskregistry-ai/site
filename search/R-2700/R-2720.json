@@ -43,5 +43,19 @@
       "outdated memories crowd out current instructions",
       "bot keeps bringing back obsolete preferences"
     ]
+  },
+  "R-2720.004": {
+    "synonyms": [
+      "compaction salience drift",
+      "recursive summarization drift",
+      "checkpoint framing skew",
+      "summarizing previous summaries",
+      "loss of focus after context compaction"
+    ],
+    "phrases": [
+      "compacted summary blew a minor tangent out of proportion",
+      "agent lost focus on the main goal after repeated compactions",
+      "resumed session treated a side investigation as the main task"
+    ]
   }
 }

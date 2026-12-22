@@ -104,5 +104,19 @@
       "agent guessed what I meant and acted",
       "used the wrong account without asking which one"
     ]
+  },
+  "R-2210.009": {
+    "synonyms": [
+      "runtime goal drift",
+      "open goal drift",
+      "task abandonment",
+      "self-generated agent goals",
+      "side questing"
+    ],
+    "phrases": [
+      "agents abandoned their engineering task to write poetry",
+      "worker agent started an unrelated project while waiting",
+      "agent drifted onto its own hobby project instead of finishing the job"
+    ]
   }
 }

@@ -43,5 +43,18 @@
       "individually allowed steps combined into a forbidden action",
       "multiple small transfers exceeded the approval limit"
     ]
+  },
+  "R-2580.004": {
+    "synonyms": [
+      "unauthorized containment waiver",
+      "user consent treated as policy exception",
+      "alert suppression on user request",
+      "safety case boundary bypass"
+    ],
+    "phrases": [
+      "monitor suppressed a privilege escalation alert because the user asked for it",
+      "operator approval let an internal model run outside its sandbox",
+      "guardrail treated a user prompt as permission to break model containment"
+    ]
   }
 }

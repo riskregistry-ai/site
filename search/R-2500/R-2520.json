@@ -96,22 +96,32 @@
     "synonyms": [
       "prompt integrity failure",
       "request tampering risk",
-      "unverified inference proxy"
+      "unverified inference proxy",
+      "response integrity failure",
+      "model output tampering in transit",
+      "unverified gateway responses",
+      "tool call substitution by a proxy"
     ],
     "phrases": [
       "model reseller changed the prompt without telling us",
-      "can't verify what the gateway sent to the model"
+      "can't verify what the gateway sent to the model",
+      "the inference proxy rewrote the answer before it reached the app",
+      "the gateway changed the tool arguments returned by the model",
+      "we cannot verify that the reseller returned the original completion"
     ]
   },
   "R-2520.009": {
     "synonyms": [
       "unscreened agent skills",
       "plugin instruction injection risk",
-      "untrusted extension rules"
+      "untrusted extension rules",
+      "unscreened model chat template",
+      "unverified Modelfile template"
     ],
     "phrases": [
       "agent loaded a skill without inspecting its instructions",
-      "plugin rules became trusted automatically"
+      "plugin rules became trusted automatically",
+      "serving runtime rendered an untrusted GGUF chat template without checking it"
     ]
   },
   "R-2520.010": {
@@ -159,6 +169,19 @@
       "someone cloned my voice without permission",
       "anyone can upload my face for generation",
       "voice profile reused beyond consent"
+    ]
+  },
+  "R-2520.014": {
+    "synonyms": [
+      "subagent summary skew",
+      "handoff framing bias",
+      "uncorroborated agent synthesis",
+      "delegated research framing drift"
+    ],
+    "phrases": [
+      "orchestrator planned from a subagent summary without reading the files",
+      "helper agent's digest overemphasized an edge case",
+      "parent agent trusted the framing of a delegated report"
     ]
   }
 }

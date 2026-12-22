@@ -91,5 +91,23 @@
       "someone cloned my voice for an ad",
       "company used my likeness in a fake endorsement without permission"
     ]
+  },
+  "R-3180.009": {
+    "synonyms": [
+      "data residency contract breach",
+      "contractual processing location restriction",
+      "geographic limits in a data processing agreement",
+      "DPA residency violation",
+      "unauthorized offshore processing by a subprocessor",
+      "breach of data residency clause",
+      "subprocessor location violation"
+    ],
+    "phrases": [
+      "our contract requires EU only processing but the vendor ran inference in the US",
+      "a subcontractor sent prompts outside the region we promised the customer",
+      "we trained on customer data in a country the agreement forbids",
+      "the provider broke its residency commitment even though it stored nothing abroad",
+      "a subprocessor violated the contractual data residency clause"
+    ]
   }
 }

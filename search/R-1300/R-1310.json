@@ -29,11 +29,15 @@
     ],
     "synonyms": [
       "compromised agent skill",
-      "agent goal hijack"
+      "agent goal hijack",
+      "poisoned chat template",
+      "malicious GGUF chat template",
+      "Modelfile hidden system prompt"
     ],
     "phrases": [
       "third party plugin redirected the agent's task",
-      "trusted template contained malicious instructions"
+      "trusted template contained malicious instructions",
+      "downloaded model file injected hidden agent instructions through its chat template"
     ]
   },
   "R-1310.003": {

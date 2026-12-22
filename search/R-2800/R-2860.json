@@ -1,0 +1,34 @@
+{
+  "R-2860": {
+    "synonyms": [
+      "AI compute residency",
+      "geographic routing restrictions",
+      "processing region controls",
+      "data sovereignty"
+    ],
+    "phrases": [
+      "where does the model run",
+      "which countries can process our prompts"
+    ]
+  },
+  "R-2860.001": {
+    "synonyms": [
+      "data residency",
+      "inference residency",
+      "cross-region inference",
+      "out-of-region failover",
+      "workload geofencing",
+      "regional endpoint routing",
+      "GPU scheduling outside approved regions"
+    ],
+    "phrases": [
+      "data stays in the EU but inference can run in the US",
+      "the load balancer can send prompts to another country when capacity runs out",
+      "fallback routes bypass the region allowlist",
+      "our embedding service can process documents outside the selected region",
+      "training jobs can land on GPUs in an unapproved country",
+      "prompts can be routed outside the approved processing region",
+      "inference servers fail over to another country during an outage"
+    ]
+  }
+}
