@@ -200,5 +200,23 @@
       "hate speech slipped into training data",
       "dataset included material promoting self harm"
     ]
+  },
+  "R-2610.017": {
+    "synonyms": [
+      "unenforced training exclusions",
+      "training data eligibility failure",
+      "ignored training opt-out",
+      "do not train restrictions",
+      "unauthorized training data inclusion",
+      "fine-tuning data isolation failure"
+    ],
+    "phrases": [
+      "the training loader reads all customer conversations including service only accounts",
+      "our first training run can include records barred by company policy",
+      "the corpus builder ignores customer opt outs",
+      "the licence permits training one model but the data is available to every model",
+      "the fine tuning job can read data reserved for inference",
+      "the training mixture includes derived examples still covered by the exclusion"
+    ]
   }
 }
