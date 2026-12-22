@@ -20,8 +20,8 @@
       </div>
     </section>
     <section><h2>{{ text('release.cite_title') }}</h2>
-      <p>{{ inline('beta.cite', archive=rr.prerelease) if rr.prerelease else inline('release.cite') }}</p>
-      <p><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ version }}</a></p>
+      <p>{{ inline('beta.cite', archive=archive ~ '/') if rr.prerelease else inline('release.cite') }}</p>
+      <p><a class="mono" href="{{ prefix }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ rr.edition_version }}</a></p>
     </section>
     {% set deprecated=rr.core.risks|selectattr("status","equalto","deprecated")|list %}
     {% if deprecated %}

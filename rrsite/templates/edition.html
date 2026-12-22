@@ -12,14 +12,20 @@
   {% if reviewed %}<p>{{ inline('edition.review', count=edition.nodes|length, method='#method') }}</p>{% endif %}
   <p>{{ inline('edition.rating', faq=prefix ~ '/use/faq#coverage') }}</p>
   {% set fits = coverage_types([edition]) %}
+  {% if 'partial' in fits %}<p class="reading">{{ inline('frameworks.partial_note') }}</p>{% endif %}
   <div class="coverage">
     {% for fit in fits %}<div><span class="eyebrow">{{ text('frameworks.' ~ fit ~ '_title') }}</span><strong>{{ edition.counts[fit] }}</strong></div>{% endfor %}
   </div>
-  <section>
+  {% set has_gaps = 'partial' in fits or 'none' in fits %}
+  {% if has_gaps %}
+  <p hidden data-gap-action><a href="#gaps">{{ text('edition.view_gaps') }}</a></p>
+  {% elif reviewed and 'full' in fits %}<p>{{ text('edition.no_gaps') }}</p>{% endif %}
+  <section id="gaps">
     <h2>{{ text('edition.nodes') }}</h2>
     <div class="filters" data-node-filter hidden>
       <label>{{ text('edition.find') }}<input type="search" maxlength="200" id="find-node" placeholder="{{ text('edition.placeholder') }}"></label>
       <label>{{ text('common.coverage') }}<select id="coverage"><option value="">{{ text('edition.any_coverage') }}</option>
+      {% if has_gaps %}<option value="gaps">{{ text('edition.gap_filter') }}</option>{% endif %}
       {% for fit in fits %}<option value="{{ fit }}">{{ text('frameworks.' ~ fit ~ '_title') }}</option>{% endfor %}
       </select></label>
       <span role="status" class="fine" id="node-count"></span>
@@ -51,7 +57,7 @@
       <dt>{{ text('common.core') }}</dt><dd class="mono">{{ edition.core }}</dd>
       <dt>{{ text('edition.source_type') }}</dt><dd>{{ edition.axis|pretty|capitalize }}</dd>
     </dl>
-    <div class="actions"><a href="#method">{{ text('common.mapping_method') }}</a>{% if rr.prerelease %}<a href="{{ rr.prerelease }}">{{ text('beta.archive') }}</a>{% else %}<a href="{{ archive }}{{ path }}/">{{ text('edition.pinned') }}</a>{% endif %}</div>
+    <div class="actions"><a href="#method">{{ text('common.mapping_method') }}</a><a href="{{ archive }}{{ path }}/">{{ text('edition.pinned') }}</a></div>
     <div class="actions"><a href="{{ data }}/crosswalks/{{ edition.id }}/edition.json">{{ text('edition.json') }}</a></div>
     <div class="actions"><a href="{{ correction }}">{{ text('common.github_correction') }}</a></div>
   </section>

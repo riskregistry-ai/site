@@ -36,6 +36,7 @@ from .frameworks import (
     coverage_parts,
     coverage_types,
     edition_summary,
+    gap_summaries,
     link_summary,
     node_summary,
     ordered,
@@ -102,7 +103,7 @@ def markdown_record(catalog, item, values, base):
         f"# {canonical_id(uid)} · {literal(item['name'])}",
         text("common.release", version=catalog.version),
         md_link(
-            f"riskregistry:{canonical_id(uid)}@{catalog.version}",
+            f"riskregistry:{canonical_id(uid)}@{catalog.edition_version}",
             base + record_path(uid) + ".md",
         ),
     ]
@@ -238,7 +239,7 @@ def environment(catalog, args, history, copy):
         rr=catalog,
         manifest=catalog.manifest,
         release_note=note,
-        listed_releases={catalog.version, *(row["release"] for row in official)},
+        listed_releases={catalog.edition_version} | {row["release"] for row in official},
         populated_domains=sum(
             bool(catalog.descendants.get(d["id"])) for d in catalog.core["domains"]
         ),
@@ -252,7 +253,7 @@ def environment(catalog, args, history, copy):
         preview_key="beta" if catalog.prerelease else "preview",
         history=official,
         external=external,
-        archive="/releases/" + catalog.version,
+        archive="/releases/" + catalog.edition_version,
         data="/data/" + catalog.version,
         rpath=record_path,
         epath=edition_path,
@@ -268,6 +269,7 @@ def environment(catalog, args, history, copy):
         ordered=ordered,
         all_coverage_types=FIT,
         coverage_types=coverage_types,
+        gap_summaries=gap_summaries,
         part_numbers=part_numbers,
         sample=catalog.core["risks"][0],
     )
@@ -363,7 +365,6 @@ class Renderer:
             twin="/" + twin.relative_to(self.site).as_posix(),
             markdown=md_path(route),
             correction=issue_url(self.rr.version, "correction", issue_record),
-            record_reference=issue_record,
             prose=self.prose,
             rule_links=self.rule_links,
             **context,
@@ -630,6 +631,16 @@ class Renderer:
 
     def frameworks(self):
         rr = self.rr
+        reviewed = {
+            key: bool(edition["nodes"]) and all(
+                node["claims"] and all(
+                    part["kind"] in {"covered", "uncovered", "excluded", "framing"}
+                    for part in node["claims"]
+                )
+                for node in edition["nodes"]
+            )
+            for key, edition in rr.editions.items()
+        }
         self.page(
             "/frameworks",
             self.text("nav.frameworks"),
@@ -643,6 +654,8 @@ class Renderer:
                 ],
             },
             directory=True,
+            reviewed_all=bool(reviewed) and all(reviewed.values()),
+            item_count=sum(len(ed["nodes"]) for ed in rr.editions.values()),
         )
         for key, edition in rr.editions.items():
             short_name = self.env.globals["edition_names"][key]
@@ -658,13 +671,7 @@ class Renderer:
                 },
                 directory=True,
                 edition=edition,
-                reviewed=bool(edition["nodes"]) and all(
-                    node["claims"] and all(
-                        part["kind"] in {"covered", "uncovered", "excluded", "framing"}
-                        for part in node["claims"]
-                    )
-                    for node in edition["nodes"]
-                ),
+                reviewed=reviewed[key],
                 summary_text=edition_summary(self.text, edition),
                 issue_record=key,
             )
@@ -760,7 +767,7 @@ class Renderer:
             payload = {
                 "release": rr.version,
                 "title": title,
-                "citation": f"riskregistry:{self.env.globals['sample']['id']}@{rr.version}",
+                "citation": f"riskregistry:{self.env.globals['sample']['id']}@{rr.edition_version}",
             }
             if rr.prerelease:
                 payload["prerelease"] = rr.prerelease
@@ -814,7 +821,7 @@ def build(args, *, semantic_dir=None):
                     1,
                 )
             env.globals["permissions"] = render_guide(source, baselevel=2)[0]
-        archive = site / "releases" / version
+        archive = site / "releases" / catalog.edition_version
         shutil.copytree(PACKAGE / "assets", archive / "assets")
         script = archive / "assets/registry.js"
         script.write_text(
@@ -833,7 +840,7 @@ def build(args, *, semantic_dir=None):
         env.globals["asset_version"] = site_version or preview_asset_version(archive)
         make_downloads(env, catalog, release)
         pages = {}
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", env.globals["archive"]):
             renderer = Renderer(site, env, catalog, prefix)
             renderer.render()
             if not prefix:

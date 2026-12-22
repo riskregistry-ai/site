@@ -301,7 +301,7 @@ class StudyLoaderTests(unittest.TestCase):
             ]
             self.assertFalse(any("studies/" in url for url in dist_urls))
 
-            for prefix in ("", f"/releases/{version}"):
+            for prefix in ("", "/releases/" + version.split("-beta.")[0]):
                 view = site / prefix.lstrip("/")
                 fw_html = (view / "frameworks/index.html").read_text()
                 self.assertIn(
@@ -385,7 +385,7 @@ class PublishedStudyTests(unittest.TestCase):
                 citations = {url for row in rows for url in row["source_urls"].split()}
                 self.assertTrue(all(row["source_urls"] for row in rows))
 
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             view = root / prefix.lstrip("/")
             html = (view / "studies/mit-ai-risk-initiative/index.html").read_text()
             md = (view / "studies/mit-ai-risk-initiative.md").read_text()

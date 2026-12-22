@@ -36,7 +36,7 @@ def write_discovery(site: Path, env):
     archive = values["archive"]
     data = values["data"]
     example = values["sample"]["id"]
-    citation = f"riskregistry:{example}@{rr.version}"
+    citation = f"riskregistry:{example}@{rr.edition_version}"
     version = text(
         values["preview_key"] + ".version" if values["preview"] else "common.release",
         version=rr.version,
@@ -49,7 +49,7 @@ def write_discovery(site: Path, env):
         f"> {text('common.goal')}\n\n{version}"
     )
     if rr.prerelease:
-        intro += "\n\n" + text("beta.cite", archive=rr.prerelease)
+        intro += "\n\n" + text("beta.cite", archive=values["archive"] + "/")
 
     def entry(key, path):
         return f"- [{text(key)}]({origin}{path})"

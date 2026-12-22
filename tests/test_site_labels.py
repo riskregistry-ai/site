@@ -16,7 +16,7 @@ class TestFrameworkViews(unittest.TestCase):
     title = "Develop robust, agent-specific evaluations"
     name = f"ASD AA future-risks.2 ({title})"
 
-    def build_site(self, extra_fit="out_of_scope"):
+    def build_site(self, extra_fit="out_of_scope", *, reviewed=False):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         release = Path(tmp.name) / "input"
@@ -57,7 +57,7 @@ class TestFrameworkViews(unittest.TestCase):
                 "name": "Another node",
                 "fit": extra_fit,
                 "mappings": [],
-                "claims": [],
+                "claims": [{**claim, "kind": "excluded"}] if reviewed else [],
                 "shape": "leaf",
             },
         )
@@ -81,6 +81,21 @@ class TestFrameworkViews(unittest.TestCase):
             )
         )
         return site
+
+    def test_review_count_requires_decisions_for_every_item(self):
+        for reviewed in (False, True):
+            site = self.build_site(reviewed=reviewed)
+            for page in ("frameworks/index.html", "frameworks.md"):
+                body = (site / page).read_text()
+                self.assertEqual(
+                    "We reviewed all 3 items across 2 framework editions" in body,
+                    reviewed,
+                )
+            edition = (site / "frameworks/asd_aa/index.html").read_text()
+            self.assertEqual(
+                "All situations within scope have a matching registry risk" in edition,
+                reviewed,
+            )
 
     def test_only_matching_title_wrappers_are_removed(self):
         node = {"id": "risks.1", "name": "ASD AA risks.1 (Design)"}
@@ -198,6 +213,14 @@ class TestFrameworkViews(unittest.TestCase):
             with self.subTest(fit=fit):
                 site = self.build_site(fit)
                 index = (site / "frameworks/index.html").read_text()
+                note = "Registry risks cover some in-scope situations."
+                self.assertEqual(index.count("Reading the table"), 1)
+                self.assertNotIn(
+                    "some, but not all, of the situations within scope", index
+                )
+                self.assertLess(
+                    index.index(note), index.index('<table class="counts">')
+                )
                 self.assertIn(f"<th>{shown}</th>", index)
                 self.assertIn(f"<dt>{shown}</dt>", index)
                 self.assertNotIn(f"<th>{hidden}</th>", index)
@@ -206,10 +229,12 @@ class TestFrameworkViews(unittest.TestCase):
                 self.assertIn(
                     f"| Nodes | Full | Partial | {shown} | Risks linked |", table
                 )
+                self.assertLess(table.index(note), table.index("| Nodes |"))
                 self.assertIn("| 2 | 1 | 0 | 1 | 1 |", table)
                 self.assertIn("| 1 | 0 | 1 | 0 | 1 |", table)
                 edition = (site / "frameworks/asd_aa/index.html").read_text()
                 self.assertIn(f'<option value="{fit}">{shown}</option>', edition)
                 self.assertNotIn('<option value="partial">', edition)
                 self.assertNotIn("Partial", edition)
+                self.assertEqual("View coverage gaps" in edition, fit == "none")
                 self.assertNotIn(hidden, edition)

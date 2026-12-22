@@ -48,8 +48,8 @@
   </section>
   <section><h3>{{ text('common.cite') }}</h3>
     {% if rr.prerelease %}
-    <div class="mono cite">riskregistry:{{ sample.id }}@{{ version }}</div>
-    <a href="{{ rr.prerelease }}">{{ text('beta.archive') }}</a>
+    <div class="mono cite">riskregistry:{{ sample.id }}@{{ rr.edition_version }}</div>
+    <a href="{{ archive }}{{ rpath(sample.id) }}">{{ text('home.pinned') }}</a>
     {% else %}
     <div class="mono cite">riskregistry:{{ sample.id }}</div>
     <a href="{{ archive }}{{ rpath(sample.id) }}">{{ text('home.pinned') }}</a>

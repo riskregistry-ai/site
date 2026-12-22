@@ -25,21 +25,14 @@
 {% endmacro %}
 
 {% macro sidebar(citation,extra="") %}
-{% if rr.prerelease and section == 'frameworks' %}
-  {% set citation = text('beta.crosswalk_citation', version=version, record=record_reference) %}
-{% endif %}
 <aside class="panel" aria-label="{{ text('common.reference') }}">
   <h2 class="eyebrow">{{ text('common.reference') }}</h2>
   <section>
     <h3>{{ text('reference.citation') }}</h3>
     <div class="mono cite">{{ citation }}</div>
     <div class="actions">
-      <button type="button" class="plain" data-copy="{{ citation }}{% if rr.prerelease %} {{ rr.prerelease }}{% endif %}" hidden>{{ text('reference.copy') }}</button>
-      {% if rr.prerelease %}
-      <a href="{{ rr.prerelease }}">{{ text('beta.archive') }}</a>
-      {% else %}
+      <button type="button" class="plain" data-copy="{{ citation }}" hidden>{{ text('reference.copy') }}</button>
       <a href="{{ origin }}{{ archive }}{{ path }}">{{ text('reference.pinned') }}</a>
-      {% endif %}
     </div>
   </section>
   {% if extra %}{{ extra }}{% endif %}

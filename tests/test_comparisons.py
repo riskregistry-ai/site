@@ -124,7 +124,7 @@ class PublishedComparisonTests(unittest.TestCase):
         self.assertLess(home.index('href="/compare/"'), home.index('role="search"'))
         self.assertIn("/compare.md)", (root / "index.md").read_text())
         self.assertIn("Why use a common risk registry?", home)
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             view = root / prefix.lstrip("/")
             faq = (view / "use/faq.md").read_text()
             self.assertIn("if I already use another framework?", faq)
@@ -148,7 +148,7 @@ class PublishedComparisonTests(unittest.TestCase):
         route = "/compare/owasp_llm_2026/mitre"
         self.assertIn(route + ".md)", (root / "llms.txt").read_text())
         self.assertIn(route + "</loc>", (root / "sitemap.xml").read_text())
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             view = root / prefix.lstrip("/")
             for path in (
                 "frameworks",

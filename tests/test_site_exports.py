@@ -35,7 +35,7 @@ class TestExports(unittest.TestCase):
             self.assertEqual(
                 (release / filename).read_bytes(), (data / filename).read_bytes()
             )
-        for view in (site, site / "releases" / version):
+        for view in (site, site / "releases" / version.split("-beta.")[0]):
             html = (view / "data/index.html").read_text()
             markdown = (view / "data.md").read_text()
             for path in data.rglob("*.csv"):

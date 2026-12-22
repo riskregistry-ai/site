@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
-from .versions import prerelease_url
+from .versions import FIRST, prerelease_url
 
 TYPES = {
     "classes": "Class",
@@ -157,6 +157,7 @@ class Catalog:
         self.manifest = manifest
         self.version = manifest["release"]
         self.prerelease = prerelease_url(self.version)
+        self.edition_version = FIRST if self.prerelease else self.version
         self.core = read_json(root / "core.json")
         self.guides = {
             k: (root / "guidance" / (k + ".md")).read_text(encoding="utf-8")

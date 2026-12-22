@@ -158,7 +158,7 @@ class TestSummaries(unittest.TestCase):
                         "through the requirements this evidence supports", node
                     )
                     self.assertLess(
-                        node.index("Links to registry risks"),
+                        node.index("What the registry covers"),
                         node.index("What the node contains"),
                     )
                     ext = ".md" if suffix == ".md" else ".html"

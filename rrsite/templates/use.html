@@ -17,8 +17,8 @@
     <p><a href="{{ prefix }}/use/walkthrough">{{ text('walkthrough.title') }}</a></p>
   </section>
   <section><h2>{{ text('common.cite') }}</h2>
-    <p>{{ inline('beta.cite', archive=rr.prerelease) if rr.prerelease else inline('use.cite') }}</p>
-    <blockquote>{{ sample.name }}. {{ text('site.title') }}. <a class="mono" href="{{ archive }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ version }}</a></blockquote>
+    <p>{{ inline('beta.cite', archive=archive ~ '/') if rr.prerelease else inline('use.cite') }}</p>
+    <blockquote>{{ sample.name }}. {{ text('site.title') }}. <a class="mono" href="{{ archive }}{{ rpath(sample.id) }}">riskregistry:{{ sample.id }}@{{ rr.edition_version }}</a></blockquote>
   </section>
   <section><h2>{{ text('use.tools_title') }}</h2>
     <p>{{ inline('use.tools', data=prefix ~ '/data/') }}</p>

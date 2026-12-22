@@ -58,8 +58,11 @@ class Lookup:
             if manifest["release"] != path.parent.name:
                 raise ValueError("Mismatched release directory")
             version = manifest["release"]
-            self.catalogs[version] = Catalog(path.parent, manifest)
-            index = read_json(root / "releases" / version / "search-index.json")
+            catalog = Catalog(path.parent, manifest)
+            self.catalogs[version] = catalog
+            index = read_json(
+                root / "releases" / catalog.edition_version / "search-index.json"
+            )
             if index["release"] != version:
                 raise ValueError("Mismatched search index release")
             self.search_index[version] = index
@@ -82,14 +85,14 @@ class Lookup:
                         self.semantic[version] = VectorIndex(encoder, vectors)
 
     def version(self, release):
-        if release is None:
+        if release is None or release == self.current.edition_version:
             return self.current
         if release not in self.catalogs:
             raise Missing(f"Unavailable release {release}")
         return self.catalogs[release]
 
     def url(self, c, path=""):
-        return f"{self.origin}/releases/{c.version}{path}"
+        return f"{self.origin}/releases/{c.edition_version}{path}"
 
     def answer(self, c, path, **data):
         if c.prerelease:

@@ -2,7 +2,8 @@
 {% block content %}
 <h1>{{ title }}</h1>
 {% set edition_count=rr.editions|length %}
-<p class="lead">{% if edition_count == 1 %}{{ inline('frameworks.one_edition', edition_count=edition_count) }}
+<p class="lead">{% if reviewed_all and edition_count > 1 %}{{ inline('frameworks.reviewed', item_count="{:,}".format(item_count), edition_count=edition_count) }}
+  {% elif edition_count == 1 %}{{ inline('frameworks.one_edition', edition_count=edition_count) }}
   {% elif edition_count %}{{ inline('frameworks.introduction', edition_count=edition_count) }}
   {% endif %}
   {{ inline('frameworks.crosswalks') }}</p>
@@ -20,6 +21,17 @@
 {% endif %}
 {% if rr.editions %}
 {% set fits = coverage_types(rr.editions.values()) %}
+<section class="reading">
+  <h2>{{ text('frameworks.legend') }}</h2>
+  <p>{{ inline('frameworks.coverage') }}</p>
+  <dl class="legend">
+    {% for fit in fits %}
+    <dt>{{ text('frameworks.' ~ fit ~ '_title') }}</dt><dd>{{ inline('frameworks.' ~ fit) }}</dd>
+    {% endfor %}
+  </dl>
+  <p>{{ inline('frameworks.counts') }}</p>
+  <a href="{{ prefix }}/methodology#links">{{ text('method.links_title') }}</a>
+</section>
 <div class="table" role="region" aria-label="{{ text('common.framework_coverage') }}" tabindex="0">
 <table class="counts">
   <thead><tr>
@@ -39,16 +51,5 @@
   </tbody>
 </table>
 </div>
-<section class="reading">
-  <h2>{{ text('frameworks.legend') }}</h2>
-  <p>{{ inline('frameworks.coverage') }}</p>
-  <dl class="legend">
-    {% for fit in fits %}
-    <dt>{{ text('frameworks.' ~ fit ~ '_title') }}</dt><dd>{{ inline('frameworks.' ~ fit) }}</dd>
-    {% endfor %}
-  </dl>
-  <p>{{ inline('frameworks.counts') }}</p>
-  <a href="{{ prefix }}/methodology#links">{{ text('method.links_title') }}</a>
-</section>
 {% else %}<p class="notice">{{ inline('frameworks.empty', browse=prefix ~ '/browse') }}</p>{% endif %}
 {% endblock %}

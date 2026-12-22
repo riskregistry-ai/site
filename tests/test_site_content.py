@@ -36,17 +36,19 @@ class TestCopy(unittest.TestCase):
                 continue
             question = body.splitlines()[0]
             self.assertTrue(question in full, f"Missing {key} in llms-full.txt")
-            for view in (root, root / "releases" / index["release"]):
+            for view in (root, root / "releases" / index["release"].split("-beta.")[0]):
                 self.assertIn(question, (view / f"{uid}.md").read_text(), key)
 
-    @unittest.skipUnless(os.environ.get("RR_SITE_ROOT"), "Requires an assembled registry")
+    @unittest.skipUnless(
+        os.environ.get("RR_SITE_ROOT"), "Requires an assembled registry"
+    )
     def test_walkthrough_uses_direct_mappings_from_the_opening_paragraph(self):
         root = Path(os.environ["RR_SITE_ROOT"])
         version = json.loads((root / "search-index.json").read_bytes())["release"]
         node = "frameworks/nist_rmf/PLAYBOOK-MANAGE-4.1"
         if not (root / node).exists():
             self.skipTest("This release does not include the NIST Playbook")
-        for view in (root, root / "releases" / version):
+        for view in (root, root / "releases" / version.split("-beta.")[0]):
             page = (view / "use/walkthrough.md").read_text()
             self.assertIn(f"{node}/#claim-1", page)
             for risk in ("R-3320.006", "R-3190.002", "R-3310.007"):

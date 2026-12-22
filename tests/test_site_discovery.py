@@ -47,7 +47,7 @@ class TestDiscovery(unittest.TestCase):
         self.assertEqual(home["isPartOf"]["@type"], "WebSite")
         self.assertEqual(home["isPartOf"]["publisher"]["@type"], "Organization")
         self.assertEqual(home["mainEntity"]["@type"], "DefinedTermSet")
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             view = site / prefix.lstrip("/")
             base = "https://rr.example" + prefix
             title, risk = metadata(view / "R-1110.001.html")
@@ -121,7 +121,7 @@ class TestDiscovery(unittest.TestCase):
         current = (site / "llms.txt").read_text()
         self.assertIn("Unversioned", current)
         self.assertIn("beta", current)
-        self.assertIn("expire", current)
+        self.assertIn("latest beta", current)
 
     def test_core_only_dataset_does_not_claim_missing_license_or_crosswalks(self):
         site = self.render("202612.0", include_edition=False)
@@ -142,7 +142,7 @@ class TestDiscovery(unittest.TestCase):
         self.assertIn(
             "2026-12-14", (site / f"data/{version}/manifest.json").read_text()
         )
-        for view in (site, site / "releases" / version):
+        for view in (site, site / "releases" / version.split("-beta.")[0]):
             for name in ("index", "R-1110.001"):
                 for ext in ("html", "md"):
                     path = view / f"{name}.{ext}"
@@ -172,13 +172,13 @@ class TestDiscovery(unittest.TestCase):
         site = self.render(version, include_edition=False)
         index = (site / "llms.txt").read_text()
         self.assertTrue(index.startswith("# AI Risk Registry\n\n> "))
-        self.assertIn(f"riskregistry:R-1110.001@{version}", index)
-        self.assertIn(f"registry/releases/tag/v{version}", index)
+        self.assertIn("riskregistry:R-1110.001@202701.1", index)
+        self.assertIn("/releases/202701.1/", index)
         self.assertIn("https://api.example/openapi.json", index)
         self.assertIn(f"release={version}", index)
         self.assertIn("https://rr.example/mcp", index)
         self.assertIn("[WebMCP](https://rr.example/data/#webmcp)", index)
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             view = site / prefix.lstrip("/")
             footer = (view / "index.html").read_text().split("<footer>")[1]
             self.assertIn(f'href="{prefix}/data/#webmcp">WebMCP</a>', footer)
@@ -210,7 +210,7 @@ class TestDiscovery(unittest.TestCase):
             "R-1000.md",
             "R-4000.md",
             "R-1110.001.md",
-            f"releases/{version}/R-1110.001.md",
+            "releases/202701.1/R-1110.001.md",
             f"data/{version}/registry.md",
             f"data/{version}/risks.csv",
             f"data/{version}/relationships.csv",

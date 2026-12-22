@@ -167,3 +167,24 @@ def coverage_parts(edition, node, nodes):
             }
         )
     return parts
+
+
+def gap_summaries(parts):
+    """One example per part. Keep the full analysis in publisher order below."""
+    seen = set()
+    for part in parts:
+        if part["status"] not in {"partial", "uncovered"}:
+            continue
+        claim = part["claim"]
+        if part["status"] == "uncovered":
+            example = (
+                claim.get("inverted") or claim.get("reason") or claim.get("control")
+            )
+        else:
+            example = next(iter(part["examples"]), None)
+            if not example and part["cited"]:
+                example = next((text for _, text in gap_summaries(part["cited"])), None)
+            example = example or claim.get("reason")
+        if example and example not in seen:
+            seen.add(example)
+            yield part["number"], example

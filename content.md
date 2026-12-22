@@ -497,6 +497,10 @@ Reliance on AI can displace the practice a beginner needs to acquire a skill. It
 
 # Frameworks
 
+## frameworks.reviewed
+
+We reviewed all {{ item_count }} items across {{ edition_count }} framework editions. For each item, we identified which situations match registry risks and which fall outside the registry’s scope.
+
 ## frameworks.introduction
 
 This release covers {{ edition_count }} framework editions.
@@ -507,7 +511,7 @@ This release covers {{ edition_count }} framework edition.
 
 ## frameworks.crosswalks
 
-Each crosswalk explains which situations its source describes, where they overlap registry risks and what remains uncovered.
+Each crosswalk shows what the registry covers, what remains uncovered and why.
 
 ## frameworks.edition
 
@@ -536,6 +540,10 @@ Full
 ## frameworks.full
 
 Registry risks cover all situations within scope.
+
+## frameworks.partial_note
+
+**Partial** means the registry covers some, but not all, of the situations within scope for that item. The review can be complete. Material excluded under the registry’s rules does not count as a gap.
 
 ## frameworks.partial_title
 
@@ -1067,17 +1075,9 @@ Beta notes
 
 Viewing beta
 
-## beta.archive
-
-Signed beta on GitHub
-
-## beta.crosswalk_citation
-
-AI Risk Registry {{ version }}, {{ record }}
-
 ## beta.cite
 
-Unversioned record URLs show the current definition. For an exact citation, include the record ID, the data version and the [signed beta on GitHub]({{ archive }}). Links pinned to this beta expire when the data version changes.
+Unversioned links show the latest definition. Use the [202701.1 edition]({{ archive }}) for a lasting link. Until publication, that link shows the latest beta. Include the exact beta version when citing a draft because its wording may change.
 
 ## preview.version
 
@@ -2420,15 +2420,35 @@ Every published part of all {{ count }} items has a recorded review decision. Se
 
 ## edition.rating
 
-[Coverage]({{ faq }}) measures how much of the in-scope material matches registry risks. A partial rating can follow a complete review.
+[Coverage]({{ faq }}) measures how much of the in-scope material matches registry risks.
 
 ## node.gap_links
 
-Where coverage falls short
+What the registry does not cover
 
 ## node.gap_intro
 
-These parts contain in-scope situations without a match. Follow a part to read the decision and any examples.
+These examples show where the registry has no matching risk. Select a part to read the analysis.
+
+## node.more_gaps
+
+Show the remaining gaps
+
+## node.covered_links
+
+What the registry covers
+
+## edition.view_gaps
+
+View coverage gaps
+
+## edition.gap_filter
+
+Coverage gaps
+
+## edition.no_gaps
+
+All situations within scope have a matching registry risk.
 
 ## faq.review_title
 

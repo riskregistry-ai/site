@@ -32,7 +32,7 @@ SEARCH = Path(__file__).parent / "fixtures/search"
 
 def make_index(release):
     catalog = Catalog(release, read_json(release / "manifest.json"))
-    view = release.parents[1] / "releases" / catalog.version
+    view = release.parents[1] / "releases" / catalog.version.split("-beta.")[0]
     view.mkdir(parents=True)
     (view / "search-index.json").write_text(json.dumps(build_index(catalog, SEARCH)))
 
@@ -109,7 +109,7 @@ def make_release(
                 item.update(
                     concern="Example concern.",
                     sequence=int(item["id"].split(".")[1]),
-                    introduced_in="202601.0",
+                    introduced_in="202701.1" if version >= "202701.1" else "202601.0",
                     deprecated_in=None,
                 )
             else:
@@ -566,7 +566,7 @@ class TestSite(unittest.TestCase):
                 self.assertTrue(target(parser.twin).endswith(".json"), name)
                 if (
                     not name.startswith("releases/")
-                    or name.startswith(f"releases/{active}/")
+                    or name.startswith(f"releases/{active.split('-beta.')[0]}/")
                     or name == "releases/index.html"
                 ):
                     self.assertIsNotNone(parser.markdown, name)
@@ -638,7 +638,7 @@ class TestSite(unittest.TestCase):
         make_release(self.release, version)
         core = read_json(self.release / "core.json")
         core["domains"].append({**core["domains"][0], "id": "R-1900", "name": "Misc"})
-        core["risks"][1]["introduced_in"] = version
+        core["risks"][0]["introduced_in"] = "202601.0"
         (self.release / "core.json").write_text(json.dumps(core))
         path = self.release / "manifest.json"
         manifest = read_json(path)
@@ -646,12 +646,15 @@ class TestSite(unittest.TestCase):
         manifest["files"]["core.json"] = digest(self.release / "core.json")
         path.write_text(json.dumps(manifest))
         self.build(digest(path))
-        archive = "/releases/" + version
+        archive = "/releases/" + version.split("-beta.")[0]
         for route in ("/", archive):
             self.assertIn("2 populated domains", self.page(route))
         self.assertIn("This beta revises crosswalk coverage", self.page(archive))
         self.assertNotIn(
-            "Local preview", (self.site / "releases" / version / "index.md").read_text()
+            "Local preview",
+            (
+                self.site / "releases" / version.split("-beta.")[0] / "index.md"
+            ).read_text(),
         )
         self.assertEqual(
             read_json(self.site / "data" / version / "manifest.json"), manifest
@@ -673,7 +676,7 @@ class TestSite(unittest.TestCase):
         version = "202701.1-beta.01"
         self.build(make_release(self.release, version))
         form = "https://github.com/riskregistry-ai/registry/issues/new"
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             for route, record in (
                 ("/use/licensing", None),
                 ("/use/faq", None),
@@ -713,7 +716,7 @@ class TestSite(unittest.TestCase):
     def test_project_pages_and_proposal_forms(self):
         version = "202701.1-beta.02"
         self.build(make_release(self.release, version))
-        for prefix in ("", "/releases/" + version):
+        for prefix in ("", "/releases/" + version.split("-beta.")[0]):
             root = self.site / prefix.lstrip("/")
             home = self.page(prefix + "/")
             for name in ("about", "governance", "help"):
@@ -848,7 +851,7 @@ class TestSite(unittest.TestCase):
         self.build(make_release(self.release, version, permissions=grant))
         download = self.site / "data" / version / "ADDITIONAL-PERMISSIONS.md"
         self.assertEqual(download.read_text(), grant)
-        for root in (self.site, self.site / "releases" / version):
+        for root in (self.site, self.site / "releases" / version.split("-beta.")[0]):
             for extension in ("html", "md"):
                 page = (root / "use" / f"licensing.{extension}").read_text()
                 self.assertNotIn("© 2026", page)
@@ -990,7 +993,10 @@ class TestSite(unittest.TestCase):
                 body = (root / name).read_text()
                 self.assertIn("Only here.", body)
                 self.assertIn("Examples with a coverage gap", body)
-                self.assertIn("Where coverage falls short", body)
+                self.assertIn("What the registry does not cover", body)
+                self.assertLess(
+                    body.index("Only here."), body.index("What the registry covers")
+                )
                 self.assertIn("#claim-1", body)
             self.assertIn(
                 'Part 1</strong><span class="chip partial">Partial',

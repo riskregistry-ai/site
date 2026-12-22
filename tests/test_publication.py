@@ -151,45 +151,50 @@ class Publication(unittest.TestCase):
             {"current": BETA, "previous": [], "pending": "202701.1"},
         )
         listing = (site / "releases/index.html").read_text()
-        self.assertIn(f'href="/releases/{BETA}/"', listing)
+        self.assertIn('href="/releases/202701.1/"', listing)
         self.assertIn("Current beta", listing)
         self.assertIn("202701.1", listing)
         self.assertIn("(pending)", listing)
-        self.assertIn(f"/releases/{BETA}/", (site / "releases.md").read_text())
+        self.assertIn("/releases/202701.1/", (site / "releases.md").read_text())
         self.assertNotIn("202601.0", (site / "R-1110.001.html").read_text())
         self.assertEqual(
-            read_json(site / "R-1110.001.json")["introduced_in"], "202601.0"
+            read_json(site / "R-1110.001.json")["introduced_in"], "202701.1"
         )
-        for view in (site, site / "releases" / BETA):
+        for view in (site, site / "releases" / "202701.1"):
             node = view / "frameworks/owasp_llm_2025/LLM01"
-            for page, ref in (
-                (node / "index.html", "owasp_llm_2025 / LLM01"),
-                (node / "R-1110.001.html", "owasp_llm_2025 / LLM01 / R-1110.001"),
+            base = "https://riskregistry.ai/releases/202701.1/frameworks/owasp_llm_2025/LLM01/"
+            for page, suffix in (
+                (node / "index.html", ""),
+                (node / "R-1110.001.html", "R-1110.001"),
             ):
-                self.assertIn(
-                    f'data-copy="AI Risk Registry {BETA}, {ref} {GITHUB}"',
-                    page.read_text(),
-                )
+                self.assertIn(f'data-copy="{base}{suffix}"', page.read_text())
             self.assertIn(
-                f'data-copy="riskregistry:R-1110.001@{BETA} {GITHUB}"',
+                'data-copy="riskregistry:R-1110.001@202701.1"',
                 (view / "R-1110.001.html").read_text(),
             )
         self.assertIn("Beta " + BETA, (site / "index.html").read_text())
-        self.assertIn(GITHUB, (site / "R-1110.001.html").read_text())
-        self.assertIn(GITHUB, (site / "use/index.html").read_text())
-        self.assertIn(GITHUB, (site / "releases" / BETA / "index.html").read_text())
+        for page in (
+            "R-1110.001.html",
+            "use/index.html",
+            "releases/202701.1/index.html",
+        ):
+            self.assertNotIn(f"/releases/{BETA}/", (site / page).read_text())
         lookup = Lookup(site, BETA, "https://riskregistry.ai")
         record = lookup.get_record("R-1110.001")
+        self.assertEqual(
+            record["citation"], "https://riskregistry.ai/releases/202701.1/R-1110.001"
+        )
+        self.assertEqual(lookup.version("202701.1").version, BETA)
         self.assertEqual(record["release"], BETA)
         self.assertEqual(record["prerelease"], GITHUB)
 
     def check_assets(self, site, data, build):
-        prefix = f"/releases/{data}/assets/"
+        prefix = f"/releases/{data.split('-beta.')[0]}/assets/"
         expected = {
             f"{prefix}{filename}?v={build}"
             for filename in ("registry.js", "registry.css", "mark.svg")
         }
-        for view in (site, site / "releases" / data):
+        for view in (site, site / "releases" / data.split("-beta.")[0]):
             parser = References()
             parser.feed((view / "browse.html").read_text())
             self.assertEqual(

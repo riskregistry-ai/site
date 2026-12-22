@@ -8,18 +8,26 @@
   <h1>{{ node_label(edition.id,node) }}</h1>
   <p class="fine">{{ node.axis|pretty|capitalize }} · {{ text('node.one_link') if node.mappings|length == 1 else text('node.link_count', count=node.mappings|length) }}</p>
   <p class="lead">{{ summary_text }}</p>
-  {% set gaps = parts|selectattr('status','in',['uncovered','partial'])|list %}
+  {% set gaps = gap_summaries(parts)|list %}
+  {% macro examples(rows) %}
+    <ul>{% for number,example in rows %}
+      <li>{{ prose(example) }} <a href="#claim-{{ number }}">{{ text('node.part', number=number) }}</a></li>
+    {% endfor %}</ul>
+  {% endmacro %}
   {% if gaps %}
   <section id="gaps">
     <h2>{{ text('node.gap_links') }}</h2>
     <p>{{ inline('node.gap_intro') }}</p>
-    <div class="actions">{% for part in gaps %}
-      <a href="#claim-{{ part.number }}">{{ text('node.part', number=part.number) }} · {{ part.status|capitalize }}</a>
-    {% endfor %}</div>
+    {{ examples(gaps[:3]) }}
+    {% if gaps|length > 3 %}
+    <details class="disclosure"><summary>{{ text('node.more_gaps') }}</summary>
+      {{ examples(gaps[3:]) }}
+    </details>
+    {% endif %}
   </section>
   {% endif %}
   <section id="links">
-    <h2>{{ text('node.links') }}</h2>
+    <h2>{{ text('node.covered_links' if node.fit == 'partial' else 'node.links') }}</h2>
     {% if node.mappings %}
       <p class="muted small">{{ inline('node.direction') }}</p>
       <div class="table" role="region" aria-label="{{ text('node.links_table') }}" tabindex="0">

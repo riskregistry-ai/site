@@ -71,7 +71,7 @@
     {% endif %}
   {% endif %}
 </article>
-{% call sidebar('riskregistry:' ~ (uid|identifier) ~ '@' ~ version) %}
+{% call sidebar('riskregistry:' ~ (uid|identifier) ~ '@' ~ rr.edition_version) %}
   <section><h3>{{ text('record.history') }}</h3>
     <dl class="meta">
       {% if item.get("introduced_in") in listed_releases %}<dt>{{ text('record.introduced') }}</dt><dd><a class="mono" href="/releases/{{ item.introduced_in }}/">{{ item.introduced_in }}</a></dd>{% endif %}
