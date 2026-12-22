@@ -69,5 +69,23 @@
       "audit documents deleted too early",
       "compliance records destroyed before the required deadline"
     ]
+  },
+  "R-3340.007": {
+    "synonyms": [
+      "missing data flow diagram",
+      "outdated data flow map",
+      "undocumented AI data flows",
+      "incomplete data flow inventory",
+      "unmapped downstream recipients",
+      "data flow documentation gap"
+    ],
+    "phrases": [
+      "we know which services we use but not where they send customer data",
+      "the architecture diagram leaves out the fallback model",
+      "nobody documented which tools receive the prompt",
+      "our data map still shows the old provider",
+      "the agent hands off files to another service that is missing from the diagram",
+      "we never documented where user prompts go or who receives them"
+    ]
   }
 }

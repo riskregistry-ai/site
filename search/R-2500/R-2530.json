@@ -54,5 +54,23 @@
       "can't trace generated code to a model version",
       "no record of which prompt produced the report"
     ]
+  },
+  "R-2530.005": {
+    "synonyms": [
+      "loss of inference input provenance",
+      "broken source record lineage",
+      "untraceable decision inputs",
+      "lost evidence links",
+      "agent memory provenance loss",
+      "context compression attribution loss"
+    ],
+    "phrases": [
+      "we cannot tell which medical record supplied the diagnosis",
+      "the model merged several documents and lost the source of each fact",
+      "we logged every retrieved document but cannot trace the disputed value",
+      "the agent remembered a customer preference but lost the original conversation",
+      "the research summary no longer links findings to the studies they came from",
+      "which records went into this decision"
+    ]
   }
 }
