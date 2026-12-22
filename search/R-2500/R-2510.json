@@ -16,11 +16,13 @@
     ],
     "synonyms": [
       "toxic combination",
-      "untrusted input with data egress"
+      "untrusted input with data egress",
+      "distributed lethal trifecta"
     ],
     "phrases": [
       "assistant reads private files and can send them outside",
-      "untrusted pages can influence outbound messages containing secrets"
+      "untrusted pages can influence outbound messages containing secrets",
+      "connected agents split untrusted input private files and external sending"
     ]
   },
   "R-2510.002": {
@@ -92,7 +94,8 @@
     ],
     "phrases": [
       "responses go straight to users without a separate check",
-      "only the model decides what it can say"
+      "only the model decides what it can say",
+      "chatbot offered an unauthorized discount because limits were only in the prompt"
     ]
   },
   "R-2510.008": {
@@ -100,12 +103,14 @@
       "excessive agency",
       "missing human approval",
       "unchecked consequential actions",
-      "human-agent trust exploitation"
+      "human-agent trust exploitation",
+      "unauthorized inter-agent contract commitment"
     ],
     "phrases": [
       "agent deleted the database without approval",
       "bot can send payments on its own",
-      "executed a different action from the one approved"
+      "executed a different action from the one approved",
+      "negotiating agent accepted binding contract terms without approval"
     ]
   },
   "R-2510.009": {

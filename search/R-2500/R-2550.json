@@ -26,7 +26,9 @@
   "R-2550.002": {
     "synonyms": [
       "common mode failure",
-      "correlated model errors"
+      "correlated model errors",
+      "correlated verification",
+      "same base model reviewer"
     ],
     "phrases": [
       "the backup model repeats the same mistake",

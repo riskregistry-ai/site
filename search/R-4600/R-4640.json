@@ -19,5 +19,17 @@
       "trading bots triggered a market crash",
       "AI generated rumor moved stock prices"
     ]
+  },
+  "R-4640.002": {
+    "synonyms": [
+      "algorithmic collusion",
+      "AI price fixing",
+      "hub and spoke pricing coordination",
+      "anticompetitive AI pricing"
+    ],
+    "phrases": [
+      "landlords used the same pricing model to raise rents together",
+      "competing algorithms kept prices above competitive levels"
+    ]
   }
 }

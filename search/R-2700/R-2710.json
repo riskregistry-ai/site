@@ -65,5 +65,17 @@
       "one agent hides a message in punctuation for another",
       "agents pass secret information through word choices"
     ]
+  },
+  "R-2710.006": {
+    "synonyms": [
+      "tacit agent collusion",
+      "algorithmic price fixing bots",
+      "multi-agent market collusion",
+      "coordinated bidding agents"
+    ],
+    "phrases": [
+      "competing pricing bots learned to keep prices high",
+      "bidding agents punished price cuts without talking to each other"
+    ]
   }
 }
