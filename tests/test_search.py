@@ -200,6 +200,25 @@ class SearchTests(unittest.TestCase):
             )
             self.assertFalse(any(r["enhance"] for r in rows))
 
+    def test_conditional_terms_require_a_present_correctly_placed_risk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "R-1100/R-1110.json"
+            path.parent.mkdir()
+            entries = {
+                "R-1110": {"synonyms": ["task takeover"]},
+                "R-1110.999": {"when_present": True, "synonyms": ["futureword"]},
+                "R-1110.002": {"when_present": True, "synonyms": ["currentword"]},
+            }
+            path.write_text(json.dumps(entries))
+            index = build_index(self.catalog, root)
+            self.assertNotIn("futureword", json.dumps(index))
+            self.assertEqual(ids(index, "currentword"), ["R-1110.002"])
+            entries["R-4110.001"] = entries.pop("R-1110.999")
+            path.write_text(json.dumps(entries))
+            with self.assertRaisesRegex(ValueError, "R-4110.001"):
+                build_index(self.catalog, root)
+
     def test_validate_search_files_and_allow_shared_terms(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

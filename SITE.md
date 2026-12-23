@@ -107,6 +107,8 @@ The service alternates lexical and vector suggestions, starting with lexical mat
 
 Edit one file per pattern in `search/<domain>/<pattern>.json` and rebuild the site. Use the pattern ID and each risk ID as keys. [R-1110](search/R-1100/R-1110.json) shows all three fields.
 
+For a risk awaiting its first data release, set `"when_present": true` alongside its search terms. The index omits that entry until the risk appears in the selected release. Remove the flag once the risk ships.
+
 Use `aliases` only for an alternative name a professional would recognize as referring to substantially the same risk or pattern. Write the term as it should appear after “Also known as”, preserving proper names and acronyms. The first alias appears in the page title. All aliases appear on the record, in Markdown and in the term's `alternateName` metadata. An exact alias has the same search priority as a record name. The registry's published name, definition and identifier stay unchanged.
 
 Keep broader categories, narrower techniques, examples and possible consequences in `synonyms` or `phrases`. For example, “direct prompt injection” names R-1110.001, while “model theft” can refer to copying stored weights or extracting behavior through queries. Use `phrases` for short examples of what someone might type. Put each term in just one field per record. All three fields contribute to search.

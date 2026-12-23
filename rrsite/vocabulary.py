@@ -82,13 +82,10 @@ def load_entries(catalog, root):
         if not isinstance(entries, dict) or pattern not in entries:
             raise ValueError(f"{path}: expected an entry for {pattern}")
         for uid, fields in entries.items():
+            conditional = isinstance(fields, dict) and fields.pop("when_present", False)
             if (
-                uid != pattern
-                and catalog.records.get(uid, {}).get("pattern_id") != pattern
-            ):
-                raise ValueError(f"{path}: unknown or misplaced risk {uid}")
-            if (
-                not isinstance(fields, dict)
+                not isinstance(conditional, bool)
+                or not isinstance(fields, dict)
                 or not fields
                 or fields.keys() - {"aliases", "synonyms", "phrases"}
             ):
@@ -99,6 +96,13 @@ def load_entries(catalog, root):
                 for value in values:
                     if not isinstance(value, str) or not value.strip():
                         raise ValueError(f"{path}: invalid {name} for {uid}")
+            if conditional and uid not in catalog.records:
+                continue
+            if (
+                uid != pattern
+                and catalog.records.get(uid, {}).get("pattern_id") != pattern
+            ):
+                raise ValueError(f"{path}: unknown or misplaced risk {uid}")
             yield uid, fields
 
 
