@@ -2416,7 +2416,7 @@ Choose an item from a [framework]({{ frameworks }}). Read its parts and follow a
 
 ## edition.review
 
-Every published part of all {{ count }} items has a recorded review decision. See the [mapping method]({{ method }}) for which source material this edition includes.
+Every published part of all {{ count }} items has a recorded review decision under the [classification rules]({{ method }}).
 
 ## edition.rating
 

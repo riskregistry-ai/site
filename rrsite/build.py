@@ -28,7 +28,13 @@ from .catalog import (
     summary,
 )
 from .comparisons import load_comparisons
-from .content import SiteCopy, external, guide, render_guide
+from .content import (
+    SiteCopy,
+    external,
+    iter_rule_segments,
+    link_rules_html,
+    render_guide,
+)
 from .discovery import write_crawler_files, write_discovery
 from .documents import link as md_link
 from .documents import literal, md_path, write_documents
@@ -219,6 +225,23 @@ def environment(catalog, args, history, copy):
     note = (
         copy.text(note_key) if note_key in copy.entries else catalog.manifest["notes"]
     )
+    rules_toc = render_guide(
+        re.sub(r"^# [^\n]+\n", "", catalog.guides["rules"], count=1)
+    )[1]
+    rule_targets = {
+        match[1]: heading
+        for heading in rules_toc
+        if (match := re.match(r"^Rule (\d+)\b", heading["name"]))
+    }
+
+    @jinja2.pass_context
+    def md_filter(context, text):
+        return render_guide(
+            text,
+            rules=context.get("rule_targets"),
+            spec=context.get("spec_href", ""),
+        )[0]
+
     env = jinja2.Environment(
         loader=jinja2.FileSystemLoader(PACKAGE / "templates"),
         autoescape=True,
@@ -227,11 +250,12 @@ def environment(catalog, args, history, copy):
         lstrip_blocks=True,
     )
     env.filters.update(
-        md=guide,
+        md=md_filter,
         identifier=canonical_id,
         pretty=lambda s: str(s).replace("_", " ").replace("-", " "),
     )
     topics, questions = pattern_copy(catalog, copy)
+    archive_prefix = "/releases/" + catalog.edition_version
     env.globals.update(
         framework_comparisons=load_comparisons(PACKAGE.parent / "comparisons", catalog),
         corpus_studies=load_studies(PACKAGE.parent / "studies", catalog),
@@ -250,11 +274,13 @@ def environment(catalog, args, history, copy):
         text=copy.text,
         inline=copy.inline,
         block=copy.block,
+        rule_targets=rule_targets,
+        spec_href=args.origin + archive_prefix + "/spec",
         preview=preview,
         preview_key="beta" if catalog.prerelease else "preview",
         history=official,
         external=external,
-        archive="/releases/" + catalog.edition_version,
+        archive=archive_prefix,
         data="/data/" + catalog.version,
         rpath=record_path,
         epath=edition_path,
@@ -288,17 +314,26 @@ class Renderer:
         self.prefix = prefix
         self.urls = set()
         self.pages = {}
-        self.rules = {}
+        self.rules = dict(env.globals["rule_targets"])
+        self.spec = self.prefix + "/spec"
         self.guides = {}
         for name, source in rr.guides.items():
             # Each page supplies its own heading. Use the renderer's actual anchors.
             self.guides[name] = render_guide(
-                re.sub(r"^# [^\n]+\n", "", source, count=1)
+                re.sub(r"^# [^\n]+\n", "", source, count=1),
+                rules=self.rules,
+                spec="" if name == "rules" else self.spec,
             )
-        for heading in self.guides["rules"][1]:
-            match = re.match(r"^Rule (\d+)\b", heading["name"])
-            if match:
-                self.rules[match[1]] = heading
+
+    def inline(self, key, **values):
+        return link_rules_html(
+            self.env.globals["inline"](key, **values), self.rules, self.spec
+        )
+
+    def block(self, key, **values):
+        return link_rules_html(
+            self.env.globals["block"](key, **values), self.rules, self.spec
+        )
 
     def rule_links(self, value):
         """Resolve the numbers in a structured crosswalk rule citation."""
@@ -308,11 +343,20 @@ class Renderer:
             if not rule:
                 return escape(value)
             links.append(
-                Markup('<a href="{}/spec#{}">{}</a>').format(
-                    self.prefix, rule["id"], rule["name"]
+                Markup('<a href="{}#{}">{}</a>').format(
+                    self.spec, rule["id"], rule["name"]
                 )
             )
         return Markup(" · ").join(links) if links else escape(value)
+
+    def _prose_chunk(self, text):
+        pieces = []
+        for is_link, chunk, href in iter_rule_segments(text, self.rules, self.spec):
+            if is_link:
+                pieces.append(Markup('<a href="{}">{}</a>').format(href, chunk))
+            else:
+                pieces.append(escape(chunk))
+        return pieces
 
     def prose(self, text):
         pieces = []
@@ -321,14 +365,14 @@ class Renderer:
             uid = match.group()
             if uid not in self.rr.records:
                 continue
-            pieces.append(escape(text[offset : match.start()]))
+            pieces.extend(self._prose_chunk(text[offset : match.start()]))
             pieces.append(
                 Markup('<a class="mono" href="{}">{}</a>').format(
                     self.prefix + record_path(uid), uid
                 )
             )
             offset = match.end()
-        pieces.append(escape(text[offset:]))
+        pieces.extend(self._prose_chunk(text[offset:]))
         return Markup("").join(pieces)
 
     def page(
@@ -366,8 +410,12 @@ class Renderer:
             twin="/" + twin.relative_to(self.site).as_posix(),
             markdown=md_path(route),
             correction=issue_url(self.rr.version, "correction", issue_record),
+            inline=self.inline,
+            block=self.block,
             prose=self.prose,
             rule_links=self.rule_links,
+            rule_targets=self.rules,
+            spec_href=self.spec,
             **context,
         )
         page.write_text(output, encoding="utf-8")

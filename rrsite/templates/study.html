@@ -43,7 +43,7 @@
             <th scope="row">{{ row.category }}</th>
             <td class="num mono">{{ "{:,}".format(row.risks) }}</td>
             <td class="num mono">{{ "{:,}".format(row.mitigations) }}</td>
-            <td>{{ row.description }}</td>
+            <td>{{ prose(row.description) }}</td>
           </tr>
         {% endfor %}
           <tr>

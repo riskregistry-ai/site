@@ -2,12 +2,94 @@
 
 import json
 import re
+import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
 import markdown
 from markupsafe import Markup, escape
 
 VARIABLE = re.compile(r"{{\s*([a-z][a-z0-9_]*)\s*}}")
+RULE_REF = re.compile(
+    r"\b(?P<single>Rule\s+(?P<num>10|[1-9]))(?![0-9A-Za-z-]|\.\w)"
+    r"|\b(?P<plural>Rules\s+)(?P<nums>(?:10|[1-9])(?:\s*(?:,\s*(?:and\s+|or\s+)?|\s+(?:and|or|through|to)\s+|[–-])\s*(?:10|[1-9]))+)(?![0-9A-Za-z-]|\.\w)"
+)
+RULE_NUMBER = re.compile(r"10|[1-9]")
+SKIP_RULE_TAGS = {
+    "a",
+    "blockquote",
+    "code",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "pre",
+}
+HTML_SKIP_TOKEN = re.compile(
+    r"(<a\b[^>]*>.*?</a>|<code\b[^>]*>.*?</code>|<pre\b[^>]*>.*?</pre>|<[^>]+>)",
+    re.DOTALL | re.IGNORECASE,
+)
+
+
+def iter_rule_segments(text, rules, spec=""):
+    """Yield (is_link, text_chunk, href) spans resolving numbered Rule citations."""
+    if not rules or "Rule" not in text:
+        yield False, text, None
+        return
+    offset = 0
+    for match in RULE_REF.finditer(text):
+        if match.start() > offset:
+            yield False, text[offset : match.start()], None
+        if match.group("single"):
+            num = match.group("num")
+            rule = rules.get(num)
+            if rule:
+                yield True, match.group("single"), f"{spec}#{rule['id']}"
+            else:
+                yield False, match.group(0), None
+        else:
+            nums_text = match.group("nums")
+            if not any(m.group() in rules for m in RULE_NUMBER.finditer(nums_text)):
+                yield False, match.group(0), None
+            else:
+                yield False, match.group("plural"), None
+                sub_offset = 0
+                for sub in RULE_NUMBER.finditer(nums_text):
+                    if sub.start() > sub_offset:
+                        yield False, nums_text[sub_offset : sub.start()], None
+                    num = sub.group()
+                    rule = rules.get(num)
+                    if rule:
+                        yield True, num, f"{spec}#{rule['id']}"
+                    else:
+                        yield False, num, None
+                    sub_offset = sub.end()
+                if sub_offset < len(nums_text):
+                    yield False, nums_text[sub_offset:], None
+        offset = match.end()
+    if offset < len(text):
+        yield False, text[offset:], None
+
+
+def link_rules_html(rendered, rules, spec=""):
+    """Link unlinked Rule citations inside rendered HTML fragments."""
+    raw = str(rendered)
+    if not rules or "Rule" not in raw:
+        return rendered
+    out = []
+    for part in HTML_SKIP_TOKEN.split(raw):
+        if not part:
+            continue
+        if part.startswith("<"):
+            out.append(part)
+            continue
+        for is_link, chunk, href in iter_rule_segments(part, rules, spec):
+            if is_link:
+                out.append(f'<a href="{escape(href)}">{chunk}</a>')
+            else:
+                out.append(chunk)
+    return Markup("".join(out))
 
 
 def external(value):
@@ -39,7 +121,58 @@ class SafeLinkTree(markdown.treeprocessors.Treeprocessor):
                 element.tag = "h2"
 
 
-def render_guide(text, *, site=False, baselevel=1):
+class RuleLinkTree(markdown.treeprocessors.Treeprocessor):
+    """Link plain-text Rule citations in Markdown prose to the release's spec anchors."""
+
+    def _visit(self, element):
+        if element.tag in SKIP_RULE_TAGS:
+            return
+        children = list(element)
+        for child in children:
+            self._visit(child)
+        if element.text and "Rule" in element.text:
+            segments = list(iter_rule_segments(element.text, self.rules, self.spec))
+            if any(is_link for is_link, _, _ in segments):
+                element.text = ""
+                insert_at = 0
+                last_link = None
+                for is_link, chunk, href in segments:
+                    if not is_link:
+                        if last_link is None:
+                            element.text += chunk
+                        else:
+                            last_link.tail = (last_link.tail or "") + chunk
+                    else:
+                        anchor = ET.Element("a", {"href": href})
+                        anchor.text = chunk
+                        anchor.tail = ""
+                        element.insert(insert_at, anchor)
+                        insert_at += 1
+                        last_link = anchor
+        for child in children:
+            if child.tail and "Rule" in child.tail:
+                segments = list(iter_rule_segments(child.tail, self.rules, self.spec))
+                if any(is_link for is_link, _, _ in segments):
+                    idx = list(element).index(child)
+                    child.tail = ""
+                    insert_at = idx + 1
+                    last_node = child
+                    for is_link, chunk, href in segments:
+                        if not is_link:
+                            last_node.tail = (last_node.tail or "") + chunk
+                        else:
+                            anchor = ET.Element("a", {"href": href})
+                            anchor.text = chunk
+                            anchor.tail = ""
+                            element.insert(insert_at, anchor)
+                            insert_at += 1
+                            last_node = anchor
+
+    def run(self, root):
+        self._visit(root)
+
+
+def render_guide(text, *, site=False, baselevel=1, rules=None, spec=""):
     parser = markdown.Markdown(
         extensions=["tables", "toc", "sane_lists"],
         extension_configs={"toc": {"baselevel": baselevel}},
@@ -49,6 +182,11 @@ def render_guide(text, *, site=False, baselevel=1):
     links = SafeLinkTree(parser)
     links.site = site
     parser.treeprocessors.register(links, "public_links", 0)
+    if rules:
+        rule_tree = RuleLinkTree(parser)
+        rule_tree.rules = rules
+        rule_tree.spec = spec
+        parser.treeprocessors.register(rule_tree, "rule_links", -1)
     body = Markup(parser.convert(text))
     return body, parser.toc_tokens
 

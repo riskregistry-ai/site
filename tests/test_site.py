@@ -370,8 +370,11 @@ class TestSite(unittest.TestCase):
         self.build(pin)
         self.assertIn("Sample framework", self.page("/"))
         self.assertIn('id="q" type="search" maxlength="200"', self.page("/browse"))
-        self.assertIn(
-            'maxlength="200" id="find-node"', self.page("/frameworks/owasp_llm_2025")
+        edition_page = self.page("/frameworks/owasp_llm_2025")
+        self.assertIn('maxlength="200" id="find-node"', edition_page)
+        self.assertLess(
+            edition_page.index("Includes an example."),
+            edition_page.index('class="coverage"'),
         )
         risk = self.page("/R-1110.001")
         for word in [
@@ -1074,4 +1077,64 @@ class TestSite(unittest.TestCase):
         self.assertIn(
             "outside",
             self.build(digest(self.release / "manifest.json"), ok=False).stderr,
+        )
+
+    def test_referenced_rules_link_to_release_spec_anchors(self):
+        make_release(self.release)
+        (self.release / "guidance/rules.md").write_text(
+            "# Rules\n\n## Rule 1: Scope\n\nClassify the risk under Rule 3.\n\n"
+            "## Rule 3: AI specificity\n\nKeep general IT out.\n"
+        )
+        (self.release / "guidance/methodology.md").write_text(
+            "# Method\n\nApply Rules 1 and 3, not `Rule 3`, SEC Rule 10b-5, Rule 15 or Rule 3.1.\n"
+        )
+        ed_path = self.release / "crosswalks/owasp_llm_2025/edition.json"
+        edition = json.loads(ed_path.read_text())
+        edition["methodology"] = "Excluded under Rule 3; see Rules 1, 3."
+        edition["nodes"][0]["dropped"][0]["rationale"] = (
+            "Different subject under Rule 3 and Rules 1 and 3."
+        )
+        ed_path.write_text(json.dumps(edition))
+        manifest = json.loads((self.release / "manifest.json").read_text())
+        for rel in (
+            "guidance/rules.md",
+            "guidance/methodology.md",
+            "crosswalks/owasp_llm_2025/edition.json",
+        ):
+            manifest["files"][rel] = digest(self.release / rel)
+        (self.release / "manifest.json").write_text(json.dumps(manifest))
+        self.build(digest(self.release / "manifest.json"))
+
+        spec_page = self.page("/spec")
+        self.assertIn('<h2 id="rule-3-ai-specificity">Rule 3: AI specificity</h2>', spec_page)
+        self.assertIn('href="#rule-3-ai-specificity">Rule 3</a>', spec_page)
+
+        for prefix in ("", "/releases/202612.0"):
+            r1 = f"{prefix}/spec#rule-1-scope"
+            r3 = f"{prefix}/spec#rule-3-ai-specificity"
+            ed_html = self.page(f"{prefix}/frameworks/owasp_llm_2025")
+            self.assertIn(f'href="{r3}">Rule 3</a>', ed_html)
+            self.assertIn(
+                f'Rules <a href="{r1}">1</a>, <a href="{r3}">3</a>.',
+                ed_html,
+            )
+            node_html = self.page(f"{prefix}/frameworks/owasp_llm_2025/LLM01")
+            self.assertIn(
+                f'under <a href="{r3}">Rule 3</a> and Rules <a href="{r1}">1</a> and <a href="{r3}">3</a>.',
+                node_html,
+            )
+            method_html = self.page(f"{prefix}/methodology")
+            self.assertIn(
+                f'Apply Rules <a href="{r1}">1</a> and <a href="{r3}">3</a>',
+                method_html,
+            )
+            self.assertIn("<code>Rule 3</code>", method_html)
+            self.assertIn("SEC Rule 10b-5, Rule 15 or Rule 3.1.", method_html)
+            faq_html = self.page(f"{prefix}/use/faq")
+            self.assertIn(f'href="{r3}">Rule 3</a>', faq_html)
+
+        ed_md = (self.site / "frameworks/owasp_llm_2025.md").read_text()
+        self.assertIn(
+            "[Rule 3](https://rr.example/spec#rule-3-ai-specificity)",
+            ed_md,
         )
