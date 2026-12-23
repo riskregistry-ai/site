@@ -11,10 +11,10 @@
     <p class="fine">{{ text('studies.meta_line', baseline=item.baseline_release, evaluated=item.evaluated_release, license=item.license_label) }}</p>
     <p>{{ item.intro }}</p>
     <div class="actions">
-      <a class="button" download="{{ item.slug }}.pdf" href="{{ data }}/{{ item.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
-      <a class="button" download="{{ item.slug }}-adjudications.csv" href="{{ data }}/{{ item.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
-      <a class="button" download="{{ item.slug }}-subdomains.csv" href="{{ data }}/{{ item.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
-      <a class="button" download="{{ item.slug }}-sources.csv" href="{{ data }}/{{ item.downloads.sources }}">{{ text('studies.download_sources') }}</a>
+      <a class="button" download="{{ item.slug }}.pdf" href="{{ item.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
+      <a class="button" href="{{ item.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
+      <a class="button" href="{{ item.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
+      <a class="button" href="{{ item.downloads.sources }}">{{ text('studies.download_sources') }}</a>
     </div>
     {% endfor %}
   </section>

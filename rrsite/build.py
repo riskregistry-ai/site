@@ -599,10 +599,7 @@ class Renderer:
                         "license_label": study["license_label"],
                         "license_url": study["license_url"],
                         "intro": study["intro"],
-                        "downloads": {
-                            k: f"{self.env.globals['data']}/{v}"
-                            for k, v in study["downloads"].items()
-                        },
+                        "downloads": study["downloads"],
                     }
                     for study in studies
                 ],
@@ -620,10 +617,6 @@ class Renderer:
                     "release": self.rr.version,
                     **study,
                     "path": self.prefix + study["path"],
-                    "downloads": {
-                        k: f"{self.env.globals['data']}/{v}"
-                        for k, v in study["downloads"].items()
-                    },
                 },
                 directory=True,
                 study=study,
@@ -841,6 +834,21 @@ def build(args, *, semantic_dir=None):
         site_version = getattr(args, "site_version", None)
         env.globals["asset_version"] = site_version or preview_asset_version(archive)
         make_downloads(env, catalog, release)
+        # Keep generated exports in the bundle. Link readers to the report
+        # at its permanent address and the tables at the site's Git revision.
+        revision = getattr(args, "generator", "")
+        if not re.fullmatch(r"[0-9a-f]{40}", revision or ""):
+            revision = "main"
+        for study in env.globals["corpus_studies"]:
+            files = study["downloads"]
+            report = site / files["pdf"]
+            report.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(release / files["pdf"], report)
+            study["downloads"] = {
+                key: f"/{path}" if key == "pdf" else
+                f"https://raw.githubusercontent.com/riskregistry-ai/site/{revision}/{path}"
+                for key, path in files.items()
+            }
         pages = {}
         for prefix in ("", env.globals["archive"]):
             renderer = Renderer(site, env, catalog, prefix)

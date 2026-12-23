@@ -10,10 +10,10 @@
   <p class="fine">{{ text('studies.meta_line', baseline=study.baseline_release, evaluated=study.evaluated_release, license=study.license_label) }} · {{ study.published }}</p>
   <p class="lead">{{ study.intro }}</p>
   <div class="actions" id="downloads">
-    <a class="button primary" download="{{ study.slug }}.pdf" href="{{ data }}/{{ study.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
-    <a class="button" download="{{ study.slug }}-adjudications.csv" href="{{ data }}/{{ study.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
-    <a class="button" download="{{ study.slug }}-subdomains.csv" href="{{ data }}/{{ study.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
-    <a class="button" download="{{ study.slug }}-sources.csv" href="{{ data }}/{{ study.downloads.sources }}">{{ text('studies.download_sources') }}</a>
+    <a class="button primary" download="{{ study.slug }}.pdf" href="{{ study.downloads.pdf }}">{{ text('studies.download_pdf') }}</a>
+    <a class="button" href="{{ study.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a>
+    <a class="button" href="{{ study.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a>
+    <a class="button" href="{{ study.downloads.sources }}">{{ text('studies.download_sources') }}</a>
   </div>
 
   <section id="scope">
@@ -217,10 +217,10 @@
   <section>
     <h3>{{ text('common.downloads') }}</h3>
     <ul class="stack">
-      <li><a download="{{ study.slug }}.pdf" href="{{ data }}/{{ study.downloads.pdf }}">{{ text('studies.download_pdf') }}</a></li>
-      <li><a download="{{ study.slug }}-adjudications.csv" href="{{ data }}/{{ study.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a></li>
-      <li><a download="{{ study.slug }}-subdomains.csv" href="{{ data }}/{{ study.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a></li>
-      <li><a download="{{ study.slug }}-sources.csv" href="{{ data }}/{{ study.downloads.sources }}">{{ text('studies.download_sources') }}</a></li>
+      <li><a download="{{ study.slug }}.pdf" href="{{ study.downloads.pdf }}">{{ text('studies.download_pdf') }}</a></li>
+      <li><a href="{{ study.downloads.adjudications }}">{{ text('studies.download_adjudications') }}</a></li>
+      <li><a href="{{ study.downloads.subdomains }}">{{ text('studies.download_subdomains') }}</a></li>
+      <li><a href="{{ study.downloads.sources }}">{{ text('studies.download_sources') }}</a></li>
     </ul>
   </section>
   <section>

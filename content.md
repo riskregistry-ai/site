@@ -2528,15 +2528,15 @@ Study report .pdf
 
 ## studies.download_adjudications
 
-Decisions .csv
+Decisions .csv (GitHub)
 
 ## studies.download_subdomains
 
-Subdomains .csv
+Subdomains .csv (GitHub)
 
 ## studies.download_sources
 
-Sources .csv
+Sources .csv (GitHub)
 
 ## studies.why_title
 

@@ -328,7 +328,7 @@ class StudyLoaderTests(unittest.TestCase):
                     study_html,
                 )
                 self.assertIn(f'href="{prefix}/R-4110.001">R-4110.001</a>', study_html)
-                self.assertIn('download="sample-study-adjudications.csv"', study_html)
+                self.assertIn('download="sample-study.pdf"', study_html)
                 study_parser = References()
                 study_parser.feed(study_html)
                 entity = study_parser.schema["mainEntity"]
@@ -343,9 +343,24 @@ class StudyLoaderTests(unittest.TestCase):
                     "### When do two records converge on one control?", study_md
                 )
                 data_html = (view / "data/index.html").read_text()
-                for csv_file in data_dir.glob("*.csv"):
-                    rel_url = "/" + csv_file.relative_to(site).as_posix()
-                    self.assertIn(f'href="{rel_url}"', data_html)
+                report = "/studies/sample-study/sample-study.pdf"
+                self.assertEqual(
+                    (site / report[1:]).read_bytes(),
+                    (data_dir / "sample-study.pdf").read_bytes(),
+                )
+                links = json.loads((view / "studies/sample-study.json").read_bytes())[
+                    "downloads"
+                ]
+                self.assertEqual(links["pdf"], report)
+                for key in ("adjudications", "sources", "subdomains"):
+                    self.assertEqual(
+                        links[key],
+                        f"https://raw.githubusercontent.com/riskregistry-ai/site/main/studies/sample-study/{key}.csv",
+                    )
+                for url in links.values():
+                    for page in (idx_html, study_html, data_html):
+                        self.assertIn(f'href="{url}"', page)
+                    self.assertIn(url, study_md)
 
             llms = (site / "llms.txt").read_text()
             self.assertIn("https://rr.example/studies.md", llms)
@@ -392,6 +407,19 @@ class PublishedStudyTests(unittest.TestCase):
             payload = json.loads(
                 (view / "studies/mit-ai-risk-initiative.json").read_bytes()
             )
+            links = payload["downloads"]
+            self.assertEqual(links["pdf"], route + "/mit-ai-risk-initiative.pdf")
+            self.assertEqual(
+                (root / links["pdf"][1:]).read_bytes(),
+                (study_data_dir / "mit-ai-risk-initiative.pdf").read_bytes(),
+            )
+            for key in ("adjudications", "sources", "subdomains"):
+                self.assertRegex(
+                    links[key],
+                    r"^https://raw\.githubusercontent\.com/riskregistry-ai/site/(?:main|[a-f0-9]{40})/studies/mit-ai-risk-initiative/"
+                    + key
+                    + r"\.csv$",
+                )
             for document in (html, md):
                 for count in ("387", "172", "7,327", "2,871", "3,332"):
                     self.assertIn(count, document)
