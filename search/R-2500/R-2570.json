@@ -54,5 +54,17 @@
       "can't undo changes the agent made",
       "reversal left some completed actions in effect"
     ]
+  },
+  "R-2570.005": {
+    "synonyms": [
+      "RAG fail open",
+      "silent retrieval failure fallback",
+      "answering from model memory when retrieval fails",
+      "ungrounded generation after lookup timeout"
+    ],
+    "phrases": [
+      "vector database timed out and the chatbot answered from memory anyway",
+      "retrieval error was treated as zero results so the model guessed"
+    ]
   }
 }
