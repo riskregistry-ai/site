@@ -52,6 +52,7 @@ from .frameworks import (
 from .metadata import page_metadata
 from .search import build_index
 from .studies import RR_ID, load_studies
+from .topics import load_topics
 from .versions import FIRST, prerelease_url
 
 PACKAGE = Path(__file__).parent
@@ -260,6 +261,7 @@ def environment(catalog, args, history, copy):
         framework_comparisons=load_comparisons(PACKAGE.parent / "comparisons", catalog),
         corpus_studies=load_studies(PACKAGE.parent / "studies", catalog),
         topics=topics,
+        topic_guides=load_topics(PACKAGE.parent / "topics", catalog, topics, questions),
         questions=questions,
         rr=catalog,
         manifest=catalog.manifest,
@@ -468,6 +470,16 @@ class Renderer:
                 "records": self.prefix + "/search-index.json",
             },
         )
+        for topic in self.env.globals["topic_guides"].values():
+            self.page(
+                topic["path"],
+                topic["title"],
+                "topic",
+                "browse",
+                {"release": release, **topic},
+                topic=topic,
+                issue_record=topic["pattern"],
+            )
         self.records()
         self.frameworks()
         self.comparison_pages()

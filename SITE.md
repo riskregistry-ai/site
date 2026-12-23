@@ -184,3 +184,14 @@ The highlight identifies the risks linked to a quoted claim. A more specific
 mapping quote narrows the highlight for that risk where the quotes overlap.
 The gap toggle marks explicitly uncovered spans only. The detailed part
 analysis still explains any gap within a mapped claim.
+
+## Topic guides
+
+Each file in `topics/` defines a reading path at `/topics/<filename>`.
+Use a homepage pattern from `content.md` and keep its questions there.
+Write an illustrative scenario, then list the risk IDs in event order in
+`chain`. Each adjacent pair must follow an existing causal relationship.
+`related` adds records for comparison without asserting a causal connection.
+Use `frameworks` triples of edition, node and risk ID for direct primary
+mappings. Omitted editions are skipped. When a distribution lacks a participating pattern, the homepage keeps its original pattern link. The generator supplies the record
+text, relationship notes, pattern backlinks and links to mapping decisions.

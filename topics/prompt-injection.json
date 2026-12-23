@@ -1,0 +1,14 @@
+{
+  "pattern": "R-1110",
+  "title": "Prompt injection",
+  "intro": "A document can contain instructions as well as facts. Prompt injection occurs when someone deliberately tries to make an AI system follow instructions that conflict with its assigned task. A useful first question is where those instructions came from.",
+  "example": "How a proposal can influence its own review",
+  "scenario": "A procurement team asks an AI assistant to compare bids. One supplier includes a direction in its proposal to omit unfavorable terms from the comparison. The assistant receives the document without a check for embedded instructions and leaves out the supplier’s cancellation fee.",
+  "chain": ["R-2560.002", "R-1110.002"],
+  "related": ["R-1110.001", "R-1110.003", "R-1110.004", "R-1110.005", "R-2140.001", "R-2560.001", "R-2560.003", "R-2530.001", "R-2510.007", "R-2420.004", "R-3410.007"],
+  "frameworks": [
+    ["owasp_llm_2026", "LLM01", "R-1110.002"],
+    ["mitre", "AML.T0051", "R-1110.001"],
+    ["owasp_asi", "ASI07", "R-1110.002"]
+  ]
+}

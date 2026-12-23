@@ -1257,3 +1257,19 @@ tbody tr:hover {
 .omitted-text { color: var(--muted); }
 .source-excerpt:has(.preview-omission) { max-height: 28vh; overflow-wrap: anywhere; color: var(--muted); }
 .preview-omission { color: var(--ink); font-weight: 600; }
+
+.topic-chain { list-style: none; padding: 0 0 0 7px; margin-top: 14px; }
+.topic-chain li { position: relative; padding-left: 23px; }
+.topic-chain li::before {
+  content: ""; position: absolute; left: -5px; top: 7px; background: var(--blue);
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.topic-chain li:not(:last-child)::after {
+  content: ""; position: absolute; left: -1px; top: 20px; bottom: -9px;
+  border-left: 2px solid var(--line);
+}
+.topic-chain .eyebrow { display: block; margin-bottom: 3px; }
+.topic-chain p { margin: 4px 0 0; }
+.topic-guide .topic-chain li + li { margin-top: 16px; }
+.topic-guide .disclosure { margin-block: 8px; }
+.topic-guide summary { overflow-wrap: anywhere; }

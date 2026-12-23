@@ -2763,3 +2763,41 @@ Show omitted text
 ## annotation.collapse
 
 Hide omitted text
+
+# Topic guides
+
+## guide.related
+
+Explore this topic across classes
+
+## guide.risks
+
+Which risks are involved?
+
+## guide.scope
+
+These records cover different ways the issue can arise. Only the example above traces a sequence. Open a record below to see what distinguishes it.
+
+## guide.frameworks
+
+How do frameworks address this issue?
+
+## guide.mapping
+
+These examples show how individual framework provisions relate to specific risks. Follow a link to read the mapping and its limits.
+
+## guide.route
+
+One possible progression
+
+## guide.more
+
+Other topics
+
+## guide.page
+
+On this page
+
+## guide.pattern
+
+Browse the full pattern

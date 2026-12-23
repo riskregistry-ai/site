@@ -1,0 +1,14 @@
+{
+  "pattern": "R-2150",
+  "title": "Behavioral bias in AI",
+  "intro": "Do comparable cases receive comparable treatment? A model may make more errors for one group, handle equivalent requests differently across languages or give inconsistent answers about similar individuals. These differences can be measured before anyone acts on the results.",
+  "example": "How a single length limit can disadvantage one language group",
+  "scenario": "A support service summarizes complaints in two languages. Equivalent accounts take more tokens in one language, so the system cuts off the ends of more complaints in that language. Reviewers miss details about prior attempts to resolve the problem, and customers have to repeat those steps.",
+  "chain": ["R-2150.002", "R-4510.004"],
+  "related": ["R-2150.001", "R-2150.003", "R-2610.010", "R-2630.002", "R-3350.002", "R-3310.005", "R-3330.005", "R-4510.001", "R-4510.002", "R-4510.003"],
+  "frameworks": [
+    ["nist_rmf", "PLAYBOOK-MEASURE-2.11", "R-2150.001"],
+    ["aiuc", "C003", "R-2150.001"],
+    ["owasp_llm_2026", "LLM05", "R-2610.010"]
+  ]
+}

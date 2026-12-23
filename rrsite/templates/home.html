@@ -15,7 +15,7 @@
   {% if topics %}
   <section class="topics">
     <h2 class="eyebrow">{{ text('home.topics') }}</h2>
-    <p>{% for id,label in topics.items() %}<a href="{{ rpath(id) }}">{{ label }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>
+    <p>{% for id,label in topics.items() %}<a href="{{ prefix }}{{ topic_guides[id].path if id in topic_guides else rpath(id) }}">{{ label }}</a>{{ ' · ' if not loop.last }}{% endfor %}</p>
   </section>
   {% endif %}
   <section class="space">

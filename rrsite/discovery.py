@@ -58,6 +58,7 @@ def write_discovery(site: Path, env):
         f"- [{canonical_id(c['id'])} · {c['name']}]({origin}{record_path(c['id'])}.md) {c['description']}"
         for c in rr.core["classes"]
     ]
+    topics = values["topic_guides"].values()
     comparisons = values["framework_comparisons"]
     articles = []
     if comparisons:
@@ -80,6 +81,8 @@ def write_discovery(site: Path, env):
         entry("site.title", "/index.md"),
         entry("browse.title", "/browse.md"),
         *classes,
+        *([f"\n## {text('home.topics')}\n"] if topics else []),
+        *(f"- [{t['title']}]({origin}{t['path']}.md)" for t in topics),
         f"\n## {text('use.title')}\n",
         f"- [{example}]({origin}{record_path(example)}.md) {text('discovery.read')}",
         f"- [{citation}]({origin}{archive}{record_path(example)}.md) {text('discovery.cite')}",
@@ -129,6 +132,7 @@ def write_discovery(site: Path, env):
             "methodology",
             "spec",
             "decisions",
+            *(t["path"].lstrip("/") for t in topics),
             *(["compare"] if comparisons else []),
             *(c["path"].lstrip("/") for c in comparisons),
             *(["studies"] if studies else []),

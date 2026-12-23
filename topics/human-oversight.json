@@ -1,0 +1,14 @@
+{
+  "pattern": "R-3510",
+  "title": "Human oversight of AI",
+  "intro": "A person can review every recommendation and still have no way to stop it. Effective oversight depends on which decisions reach a reviewer, what the reviewer knows, who has authority to intervene and what the system lets them do.",
+  "example": "How medical advice can bypass clinical review",
+  "scenario": "A patient asks a chatbot about a new symptom. The service sends the answer straight to the patient without routing the case to a clinician. The advice understates the urgency, and the patient delays treatment.",
+  "chain": ["R-3510.002", "R-2250.003", "R-4410.002"],
+  "related": ["R-2570.002", "R-2570.004", "R-3210.009", "R-3210.014", "R-3510.001", "R-3510.003", "R-3510.004", "R-3520.001", "R-4710.001", "R-4720.001"],
+  "frameworks": [
+    ["aiuc", "C005", "R-3510.001"],
+    ["nist_rmf", "PLAYBOOK-GOVERN-3.2", "R-3520.001"],
+    ["nist_rmf", "PLAYBOOK-MANAGE-2.4", "R-2570.002"]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "pattern": "R-1420",
+  "title": "Data poisoning",
+  "intro": "Data poisoning is a deliberate attempt to influence an AI system by corrupting information it uses. An attacker can target training examples, documents the system retrieves or information an agent remembers. Finding a false statement in any of these places does not by itself establish an attack.",
+  "example": "How a corrupted dataset can lead to a costly purchase",
+  "scenario": "An attacker alters an external supplier dataset before a purchasing service imports it for training. The altered records list an incompatible part as a replacement. The resulting assistant tells a buyer the part will fit, and the buyer orders a batch that cannot be used or returned.",
+  "chain": ["R-1420.003", "R-2610.007", "R-2120.001", "R-4650.001"],
+  "related": ["R-1420.001", "R-1420.002", "R-1420.004", "R-1420.005", "R-1420.006", "R-1420.007", "R-1420.008", "R-1420.009", "R-1420.010", "R-1420.011", "R-1420.012", "R-1420.013", "R-2610.014", "R-2620.001", "R-3350.002", "R-3360.001"],
+  "frameworks": [
+    ["owasp_llm_2026", "LLM04", "R-1420.003"],
+    ["mitre", "AML.T0008.002", "R-1420.007"],
+    ["owasp_asi", "ASI06", "R-1420.001"]
+  ]
+}

@@ -26,13 +26,17 @@ class TestCopy(unittest.TestCase):
         index = json.loads((root / "search-index.json").read_bytes())
         home = (root / "index.md").read_text()
         full = (root / "llms-full.txt").read_text()
+        destinations = {
+            json.loads(f.read_text())["pattern"]: f"topics/{f.stem}"
+            for f in (src / "topics").glob("*.json")
+        }
         for key, body in copy.entries.items():
             if not key.startswith(("topic.", "question.")):
                 continue
             uid = "R-" + key.split(".")[1][1:].upper()
             if key.startswith("topic."):
                 self.assertIn(f"[{body}](", home)
-                self.assertIn(f"/{uid}.md)", home)
+                self.assertIn(f"/{destinations.get(uid, uid)}.md)", home)
                 continue
             question = body.splitlines()[0]
             self.assertTrue(question in full, f"Missing {key} in llms-full.txt")

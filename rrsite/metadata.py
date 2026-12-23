@@ -95,6 +95,10 @@ def page_metadata(values, prefix, path, template, title, context):
                 },
             }
         )
+    elif template == "topic":
+        description = context["topic"]["intro"]
+        parents = [(text("nav.browse"), "/browse")]
+        page["@type"] = "CollectionPage"
     elif template == "record":
         item = context["item"]
         uid = canonical_id(item["id"])

@@ -13,6 +13,11 @@
   <p class="muted">{{ inline('record.aliases', names=alternate_names|join(', ')) }}</p>
   {% endif %}
   <p class="lead">{{ prose(item.description) }}</p>
+  {% if kind == 'Pattern' %}
+  {% for guide in topic_guides.values() if uid in guide.patterns %}
+  <p class="small">{{ text('guide.related') }} · <a href="{{ prefix }}{{ guide.path }}">{{ guide.title }}</a></p>
+  {% endfor %}
+  {% endif %}
   {% if pattern_questions %}
   <p class="small"><a href="#questions">{{ text('record.questions') }}</a></p>
   {% endif %}

@@ -1,0 +1,14 @@
+{
+  "pattern": "R-2120",
+  "title": "AI hallucinations",
+  "intro": "An AI system can invent a court decision, misstate a refund policy or attribute words to someone who never said them. To understand what went wrong, separate the evidence the system used, the claim it made and what happened when someone relied on it.",
+  "example": "How an outdated policy can lead to financial loss",
+  "scenario": "An airline chatbot retrieves an expired refund policy and tells a traveler that a new ticket is refundable. The traveler buys the ticket on that assurance and loses the fare when the airline refuses the refund.",
+  "chain": ["R-2620.004", "R-2120.001", "R-4650.001"],
+  "related": ["R-2110.003", "R-2110.007", "R-2610.007", "R-2620.001", "R-2620.002", "R-2120.002", "R-2120.003", "R-3510.002", "R-4110.004", "R-4120.001", "R-4710.003", "R-4720.006"],
+  "frameworks": [
+    ["nist_rmf", "nist-confabulation", "R-2120.001"],
+    ["owasp_llm_2026", "LLM07", "R-2120.001"],
+    ["ibm", "atlas-hallucination", "R-2120.001"]
+  ]
+}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "macros.html" import ref with context %}
+{% block content %}
+<nav class="crumbs" aria-label="{{ text('common.breadcrumb') }}"><a href="{{ prefix }}/browse">{{ text('nav.browse') }}</a></nav>
+<div class="split">
+<article class="reading topic-guide">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ topic.intro }}</p>
+  <section id="example">
+    <h2>{{ topic.example }}</h2>
+    <p>{{ topic.scenario }}</p>
+    <p class="eyebrow">{{ text('guide.route') }}</p>
+    <ol class="topic-chain">
+      <li>{{ ref(rr.records[topic.chain[0]]) }}</li>
+      {% for step in topic.steps %}
+      <li><span class="eyebrow">{{ text('edge.' ~ step.direction) }}</span>
+        {{ ref(rr.records[step.next_id]) }}
+        <p class="small">{{ prose(step.note) }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <section id="risks">
+    <h2>{{ text('guide.risks') }}</h2>
+    <p>{{ text('guide.scope') }}</p>
+    {% for group in topic.groups %}
+    <h3 id="class-{{ group.id }}">{{ ref(rr.records[group.id]) }}</h3>
+    {% for id in group.risks %}
+    {% set risk = rr.records[id] %}
+    <details class="disclosure">
+      <summary><span class="mono">{{ id }}</span> {{ risk.name }}</summary>
+      <p>{{ prose(risk.description) }}</p>
+      <dl class="pair">{% for label,value in labels(risk) %}
+        <div><dt class="eyebrow">{{ label }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}</dl>
+      <p><strong>{{ text('record.concern') }}</strong> {{ prose(risk.concern) }}</p>
+      <p>{{ ref(risk) }}</p>
+    </details>
+    {% endfor %}
+    {% endfor %}
+  </section>
+  {% if topic.frameworks %}
+  <section id="frameworks">
+    <h2>{{ text('guide.frameworks') }}</h2>
+    <p>{{ text('guide.mapping') }}</p>
+    <dl class="rule-index">
+    {% for row in topic.frameworks %}
+      <dt><a href="{{ prefix }}{{ lpath(row.edition,row.node,row.risk) }}">{{ rr.editions[row.edition].name }} · {{ row.node }} · {{ node_label(row.edition, rr.nodes[(row.edition,row.node)]) }}</a></dt>
+      <dd>{{ ref(rr.records[row.risk]) }}</dd>
+    {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+  <section class="questions" id="questions">
+    <h2>{{ text('record.questions') }}</h2>
+    {% for q in topic.questions %}
+    <h3 id="{{ q.anchor }}">{{ q.question }}</h3>
+    <p>{{ prose(q.answer) }}</p>
+    {% endfor %}
+  </section>
+</article>
+<aside class="panel">
+  <section><h2 class="eyebrow">{{ text('guide.page') }}</h2>
+    <ul class="stack">
+      <li><a href="#example">{{ topic.example }}</a></li>
+      {% for group in topic.groups %}<li><a href="#class-{{ group.id }}">{{ group.name }}</a></li>{% endfor %}
+      {% if topic.frameworks %}<li><a href="#frameworks">{{ text('nav.frameworks') }}</a></li>{% endif %}
+      <li><a href="#questions">{{ text('record.questions') }}</a></li>
+    </ul>
+  </section>
+  <section><h2 class="eyebrow">{{ text('guide.pattern') }}</h2>{{ ref(rr.records[topic.pattern]) }}</section>
+  <section><h2 class="eyebrow">{{ text('guide.more') }}</h2>
+    <ul class="stack">{% for other in topic_guides.values() if other != topic %}<li><a href="{{ prefix }}{{ other.path }}">{{ other.label }}</a></li>{% endfor %}</ul>
+  </section>
+</aside>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{
+  "pattern": "R-4510",
+  "title": "AI discrimination",
+  "intro": "A hiring system can rank equally qualified applicants differently across groups. The difference in scores is a model behavior. Losing an interview because of it is a harm. What connects the two is how the employer uses the scores.",
+  "example": "How a hiring screen can exclude qualified applicants",
+  "scenario": "An employer trains a screening tool on past hiring decisions. The training records underrepresent a group of applicants. The tool makes more errors for that group, and a score cutoff turns those errors into rejected applications.",
+  "chain": ["R-3350.002", "R-2610.010", "R-2150.001", "R-4510.004", "R-4510.003"],
+  "related": ["R-2150.002", "R-3410.003", "R-3510.004", "R-3310.005", "R-3330.005", "R-3320.006", "R-4510.001", "R-4510.002", "R-4510.005"],
+  "frameworks": [
+    ["nist_rmf", "PLAYBOOK-MEASURE-2.11", "R-2150.001"],
+    ["ibm", "atlas-data-bias", "R-2610.010"],
+    ["ibm", "atlas-decision-bias", "R-4510.003"]
+  ]
+}
