@@ -89,3 +89,9 @@ Include `numpy`, `onnxruntime` and `tokenizers` from the bundle's dependency loc
 The service listens on loopback. Public queries need no account. See `/openapi.json` for exact arguments. The same operations appear as read-only MCP tools using Streamable HTTP. A release parameter selects a known version. Unknown versions fail explicitly. Query text is limited to 200 characters, page size to 100 results, traversal to three edges of depth and requests to 240 per client per minute for this local process. With the process stopped, static browsing, JSON records, citation URLs and bulk downloads remain available.
 
 See SITE.md for the standalone generator and layout. Do not install the private editorial sources or a tenant dataset on the public service.
+
+## Licensing
+
+The [MIT License](LICENSE) covers only the project's software code and its technical documentation.
+
+Registry content, including risk definitions, crosswalks, methodology and editorial text, is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) with [additional permissions](https://riskregistry.ai/use/licensing#additional-permissions). Third-party materials retain their own licenses.
