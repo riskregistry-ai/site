@@ -13,6 +13,7 @@ import jinja2
 from markupsafe import Markup, escape
 from weasyprint import HTML
 
+from .annotations import annotate
 from .catalog import (
     FIT,
     Catalog,
@@ -695,6 +696,7 @@ class Renderer:
                     node=node,
                     ambiguous=ambiguous,
                     summary_text=node_summary(self.text, short_name, edition, node),
+                    annotations=annotate(key, node),
                     parts=coverage_parts(key, node, rr.nodes),
                     issue_record=f"{key} / {node_id}",
                 )

@@ -8,6 +8,7 @@
   <h1>{{ node_label(edition.id,node) }}</h1>
   <p class="fine">{{ node.axis|pretty|capitalize }} · {{ text('node.one_link') if node.mappings|length == 1 else text('node.link_count', count=node.mappings|length) }}</p>
   <p class="lead">{{ summary_text }}</p>
+  {% if annotations %}{% include "annotations.html" %}{% endif %}
   {% set gaps = gap_summaries(parts)|list %}
   {% macro examples(rows) %}
     <ul>{% for number,example in rows %}
@@ -33,7 +34,7 @@
       <div class="table" role="region" aria-label="{{ text('node.links_table') }}" tabindex="0">
         <table><thead><tr><th>{{ text('common.risk') }}</th><th>{{ text('node.relation') }}</th></tr></thead><tbody>
         {% for link in node.mappings %}
-        <tr><td>{{ ref(rr.records[link.risk_id]) }}</td>
+        <tr{% if annotations %} data-mapped="{{ link.risk_id }}" data-basis="{{ link.basis }}"{% endif %}><td>{{ ref(rr.records[link.risk_id]) }}</td>
           <td>{{ relation(edition.id,node.id,link) }}</td>
         </tr>
         {% endfor %}

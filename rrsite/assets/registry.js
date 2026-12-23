@@ -472,3 +472,180 @@
     ["edition", "node"],
   );
 })();
+
+// Public crosswalk excerpts.
+(() => {
+  const panel = document.querySelector("[data-annotations]");
+  if (!panel) return;
+  const source = panel.querySelector(".source-body");
+  const markers = Array.from(source.querySelectorAll("[data-ids]"));
+  const select = panel.querySelector("select");
+  const gaps = panel.querySelector("input");
+  const preview = panel.querySelector(".source-preview");
+  const excerpt = preview.querySelector(".source-excerpt");
+  const matches = preview.querySelector(".source-matches");
+  const rows = new Map();
+  document.querySelectorAll("[data-mapped]").forEach((row, i) => {
+    row.dataset.tone = String(i % 8);
+    rows.set(row.dataset.mapped, row);
+  });
+  const ids = (el) => el.dataset.ids.split(" ");
+  const byRisk = (id) => markers.filter((mark) => ids(mark).includes(id));
+  let trigger, pinned, timer;
+  function emphasize(id) {
+    for (const mark of markers) {
+      const links = ids(mark);
+      const selected = id && links.includes(id);
+      mark.classList.toggle("dimmed", Boolean(id && !selected));
+      const tone = selected ? id : links.length === 1 ? links[0] : null;
+      if (tone) mark.dataset.tone = rows.get(tone).dataset.tone;
+      else delete mark.dataset.tone;
+    }
+  }
+  function close() {
+    clearTimeout(timer);
+    trigger?.classList.remove("source-active");
+    trigger = null;
+    pinned = false;
+    preview.hidden = true;
+    for (const row of rows.values()) row.classList.remove("source-active");
+    emphasize(select?.value);
+  }
+  // Expand a phrase only within the published excerpt, never across an omission.
+  function sentence(mark) {
+    if (!Intl.Segmenter) return mark.textContent;
+    const range = document.createRange();
+    range.selectNodeContents(mark.parentNode);
+    range.setEndBefore(mark);
+    for (let n = mark.previousElementSibling; n; n = n.previousElementSibling) {
+      if (n.hasAttribute("data-cut")) { range.setStartAfter(n); break; }
+    }
+    const before = range.toString();
+    range.selectNodeContents(mark.parentNode);
+    range.setStartAfter(mark);
+    for (let n = mark.nextElementSibling; n; n = n.nextElementSibling) {
+      if (n.hasAttribute("data-cut")) { range.setEndBefore(n); break; }
+    }
+    const after = range.toString();
+    const text = before + mark.textContent + after;
+    const parts = new Intl.Segmenter("en", { granularity: "sentence" }).segment(text);
+    return Array.from(parts)
+      .filter(({ index, segment }) =>
+        index < before.length + mark.textContent.length && index + segment.length > before.length)
+      .map(({ segment }) => segment).join("").trim();
+  }
+  function show(el, event, pin = false) {
+    if (pinned && !pin) return;
+    if (el.getAttribute("aria-expanded") === "true") return;
+    close();
+    trigger = el;
+    pinned = pin;
+    el.classList.add("source-active");
+    matches.replaceChildren();
+    const reverse = el.dataset.mapped;
+    const selected = reverse ? [reverse] : el.dataset.omission ? [] : ids(el);
+    if (reverse) emphasize(reverse);
+    excerpt.textContent = reverse
+      ? byRisk(reverse).map((mark) => mark.textContent).join(" […] ")
+      : el.dataset.omission || sentence(el);
+    if (el.dataset.omission) {
+      const link = document.createElement("a");
+      link.href = el.dataset.url;
+      const cut = el.parentNode;
+      const wording = document.createElement("span");
+      wording.className = "preview-omission";
+      wording.textContent = el.nextElementSibling.textContent;
+      excerpt.append(document.createElement("br"),
+        (cut.previousSibling?.textContent || "").slice(-80), wording,
+        (cut.nextSibling?.textContent || "").slice(0, 80));
+      link.textContent = el.dataset.publisher;
+      matches.append(link);
+    }
+    for (const id of selected) {
+      const row = rows.get(id);
+      row.classList.add("source-active");
+      const link = document.createElement("a");
+      link.href = row.querySelector("[data-relation]").href;
+      link.textContent = row.querySelector(".ref").textContent.trim();
+      if (row.dataset.basis === "companion")
+        link.textContent += " · " + row.querySelector("[data-relation]").textContent.trim();
+      matches.append(link);
+    }
+    preview.hidden = false;
+    preview.scrollTop = excerpt.scrollTop = 0;
+    const box = el.getBoundingClientRect();
+    const x = event.clientX || box.left;
+    const y = event.clientY || Math.max(16, Math.min(box.top, innerHeight - 32));
+    const height = preview.offsetHeight;
+    preview.style.left = Math.max(12, Math.min(innerWidth - preview.offsetWidth - 12, x - 28)) + "px";
+    preview.style.top = Math.max(8, y + height + 25 < innerHeight ? y + 16 : y - height - 16) + "px";
+    if (pin) matches.firstElementChild.focus({ preventScroll: true });
+  }
+  function leave() {
+    if (!pinned) timer = setTimeout(close, 220);
+  }
+  for (const el of [...markers, ...source.querySelectorAll("[data-omission]"), ...rows.values()]) {
+    el.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") show(el, event);
+    });
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("focusin", (event) => {
+      if (event.target.matches(":focus-visible")) show(el, event);
+    });
+    el.addEventListener("focusout", leave);
+    if (el.dataset.mapped) continue;
+    if (el.dataset.omission) {
+      el.addEventListener("click", () => {
+        close();
+        const expand = el.nextElementSibling.hidden;
+        el.nextElementSibling.hidden = !expand;
+        el.setAttribute("aria-expanded", String(expand));
+        el.setAttribute("aria-label", el.dataset.omission + " " +
+          (expand ? el.dataset.collapse : el.dataset.expand));
+        el.textContent = expand ? "[−]" : " […] ";
+      });
+      continue;
+    }
+    el.addEventListener("click", (event) => {
+      if (ids(el).length === 1 && event.pointerType === "mouse")
+        location.assign(rows.get(ids(el)[0]).querySelector("[data-relation]").href);
+      else show(el, event, true);
+    });
+    el.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        show(el, event, true);
+      }
+    });
+  }
+  preview.addEventListener("pointerenter", () => clearTimeout(timer));
+  preview.addEventListener("pointerleave", leave);
+  preview.querySelector("button").addEventListener("click", close);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !trigger) return;
+    if (pinned) trigger.focus({ preventScroll: true });
+    close();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!preview.contains(event.target) && !event.target.closest("[data-ids],[data-omission]")) close();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (pinned && !preview.contains(event.target)) close();
+  });
+  function dismissHover() {
+    if (!pinned && !trigger?.matches(":focus-visible")) close();
+  }
+  window.addEventListener("scroll", dismissHover, { passive: true });
+  source.addEventListener("scroll", dismissHover, { passive: true });
+  select?.addEventListener("change", () => {
+    close();
+    const first = byRisk(select.value)[0];
+    source.scrollTop = first ? source.scrollTop + first.getBoundingClientRect().top - source.getBoundingClientRect().top - 18 : 0;
+  });
+  gaps?.addEventListener("change", () => {
+    panel.classList.toggle("show-gaps", gaps.checked);
+    panel.querySelector("[data-gap-help]").hidden = !gaps.checked;
+  });
+  emphasize("");
+  panel.hidden = false;
+})();

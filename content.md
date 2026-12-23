@@ -2685,3 +2685,81 @@ Mitigation workbook title
 ## studies.col_risk_title
 
 Risk workbook title
+
+# Annotated source
+
+## annotation.title
+
+Annotated source
+
+## annotation.single
+
+One risk
+
+## annotation.shared
+
+Multiple risks
+
+## annotation.unmapped
+
+No link
+
+## annotation.all
+
+All linked risks
+
+## annotation.filter
+
+Highlight a risk
+
+## annotation.gaps
+
+Underline uncovered text
+
+## annotation.note
+
+Publisher excerpts in source order. A highlight links a passage to the risks discussed in the mapping. A match can cover only part of the situation. Hover over […] to preview omitted wording or select it to read it in place. The extra text provides context only.
+
+## annotation.help
+
+Hover or focus to preview. Select a highlight to explore its mappings.
+
+## annotation.close
+
+Close preview
+
+## annotation.origin
+
+Source
+
+## annotation.more
+
+Read the decision
+
+## annotation.gap_note
+
+Dotted lines show passages assessed as uncovered. Other gaps within a mapped passage are explained below.
+
+## annotation.omit_0
+
+Punctuation or symbols omitted.
+
+## annotation.omit_1
+
+One word omitted between excerpts.
+
+## annotation.omit_many
+
+{{ count }} words omitted between excerpts.
+
+## annotation.companion
+
+A dashed underline marks a passage with a companion risk. Companion links provide context and do not count toward coverage.
+
+## annotation.expand
+
+Show omitted text
+
+## annotation.collapse
+
+Hide omitted text

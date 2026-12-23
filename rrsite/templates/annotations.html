@@ -1,0 +1,44 @@
+<section class="annotations" hidden data-annotations>
+  <h2>{{ text('annotation.title') }}</h2>
+  <p class="small muted">{{ text('annotation.note') }}</p>
+  <div class="source-card">
+    <div class="source-controls">
+      <div class="source-key small">
+        <span><i class="color-samples"></i>{{ text('annotation.single') }}</span>
+        <span><i class="shared-sample"></i>{{ text('annotation.shared') }}</span>
+        <span><i></i>{{ text('annotation.unmapped') }}</span>
+      </div>
+      {% if node.mappings|selectattr('basis','equalto','companion')|list %}
+      <p class="small muted">{{ text('annotation.companion') }}</p>
+      {% endif %}
+      {% if node.mappings %}
+      <select aria-label="{{ text('annotation.filter') }}">
+        <option value="">{{ text('annotation.all') }}</option>
+        {% for link in node.mappings %}
+        <option value="{{ link.risk_id }}">{{ link.risk_id }} · {{ rr.records[link.risk_id].name }}</option>
+        {% endfor %}
+      </select>
+      {% endif %}
+      {% if node.claims|selectattr('kind','equalto','uncovered')|list %}
+      <label class="small"><input type="checkbox"> {{ text('annotation.gaps') }}</label>
+      <p class="small muted" hidden data-gap-help>{{ text('annotation.gap_note') }}</p>
+      {% endif %}
+    </div>
+    <div class="source-body" tabindex="0" role="region" aria-label="{{ text('annotation.title') }}">
+      {% for block in annotations %}
+      {% if block.owner != node.id and loop.changed(block.owner) %}<div class="eyebrow">{{ text('annotation.origin') }} · {{ block.owner }}</div>{% endif %}
+      <p>{% for run in block.runs %}{% if run.omitted is defined -%}
+        {% set label = text('annotation.omit_' ~ run.omitted) if run.omitted < 2 else text('annotation.omit_many', count=run.omitted) -%}
+        {% set publisher = rr.nodes[(edition.id, block.owner)].url -%}
+        <span data-cut><button type="button" class="excerpt-break" aria-expanded="false" data-url="{{ publisher }}" data-publisher="{{ text('node.publisher') }}" data-omission="{{ label }}" data-expand="{{ text('annotation.expand') }}" data-collapse="{{ text('annotation.collapse') }}" aria-label="{{ label }} {{ text('annotation.expand') }}">{{ run.text }}</button><span class="omitted-text" hidden>{{ run.original }}</span></span>
+      {%- elif run.ids %}<span {% if run.context %}class="has-companion" {% endif %}role="button" tabindex="0" data-ids="{{ run.ids|join(' ') }}" aria-haspopup="dialog" aria-label="{{ run.text }} · {{ run.ids|join(', ') }}">{{ run.text }}</span>{% elif run.gap %}<span class="source-gap">{{ run.text }}</span>{% else %}{{ run.text }}{% endif %}{% endfor %}</p>
+      {% endfor %}
+    </div>
+    {% if node.mappings %}<div class="small muted source-help">{{ text('annotation.help') }}</div>{% endif %}
+  </div>
+  <div class="source-preview" role="dialog" aria-label="{{ text('annotation.more') }}" hidden>
+    <button type="button" aria-label="{{ text('annotation.close') }}">×</button>
+    <div class="source-excerpt small"></div>
+    <div class="source-matches"></div>
+  </div>
+</section>

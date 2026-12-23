@@ -173,3 +173,14 @@ lookup requests. The site and separate HTTP MCP server work without WebMCP.
 To check a supporting browser, open the site and run
 `await document.modelContext.getTools()` in the console. Try a search and
 compare the returned release and risk IDs with the same query on `/v1/search`.
+
+## Annotated source
+
+The builder reads ordered excerpts and Unicode character offsets directly
+from the public edition. Older editions without offsets and ISO omit the panel.
+Only explicit omission markers preview intervening text and link to the publisher. Expanding a marker restores the verbatim gap without assigning any mapping.
+
+The highlight identifies the risks linked to a quoted claim. A more specific
+mapping quote narrows the highlight for that risk where the quotes overlap.
+The gap toggle marks explicitly uncovered spans only. The detailed part
+analysis still explains any gap within a mapped claim.
