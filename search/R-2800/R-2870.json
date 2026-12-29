@@ -1,0 +1,28 @@
+{
+  "R-2870": {
+    "when_present": true,
+    "synonyms": [
+      "synthetic data privacy leakage",
+      "synthetic dataset re-identification",
+      "quasi-identifier linkage in synthetic data"
+    ],
+    "phrases": [
+      "seemingly anonymous synthetic records can still identify real people",
+      "synthetic dataset preserves identifying combinations from real individuals"
+    ]
+  },
+  "R-2870.001": {
+    "when_present": true,
+    "synonyms": [
+      "synthetic data re-identification",
+      "singling out in synthetic records",
+      "synthetic generator overfitting disclosure",
+      "attribute combination re-identification"
+    ],
+    "phrases": [
+      "synthetic patient records have no real names but rare attributes identify individuals",
+      "overfit synthetic data generator reproduced recognizable outlier records",
+      "apparently anonymous synthetic dataset allows linking back to real people"
+    ]
+  }
+}

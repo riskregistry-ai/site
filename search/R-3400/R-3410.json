@@ -119,5 +119,17 @@
       "no estimate of when training would cross safety thresholds",
       "team scaled up without projecting new capabilities"
     ]
+  },
+  "R-3410.012": {
+    "when_present": true,
+    "synonyms": [
+      "AI risk tiering failure",
+      "missing internal AI risk classification",
+      "under-tiered high-risk AI deployment"
+    ],
+    "phrases": [
+      "hiring recommender was placed in the low-risk AI tier and skipped full review",
+      "team deployed an AI system without assigning its required risk tier"
+    ]
   }
 }

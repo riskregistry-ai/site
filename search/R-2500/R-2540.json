@@ -57,12 +57,15 @@
     "synonyms": [
       "unbounded consumption",
       "missing spend cap",
-      "unlimited inference budget"
+      "unlimited inference budget",
+      "AI inference energy budget cap",
+      "self-hosted cumulative compute quota"
     ],
     "phrases": [
       "AI bill ran away",
       "no monthly spending limit",
-      "requests kept running after the budget was exhausted"
+      "requests kept running after the budget was exhausted",
+      "sustained self-hosted inference overran our energy allowance with no cutoff"
     ]
   },
   "R-2540.005": {

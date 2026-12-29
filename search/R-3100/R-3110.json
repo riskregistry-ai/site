@@ -24,11 +24,13 @@
     "synonyms": [
       "machine unlearning",
       "model weight erasure",
-      "right to be forgotten"
+      "right to be forgotten",
+      "retention expiry in model weights"
     ],
     "phrases": [
       "model still remembers me after deletion",
-      "deleted personal data can be recovered from model weights"
+      "deleted personal data can be recovered from model weights",
+      "retention period expired and personal data is still recoverable from the model"
     ]
   },
   "R-3110.003": {
@@ -86,11 +88,13 @@
   "R-3110.008": {
     "synonyms": [
       "vector store erasure",
-      "embedding retention breach"
+      "embedding retention breach",
+      "embedding retention expiry"
     ],
     "phrases": [
       "deleted personal data still in vector database",
-      "embeddings still identify me after deletion"
+      "embeddings still identify me after deletion",
+      "source data expired and personal details are still recoverable from vector embeddings"
     ]
   },
   "R-3110.009": {
@@ -103,6 +107,18 @@
       "no way to opt out of AI training",
       "can't correct the data used in my decision",
       "nowhere to request deletion of my data"
+    ]
+  },
+  "R-3110.010": {
+    "when_present": true,
+    "synonyms": [
+      "rectification of learned personal data",
+      "correcting personal facts in AI models",
+      "model personal data accuracy remediation"
+    ],
+    "phrases": [
+      "we fixed the customer record and the model still repeats the wrong personal fact",
+      "no way to correct inaccurate personal information the model learned"
     ]
   }
 }

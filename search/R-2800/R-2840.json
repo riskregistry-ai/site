@@ -31,5 +31,17 @@
       "unauthorized users can download sensitive vectors",
       "exposed embeddings reveal private source text"
     ]
+  },
+  "R-2840.003": {
+    "when_present": true,
+    "synonyms": [
+      "exposed system prompt in repository",
+      "readable AI orchestration configuration",
+      "internal over-permissioned AI config"
+    ],
+    "phrases": [
+      "all employees can read the production system prompt and tool configuration",
+      "live agent orchestration rules stored in a broadly readable wiki or repo"
+    ]
   }
 }

@@ -13,11 +13,14 @@
   "R-3220.001": {
     "synonyms": [
       "unvetted model provider",
-      "subprocessor due diligence gap"
+      "subprocessor due diligence gap",
+      "AI vendor contract due diligence",
+      "prompt training and retention inquiry"
     ],
     "phrases": [
       "nobody checked where the AI reseller sends prompts",
-      "unknown third parties handle customer chats"
+      "unknown third parties handle customer chats",
+      "signed an AI vendor agreement without checking if they train on prompts"
     ]
   },
   "R-3220.002": {
@@ -70,6 +73,30 @@
     "phrases": [
       "provider could withdraw the version we rely on",
       "no agreement to keep a critical AI service available"
+    ]
+  },
+  "R-3220.007": {
+    "when_present": true,
+    "synonyms": [
+      "AI supplier anti-poisoning requirements",
+      "AI supply chain security clauses",
+      "vendor model and dataset poisoning terms"
+    ],
+    "phrases": [
+      "we bought a pretrained model without requiring supplier poisoning protections",
+      "vendor contract has no AI dataset or weight tampering security requirements"
+    ]
+  },
+  "R-3220.008": {
+    "when_present": true,
+    "synonyms": [
+      "upstream training-data due diligence",
+      "open-weight supplier copyright and privacy vetting",
+      "pretrained model provenance due diligence"
+    ],
+    "phrases": [
+      "we adopted model weights without checking how the vendor licensed or scrubbed its training data",
+      "nobody investigated the upstream model supplier's training-data rights or PII controls"
     ]
   }
 }

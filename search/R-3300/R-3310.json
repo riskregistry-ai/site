@@ -76,11 +76,15 @@
     "synonyms": [
       "incomplete system retirement",
       "unsafe decommissioning",
-      "missing wind-down plan"
+      "missing wind-down plan",
+      "partner weight recall readiness",
+      "AI retirement planning gap"
     ],
     "phrases": [
       "retired model still reachable",
-      "service shut down without an exit plan"
+      "service shut down without an exit plan",
+      "distributed model weights to partners with no way to recall them",
+      "running an AI system with no decommissioning procedure in place"
     ]
   },
   "R-3310.008": {
@@ -95,6 +99,32 @@
       "deprecated model has no migration plan",
       "used model after support ended",
       "vendor no longer supports the model"
+    ]
+  },
+  "R-3310.009": {
+    "when_present": true,
+    "synonyms": [
+      "embedding sensitivity misclassification",
+      "AI artifact data classification gap",
+      "treating reconstructible vectors as anonymous",
+      "unclassified AI embeddings or checkpoints",
+      "omitted AI artifact sensitivity assessment"
+    ],
+    "phrases": [
+      "team labeled the vector database anonymous because no names appear in the embeddings",
+      "checkpoints and embeddings were classified without checking recoverable sensitive data"
+    ]
+  },
+  "R-3310.010": {
+    "when_present": true,
+    "synonyms": [
+      "AI representation secure disposal",
+      "unlearning and checkpoint sanitization procedures",
+      "derived embedding and cache purge methods"
+    ],
+    "phrases": [
+      "we deleted the raw files with no procedure to purge checkpoints or vector indexes",
+      "disposal runbook erases database tables and skips derived AI models and semantic caches"
     ]
   }
 }
