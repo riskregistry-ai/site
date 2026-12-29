@@ -695,6 +695,28 @@ class Renderer:
             )
             for key, edition in rr.editions.items()
         }
+        nist_keys = ("nist_rmf", "nist_aml")
+        has_nist = all(key in rr.editions for key in nist_keys)
+        if has_nist:
+            self.page(
+                "/frameworks/nist",
+                self.text("nist.title"),
+                "nist",
+                "frameworks",
+                {
+                    "release": rr.version,
+                    "editions": [
+                        {
+                            "id": key,
+                            "name": rr.editions[key]["name"],
+                            "url": self.prefix + edition_path(key),
+                        }
+                        for key in nist_keys
+                    ],
+                },
+                directory=True,
+                nist_keys=nist_keys,
+            )
         self.page(
             "/frameworks",
             self.text("nav.frameworks"),
@@ -708,6 +730,7 @@ class Renderer:
                 ],
             },
             directory=True,
+            has_nist=has_nist,
             reviewed_all=bool(reviewed) and all(reviewed.values()),
             item_count=sum(len(ed["nodes"]) for ed in rr.editions.values()),
         )

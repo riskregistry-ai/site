@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<p class="lead">{{ text('meta.nist') }}</p>
+{% for key in nist_keys %}
+<section class="reading">
+  <h2><a href="{{ prefix }}{{ epath(key) }}/">{{ rr.editions[key].name }}</a></h2>
+  <p>{{ text('nist.' ~ key) }}</p>
+</section>
+{% endfor %}
+{% endblock %}

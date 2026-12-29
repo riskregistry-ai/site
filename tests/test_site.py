@@ -42,6 +42,7 @@ def make_release(
     version="202612.0",
     *,
     include_edition=True,
+    edition_keys=("owasp_llm_2025",),
     deprecated=False,
     secondary=False,
     quotes=False,
@@ -136,8 +137,7 @@ def make_release(
         )
     (root / "core.json").write_text(json.dumps(core))
     editions = []
-    if include_edition:
-        key = "owasp_llm_2025"
+    for key in edition_keys if include_edition else ():
         editions.append(key)
         edition = {
             "id": key,
@@ -363,6 +363,26 @@ class TestSite(unittest.TestCase):
             if p.is_file():
                 return p.read_text()
         self.fail(f"Missing {route}")
+
+    def test_nist_landing(self):
+        self.build(make_release(self.release, edition_keys=("nist_rmf", "nist_aml")))
+        for prefix in ("", "/releases/202612.0"):
+            route = prefix + "/frameworks/nist"
+            page = self.page(route)
+            self.assertIn(f'href="{route}"', self.page(prefix + "/frameworks"))
+            stem = self.site / route.lstrip("/")
+            markdown = stem.with_suffix(".md").read_text()
+            payload = read_json(stem.with_suffix(".json"))
+            self.assertEqual(
+                [item["url"] for item in payload["editions"]],
+                [prefix + "/frameworks/nist_rmf", prefix + "/frameworks/nist_aml"],
+            )
+            for key in ("nist_rmf", "nist_aml"):
+                self.assertIn(f'href="{prefix}/frameworks/{key}/"', page)
+                self.assertIn(f"https://rr.example{prefix}/frameworks/{key}.md", markdown)
+        self.assertIn(
+            "https://rr.example/frameworks/nist<", (self.site / "sitemap.xml").read_text()
+        )
 
     def test_public_bundle(self):
         pin = make_release(self.release)

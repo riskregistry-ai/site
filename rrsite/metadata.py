@@ -124,6 +124,9 @@ def page_metadata(values, prefix, path, template, title, context):
             name = f"{title} ({alias}) · {uid}"
         parents = [(text("nav.browse"), "/browse")]
         parents.extend((p["name"], record_path(p["id"])) for p in context["parents"])
+    elif template == "nist":
+        parents = [(text("nav.frameworks"), "/frameworks")]
+        description = text("meta.nist")
     elif template in ("comparisons", "comparison"):
         parents = [(text("nav.frameworks"), "/frameworks")]
         description = text("compare.intro")

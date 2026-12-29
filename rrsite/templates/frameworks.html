@@ -7,6 +7,9 @@
   {% elif edition_count %}{{ inline('frameworks.introduction', edition_count=edition_count) }}
   {% endif %}
   {{ inline('frameworks.crosswalks') }}</p>
+{% if has_nist %}
+<p><a href="{{ prefix }}/frameworks/nist">{{ text('nist.title') }}</a></p>
+{% endif %}
 {% if framework_comparisons %}
 <nav class="actions" aria-label="{{ text('compare.title') }}">
   <a href="{{ prefix }}/compare/">{{ text('compare.title') }}</a>
